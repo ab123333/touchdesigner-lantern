@@ -1,6 +1,6 @@
 # Lantern · TouchDesigner 动作交互实验
 
-本分支的双关卡版本请打开 **Lantern_Crescent.toe**。击败第一关 Boss 后，从最右侧石柱向右跳进光门，即可进入亚特兰蒂斯。手柄 △ 或键盘 V 释放月牙回刃，去程与回程各可造成 1 点伤害，冷却 2 秒。
+本分支的最新版请打开 **Lantern_AnimatedDoors.toe**。两关分别使用灯笼屋和祭典街的场景插画。Boss 倒下后，右侧门框从下往上亮起，双箭头从左到右依次点亮。第一关从最高一级台阶向右跳进门即可换关，第二关进入右侧的门即可通关。手柄 △ 或键盘 V 释放月牙回刃。
 
 ![月牙回刃实机画面](docs/crescent-preview.png)
 
@@ -18,12 +18,12 @@
 
    ```powershell
    git lfs install
-   git clone https://github.com/ab123333/touchdesigner-lantern.git
+   git clone --branch feature/atlantis-crescent https://github.com/ab123333/touchdesigner-lantern.git
    cd touchdesigner-lantern
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
+2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_AnimatedDoors.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
 4. 在 `/project1/MediaPipe` 选择本机摄像头并授权相机访问。保证光照、手部和关节可见。首次打开可能需要刷新组件；此时游戏仍可使用键盘操作。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
