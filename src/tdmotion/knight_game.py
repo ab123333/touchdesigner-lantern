@@ -43,6 +43,8 @@ class Input:
     reset: bool = False
 
 class Game:
+    platforms = PLATFORMS
+
     def __init__(self):
         self.x,self.y=-7.,0.
         self.vx=self.vy=0.
@@ -302,7 +304,7 @@ class Game:
         oldx,oldy=self.x,self.y
         self.x+=(self.vx+self.knockback_x)*dt
         self.wall=0
-        for left,right,bottom,top in PLATFORMS:
+        for left,right,bottom,top in self.platforms:
             if self.y+height>bottom+0.02 and self.y<top-0.02:
                 if self.x+half>left and self.x-half<right:
                     if oldx+half<=left+0.005:self.x=left-half;self.wall=1;self.vx=self.knockback_x=0.
@@ -311,7 +313,7 @@ class Game:
         if abs(self.x)>=13.7 and self.x*self.knockback_x>0:self.knockback_x=0.
         self.y+=self.vy*dt
         self.grounded=False
-        for left,right,bottom,top in PLATFORMS:
+        for left,right,bottom,top in self.platforms:
             if self.x+half>left and self.x-half<right:
                 if self.vy<=0 and oldy>=top-0.005 and self.y<=top:
                     self.y=top;self.vy=0.;self.grounded=True

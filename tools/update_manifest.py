@@ -6,10 +6,11 @@ from pathlib import Path
 
 def main():
     base = Path(__file__).resolve().parents[1]
-    files = [base / 'Lantern.toe'] + sorted((base / 'assets').rglob('*'))
+    entries_to_check = ('Lantern.toe', 'Lantern_Crescent.toe', 'Lantern_AnimatedDoors.toe', 'Lantern_PaperTheatre.toe')
+    files = [base / name for name in entries_to_check] + sorted((base / 'assets').rglob('*'))
     entries = []
     for path in files:
-        if not path.is_file():
+        if path.is_dir():
             continue
         digest = hashlib.sha256()
         with path.open('rb') as handle:

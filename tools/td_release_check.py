@@ -54,5 +54,18 @@ def check():
               'weapon_points': game.op('equipped_weapon/imported_blade').numPoints,
               'weapon_visible_idle': bool(game.op('equipped_weapon').par.render),
               'output_size': [game.op('OUT_GAME').width, game.op('OUT_GAME').height]}
+    spread = game.op('book_spread')
+    if spread is not None:
+        state = game.op('game_state')
+        report['paper_theatre'] = {
+            'page': int(state['page'][0]),
+            'output': game.op('OUT_GAME').inputs[0].path,
+            'shaders': {node.name: str(node.compileResult) for node in (spread, game.op('book_folio'))},
+            'atlases': {n.name: [n.width, n.height] for n in game.ops('book_plate_*','book_lettering')},
+            'guardian_mesh_points': [game.op('boss_rig/' + part + '/mesh').numPoints
+                                     for part in ('Alpha_Joints', 'Alpha_Surface')],
+            'valid_pose': bool(state['camera_tracking'][0]),
+            'controller': bool(state['connected'][0]),
+        }
     (base / '.runtime' / 'release_check.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     game.op('OUT_GAME').save(str(base / '.runtime' / 'game_preview.png'))

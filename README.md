@@ -1,29 +1,33 @@
-# Lantern · TouchDesigner 动作交互实验
+# 纸间游记 · Lantern
 
-本分支的最新版请打开 **Lantern_AnimatedDoors.toe**。两关分别使用灯笼屋和祭典街的场景插画。Boss 倒下后，右侧门框从下往上亮起，双箭头从左到右依次点亮。第一关从最高一级台阶向右跳进门即可换关，第二关进入右侧的门即可通关。手柄 △ 或键盘 V 释放月牙回刃。
+打开 **Lantern_PaperTheatre.toe**，进入三张可以玩的立体贺卡。一个人用摄像头操作纸机关，另一个人用手柄控制小骑士。先看守书人示范，再看页脚提示和场景中亮起的机关。每页收齐过关印后，走进右侧书签即可翻页。
 
-![月牙回刃实机画面](docs/crescent-preview.png)
+![灯影巷实机画面](docs/paper-theatre.png)
 
-基于 TouchDesigner 的 2.5D 侧视角动作游戏：PS5 DualSense 控制小骑士，摄像头识别真人身体和双手动作并驱动 Boss。主要逻辑由 Script CHOP／Python 实现，材质和特效使用 GLSL。
+[观看两次连续翻页的 TD 实机录制](docs/paper-theatre-turn.mp4)
 
-![游戏画面](docs/gameplay.png)
+| 书页 | 镜头前做什么 | 用小骑士做什么 |
+| --- | --- | --- |
+| 灯影巷 | 举起一只手，让纸灯接住光 | 面向每盏灯，在挥剑范围内按 □ 点亮它 |
+| 潮汐折桥 | 向两侧张开双臂，等两片桥叶铺开 | 从左岸靠近中缝，向右按 ○ 或 R1 冲过水面，到对岸落地 |
+| 月下双铃 | 先放低双手选低铃，再举起一只手选高铃 | 面向铃，在月牙射程内按 △，让回刃依次敲响两只铃 |
 
-支持奔跑、平滑转身、跳跃／二段跳、闪避、横向／上劈／空中下劈、受击无敌、碰撞伤害和按 Boss 四肢运动方向计算的击退。武器使用模型内的原始网格，仅在攻击时显示；刀光和闪避各使用一张 4×3、12 帧图集。Boss 使用姿态及手部关键点、骨架局部旋转、关节约束和时间平滑。
+摄像头能看见肩、腕时，守书人跟随真人动作。没有有效姿态时，守书人会循环示范；单人可按住手柄 **L1** 代做当前手势，或用键盘 **J** 举手、**K** 展臂、**L** 放低手。键盘玩家用 **A / D** 移动、**Z** 跳跃、**X** 冲刺、**C** 挥剑、**V** 投掷、**R** 重试当前页。
+
+本版从双关卡分支的动画门版本继续制作。旧版战斗仍可打开 `Lantern_AnimatedDoors.toe` 游玩，其中保留真人 Boss 四肢碰撞、击退和动画出口。贺卡篇中，原先的 Boss 扮演协作守书人。
 
 ## 下载与启动
 
 开发与打包版本：Windows，TouchDesigner **2023.11600**。需要支持该版本的显卡和有效 TD 许可；TouchDesigner 本身不包含在仓库里。其他版本未验证。
 
-1. 安装 [Git LFS](https://git-lfs.com/)，然后克隆整个仓库：
+1. 完整工程目录可直接使用。从 Git 检出时，在包含本篇的分支目录里取回 Git LFS 文件。
 
    ```powershell
    git lfs install
-   git clone --branch feature/atlantis-crescent https://github.com/ab123333/touchdesigner-lantern.git
-   cd touchdesigner-lantern
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_AnimatedDoors.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
+2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
 4. 在 `/project1/MediaPipe` 选择本机摄像头并授权相机访问。保证光照、手部和关节可见。首次打开可能需要刷新组件；此时游戏仍可使用键盘操作。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
@@ -38,6 +42,7 @@
 | 跳跃／二段跳 | × | Z |
 | 闪避 | ○ 或 R1 | X |
 | 攻击 | □ | C |
+| 月牙回刃 | △ | V |
 | 上劈／空中下劈 | 摇杆上／下 + 攻击 | W / S + C |
 | 重置 | — | R |
 
@@ -46,7 +51,10 @@
 ## 仓库内容
 
 ```text
-Lantern.toe              可直接打开的完整 TD 工程（Git LFS）
+Lantern_PaperTheatre.toe  三页立体贺卡（Git LFS）
+Lantern_AnimatedDoors.toe 双关卡动画门版
+assets/storybook/        纸雕部件与中文页脚字样图集
+touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
 assets/vfx/              刀光、闪避的原始序列图集
 src/tdmotion/            游戏、动画、骨架重定向的独立 Python 算法
@@ -68,6 +76,10 @@ python tools/verify_bundle.py
 ```
 
 ## 修改和排查
+
+立体贺卡的正面、折脚、投影和书页都在同一三维坐标系中。书页绕书脊转动，纸片在它所属书页的局部空间绕底边折下或立起。骑士、守书人和月牙分别渲染到独立的透明 TOP，再作为纸件参与深度判断。原始 FBX、手部骨架和游戏碰撞仍驱动这些画面。查看 `touchdesigner/storybook/book.frag` 可以调整纸件的尺寸、前后位置和铰链；`src/tdmotion/storybook.py` 管理机关、通关和翻页时序。
+
+造型研究参考了 iam小韩展示的《The Folded Atlas》翻页，以及太阳系睡眠展示的插接式树冠、折屋和纸树立起的过程。本篇的纸景图集由仓库内的绘制程序生成。[翻页示例](https://www.douyin.com/video/7711158561259485923) · [纸艺风制作示例](https://www.douyin.com/video/7712495094833679865)
 
 源码映射见 `docs/embedded_sources.json`。`touchdesigner/embedded` 是发布工程内实际 DAT／Shader 的导出；只修改外部 `.py` 不会自动覆盖已内嵌的 DAT。修改时应在 TD 对应 DAT 中更新，并另存工程。可复用算法位于 `src/tdmotion`。
 

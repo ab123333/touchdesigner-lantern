@@ -7,6 +7,31 @@
       "sha256": "3bf1fc3b865de3f42689597b6a5600aaf463e12b91a4e13189821ec64ab3c6c1"
     },
     {
+      "path": "Lantern_Crescent.toe",
+      "bytes": 181333280,
+      "sha256": "4fa035166a2279c979a4681f22a505e16437ac9a7a6802d46b04b03c7549f154"
+    },
+    {
+      "path": "Lantern_AnimatedDoors.toe",
+      "bytes": 181334080,
+      "sha256": "5adcf62320c06e31f3cb8b1e1ce1fec106590036743d9d77feb5f54a684ce3a2"
+    },
+    {
+      "path": "Lantern_PaperTheatre.toe",
+      "bytes": 181355296,
+      "sha256": "9460aac969d3e6038dd52f7eb61067218888824b263ef249118074b4125981a4"
+    },
+    {
+      "path": "assets/level_art/stage1.png",
+      "bytes": 1965810,
+      "sha256": "1a24703721261705ef15fd492828047c16afcbff808203e95aedff1d55475ace"
+    },
+    {
+      "path": "assets/level_art/stage2.png",
+      "bytes": 2591644,
+      "sha256": "57ddd96f45bf35c19ac8498f66b9e0898dfd550291a04a26078970fc9013f4f8"
+    },
+    {
       "path": "assets/models/knight.fbx",
       "bytes": 507276,
       "sha256": "385f56899e57fb40b6e9d64a2ba09336556da310937f625ea6713c94f90fbbf7"
@@ -15,6 +40,26 @@
       "path": "assets/models/y_bot.fbx",
       "bytes": 1982368,
       "sha256": "75c119dfcedda38d2a61e703fe50c05a56da7b6386becd6d727e7ac268e48ab8"
+    },
+    {
+      "path": "assets/storybook/folio_bells.png",
+      "bytes": 1049076,
+      "sha256": "f440a775435084df9f4e97fd027f4d60159e55761f928a6b755f69cef71fa7f6"
+    },
+    {
+      "path": "assets/storybook/folio_lantern.png",
+      "bytes": 1055278,
+      "sha256": "cbabcd15353b14c30baec7d43aa58867264dc7cf60bec1f128f5db3337232b41"
+    },
+    {
+      "path": "assets/storybook/folio_tide.png",
+      "bytes": 1011748,
+      "sha256": "c21bc1f8eec24d115d44246fc9968b21b0fc43738fa0a5baf05e14d9f02660f9"
+    },
+    {
+      "path": "assets/storybook/lettering.png",
+      "bytes": 89002,
+      "sha256": "14c7e3cff38e4211c07cc4a23dad9f341458ca3bb5ba94b0eaff097db3db170f"
     },
     {
       "path": "assets/vfx/knight_dash_atlas.png",
