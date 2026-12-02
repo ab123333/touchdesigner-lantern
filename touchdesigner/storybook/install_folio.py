@@ -49,19 +49,19 @@ def install_folio(game, repo):
               for i, short in enumerate(("lantern", "tide", "bells"))]
     actor = game.op("book_actors")
     actor.nodeX, actor.nodeY = 680, 225
-    layers = [actor] + plates + [game.op("book_guardian_actor"), game.op("book_moon_actor")]
+    layers = [actor] + plates + [game.op("book_moon_actor")]
     art = shader("book_spread", "book.frag", layers, [
         ("uBook", ("page","next_page","turn","book_time")),
         ("uAction", ("pose_charge","mask","objective_flash","goal_ready")),
         ("uStage", ("bridge","bell_high","finished","pose_active")),
-        ("uCast", ("x","y","boss_x",1.5)),
+        ("uCast", ("x","y","camera_settle","target_x")),
         ("uBlade", ("blade_x","blade_y","blade_phase",0.0)),
     ], 910, 120)
     lettering = image_reader("book_lettering", "lettering.png", -365)
     hud = shader("book_folio", "folio.frag", [art, lettering], [
         ("uPage", ("page","mask","goal_ready","finished")),
-        ("uPose", ("camera_tracking","manual_pose","pose_charge","bell_high")),
-        ("uPlay", ("connected","turn","pad_pose","book_time")),
+        ("uPose", ("camera_tracking","pose_active","pose_charge","bell_high")),
+        ("uPlay", ("connected","turn","camera_settle","book_time")),
     ], 1130, 120)
     output = game.op("OUT_GAME")
     output.inputConnectors[0].connect(hud)

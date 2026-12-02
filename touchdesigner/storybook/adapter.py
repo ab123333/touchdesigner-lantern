@@ -5,13 +5,13 @@ import time
 
 def pose_gestures(points, aspect=16 / 9):
     """Return tracked, raised, open and low from normalized image landmarks."""
-    if len(points) < 25:
+    if len(points) < 17 or not math.isfinite(aspect) or aspect <= 0.:
         return False, 0., 0., 0.
 
     def visible(index):
         p = points[index]
-        return (min(p.get('visibility', 1.), p.get('presence', 1.)) >= .45
-                and math.isfinite(p['x']) and math.isfinite(p['y']))
+        return (isinstance(p, dict) and p.get('visibility', 1.) >= .45 and p.get('presence', 1.) >= .45
+                and 0. <= p.get('x', -1.) <= 1. and 0. <= p.get('y', -1.) <= 1.)
 
     if not all(visible(i) for i in (11, 12)):
         return False, 0., 0., 0.
@@ -28,9 +28,9 @@ def pose_gestures(points, aspect=16 / 9):
     if not heights:
         return False, 0., 0., 0.
     raised = ramp(max(heights), .12, .62)
-    low = ramp(-min(heights), .30, .88) * (1. - raised)
-    spread = 0.
+    low = spread = 0.
     if len(heights) == 2:
+        low = ramp(-max(heights), .30, .88)
         # Independently extend both arms outwards; a sideways lean cannot open the bridge.
         sign = 1 if shoulders[0]['x'] > shoulders[1]['x'] else -1
         outreaches = [(points[15 + i]['x'] - shoulders[i]['x']) * (1 - 2*i)
@@ -63,7 +63,7 @@ class CameraPose:
                 resolution = packet.get('resolution') or {}
                 aspect = resolution.get('width', 1280) / (resolution.get('height') or 720)
                 self.sample = pose_gestures(people[0], aspect) if people else (False, 0., 0., 0.)
-            except (ValueError, KeyError, IndexError, TypeError):
+            except (ValueError, KeyError, IndexError, TypeError, AttributeError):
                 self.sample = False, 0., 0., 0.
         return self.sample
 
@@ -85,21 +85,11 @@ def read_controls(g, now):
     if key('w') or key('s'):
         aim = float(key('w')) - float(key('s'))
     tracked, raised, spread, low = _camera.read(op('/project1/MediaPipe'), now)
-    manual_pose = key('j'), key('k'), key('l')
-    pad_pose = (button('b5') and not tracked and not any(manual_pose)
-                and not _game.goal_ready and _game.turn_elapsed is None and not _game.finished)
-    if any(manual_pose):
-        raised, spread, low = manual_pose
-    elif pad_pose:
-        spread = _game.page == 1
-        low = _game.page == 2 and not (_game.mask & 1)
-        raised = not (spread or low)
     values = BookInput(move=move, aim=aim, jump=button(g.par.Jumpbutton.eval()) or key('z'),
                        dash=button(g.par.Dashbutton.eval()) or button('b6') or key('x'),
                        attack=button(g.par.Attackbutton.eval()) or key('c'),
                        reset=button('b10') or key('r'), throw=button('b4') or key('v'),
-                       raised=raised, spread=spread, low=low, tracked=tracked,
-                       manual=any(manual_pose) or pad_pose, pad_pose=pad_pose)
+                       raised=raised, spread=spread, low=low, tracked=tracked)
     return values, connected
 
 
@@ -108,58 +98,19 @@ _camera = CameraPose()
 _last_time = None
 _last_frame = None
 _channels = {}
-_tracker_mix = 0.
-
-
-def guide_angles(page, high, elapsed):
-    """Local arm pitch for a paper pull-tab demonstration, verified against Y Bot FK."""
-    # Rise into the gesture, pause for imitation, and return gently to rest.
-    wave = (1. - math.cos(elapsed * 2. * math.pi / 4.8)) * .5
-    reach = min(1., wave * 1.7)
-    reach = reach * reach * (3. - 2. * reach)
-    rest = (49., 10., 49., 10.)
-    target = ((-44., -31., 57., 9.) if page == 0 or (page == 2 and high)
-              else (1., -3., 1., -3.) if page == 1 else (70., 8., 70., 8.))
-    return tuple(a + (b - a) * reach for a, b in zip(rest, target))
-
-
-def paper_rotation(segment, axis):
-    # The Script CHOP reads raw camera packets only. Bones consume its result
-    # in one direction, so evaluating skinning never recooks its own inputs.
-    state = op('/project1/knight_game/game_state')
-    side = 'left' if segment.startswith('Left') else 'right'
-    is_upper = segment.endswith('Arm') and not segment.endswith('ForeArm')
-    if axis == 'rx':
-        angle = _value(state, 'guide_' + side + ('_arm' if is_upper else '_elbow'))
-    elif axis == 'rz' and is_upper:
-        angle = 11.61 if side == 'left' else -11.61
-    else:
-        angle = 0.
-    mix = _value(state, 'guide_tracking')
-    if mix <= 0.:
-        return angle
-    live = _value(op('/project1/null_retarget'), 'mixamorig_' + segment + '_' + axis)
-    delta = (live - angle + 180.) % 360. - 180.
-    return angle + mix * delta
 
 
 def step_book(dt, controls, connected=False):
     """Shared by the live CHOP and deterministic native playback checks."""
-    global _tracker_mix
     result = _game.advance(dt, controls)
-    _tracker_mix = approach(_tracker_mix, float(controls.tracked), 5. * dt)
-    guide = guide_angles(result['page'], result['bell_high'], result['book_time'])
-    result.update(guide_tracking=_tracker_mix, guide_left_arm=guide[0], guide_left_elbow=guide[1],
-                  guide_right_arm=guide[2], guide_right_elbow=guide[3])
     result.update(connected=float(connected), camera_tracking=float(controls.tracked),
-                  manual_pose=float(controls.manual), pad_pose=float(controls.pad_pose),
-                  boss_tracking=float(controls.tracked),
+                  boss_tracking=0.,
                   input_move=controls.move, input_jump=float(controls.jump),
                   input_attack=float(controls.attack), input_dash=float(controls.dash),
                   input_raise=float(controls.raised), input_spread=float(controls.spread),
                   input_low=float(controls.low), input_throw=float(controls.throw),
                   stage=result['page'] + 1, stage_clear=result['finished'],
-                  boss_hp=30., boss_phase=0., boss_flash=0., boss_x=5.35)
+                  boss_hp=0., boss_phase=0., boss_flash=0.)
     return result
 
 

@@ -18,8 +18,8 @@
     },
     {
       "path": "Lantern_PaperTheatre.toe",
-      "bytes": 181355296,
-      "sha256": "9460aac969d3e6038dd52f7eb61067218888824b263ef249118074b4125981a4"
+      "bytes": 181341680,
+      "sha256": "966b0d222632da6c1e091dda6d370bc2274a6058e829f9f5cae9b591d375054f"
     },
     {
       "path": "assets/level_art/stage1.png",
@@ -58,8 +58,8 @@
     },
     {
       "path": "assets/storybook/lettering.png",
-      "bytes": 89002,
-      "sha256": "14c7e3cff38e4211c07cc4a23dad9f341458ca3bb5ba94b0eaff097db3db170f"
+      "bytes": 79675,
+      "sha256": "d4ec4a37d23b1d9771d0e47a8126bc62b98f892e27978bea4aa5f554fe3aedec"
     },
     {
       "path": "assets/vfx/knight_dash_atlas.png",

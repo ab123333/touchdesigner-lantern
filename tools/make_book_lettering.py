@@ -16,39 +16,17 @@ def line(x, y, words, size=18, face="NotoSerifSC-VF.ttf", anchor="lt"):
     draw.text((x * SCALE, y * SCALE), words, fill=255, font=font, anchor=anchor)
 
 
-def gesture(cx, cy, pose):
-    def pts(coords):
-        return [(int((cx + x) * SCALE), int((cy + y) * SCALE)) for x, y in coords]
-
-    def stroke(coords, width=2):
-        draw.line(pts(coords), fill=255, width=width * SCALE, joint="curve")
-
-    draw.ellipse(pts([(-4, -16), (4, -8)]), outline=255, width=2*SCALE)
-    stroke([(0, -6), (0, 7)])
-    stroke([(-5, 18), (0, 7), (5, 18)])
-    arms = {
-        "raise": [(-11, -17), (-8, -8), (0, -5), (5, -4), (9, 1)],
-        "wide": [(-17, -5), (0, -5), (17, -5)],
-        "low": [(-11, 9), (-7, 1), (0, -5), (7, 1), (11, 9)],
-    }
-    stroke(arms[pose])
-
-
 chapters = [("壹", "灯影巷"), ("贰", "潮汐折桥"), ("叁", "月下双铃")]
 for i, (number, name) in enumerate(chapters):
     y = i * 64
     line(0, y+1, "纸 间 游 记   /   卷 " + number, 13)
     line(0, y+24, name, 30)
 
-for i, (pose, title) in enumerate([("raise","举起一只手"), ("wide","向两侧张开双臂"), ("low","放低双手"), ("raise","举起一只手")]):
+for i, title in enumerate(("举起一只手", "向两侧张开双臂", "放低双手")):
     y = i * 48
-    gesture(285, y+23, pose)
     line(318, y+8, title, 22)
 
-status = [
-    "摄像头就位", "手势已就绪", "单人辅助 · 按住 J", "单人辅助 · 按住 K",
-    "单人辅助 · 按住 L", "键盘手势生效", "单人辅助 · 按住 L1", "L1 辅助手势生效",
-]
+status = ["让肩膀和手腕进入镜头", "已看到你 · 保持手势", "手势已激活"]
 for i, label in enumerate(status):
     line(263, 220+i*25, label, 15, "msyh.ttc")
 
@@ -67,8 +45,6 @@ for i, (title, pad, keys) in enumerate(actions):
 
 line(0, 420, "书签已展开", 23)
 line(0, 460, "本页机关已完成", 15, "msyh.ttc")
-line(0, 500, "过 关 印", 13)
-line(0, 548, "纸", 21)
 line(0, 592, "本 卷 完", 15)
 line(320, 640, "纸间游记", 58, anchor="mt")
 line(320, 726, "两盏灯，一座桥，两声铃。", 23, anchor="mt")

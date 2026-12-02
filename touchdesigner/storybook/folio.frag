@@ -1,7 +1,7 @@
 // Input 0: full spread, input 1: printed lettering mask. Screen design is 1280 x 720.
 uniform vec4 uPage;  // current folio, completion bit mask, exit open, terminal state
-uniform vec4 uPose;  // valid camera, manual gesture, charge, high bell
-uniform vec4 uPlay;  // controller connected, page turn, L1 pose assist, time
+uniform vec4 uPose;  // valid camera, active gesture, charge, high bell
+uniform vec4 uPlay;  // controller connected, page turn, landing progress, time
 out vec4 fragColor;
 
 float box(vec2 p, vec2 a, vec2 b) {
@@ -28,48 +28,56 @@ const vec3 red=vec3(.61,.225,.15);
 const vec3 brass=vec3(.62,.46,.25);
 const vec3 green=vec3(.16,.40,.36);
 vec3 folio(vec2 p, vec3 under, int page) {
-    // Print into the lower margin of the illustrated leaf. Its fold, shadows and
-    // visible stack of sheets continue beneath the lettering on both sides.
-    vec3 col=under, paper=under;
-    p=vec2((p.x-32.)/.95,(p.y-552.)/.82+640.);
-    if(p.y<637. || p.y>719.) return under;
-    col=mix(col,brass,.38*(box(p,vec2(242,646),vec2(243,708))+box(p,vec2(599,654),vec2(600,700))+box(p,vec2(1115,646),vec2(1116,708))));
-    // Small embossed binder's seal next to the chapter imprint.
-    vec2 s=p-vec2(46,675);
-    float stamp=box(s,vec2(-12,-17),vec2(12,17))-box(s,vec2(-10,-15),vec2(10,15));
-    col=mix(col,red,stamp*.86);
-    col=mix(col,red,glyph(p,vec2(35,664),vec2(0,547),vec2(23,29)));
-    col=mix(col,ink,glyph(p,vec2(75,647),vec2(0,float(page*64)),vec2(165,63)));
-    bool done=uPage.z>.5;
-    int action=done?(page==2?4:3):page;
-    int pose=page==0?0:(page==1?1:(uPose.w>.5?3:2));
-    float ready=smoothstep(.65,.97,uPose.z);
-    vec3 liveInk=mix(ink,green,ready);
-    if(done) {
-        col=mix(col,green,glyph(p,vec2(281,649),vec2(0,417),vec2(170,33)));
-        col=mix(col,letter,glyph(p,vec2(282,684),vec2(0,458),vec2(200,23)));
-    } else {
-        col=mix(col,liveInk,glyph(p,vec2(270,643),vec2(259,float(pose*48)),vec2(325,45)));
-        int aid=pose==0||pose==3?2:(pose==1?3:4);
-        int status=uPlay.z>.5?7:(uPose.y>.5?5:(uPose.x>.5?(ready>.8?1:0):(uPlay.x>.5?6:aid)));
-        col=mix(col,letter,glyph(p,vec2(329,686),vec2(263,220+float(status*25)),vec2(240,23)));
-        col=mix(col,brass,.36*box(p,vec2(277,697),vec2(310,699)));
-        col=mix(col,green,box(p,vec2(277,696),vec2(277+33.*clamp(uPose.z,0.,1.),700)));
-    }
-    col=mix(col,ink,glyph(p,vec2(674,648),vec2(600,float(action*100)),vec2(440,35)));
-    col=mix(col,letter,glyph(p,vec2(675,685),vec2(600,float(action*100)+(uPlay.x>.5?38.:68.)),vec2(435,24)));
-    col=mix(col,letter,glyph(p,vec2(1155,652),vec2(0,498),vec2(85,20)));
-    int seals=page==1?1:2;
+    // Transparent corner lettering keeps the stage continuous to all four edges.
+    bool done = uPage.z > .5;
+    bool sensed = uPose.x > .5;
+    bool activePose = sensed && uPose.y > .5;
+    vec3 cream = vec3(.985,.948,.834);
+    vec3 lamp = vec3(.98,.75,.37);
+    vec3 mint = vec3(.58,.88,.73);
+    float leave = 1.-smoothstep(.015,.17,uPlay.y);
+    float arrive = smoothstep(.18,.85,uPlay.z);
+    float opacity = leave * arrive;
+    vec3 col = under;
+    float corner = exp(-pow(p.x/239.,2.)-pow(p.y/113.,2.));
+    col = mix(col, vec3(.06,.12,.12), .69*corner);
+    col = mix(col, cream, glyph(p,vec2(31,22),vec2(0,float(page*64)),vec2(185,61)));
+    int seals = page==1?1:2;
     for(int i=0;i<2;i++) {
         if(i>=seals) break;
-        vec2 center=vec2(1177.+(float(i)-float(seals-1)*.5)*25.,690.);
-        bool stamped=(int(uPage.y+.5)&(1<<i))!=0 || done;
-        float outer=disk(p,center,8.);
-        float inner=disk(p,center,6.);
-        col=mix(col,stamped?red:brass,outer-(stamped?.08:1.)*inner);
-        if(stamped) col=mix(col,paper,disk(p,center,1.8));
+        vec2 c=vec2(38.+17.*float(i),90.);
+        bool marked=(int(uPage.y+.5)&(1<<i))!=0;
+        col=mix(col,marked?lamp:cream,(disk(p,c,4.8)-(marked?0.:disk(p,c,3.4)))*.95);
     }
-    return mix(col,paper,smoothstep(0.,.16,uPlay.y)*(1.-smoothstep(.90,1.,uPlay.y)));
+
+    vec2 a = vec2(25,629), b = vec2(622,700);
+    float panel = box(p,a,b);
+    if(panel>0.) {
+        vec3 backing = vec3(.075,.135,.132)+(grain(floor(p))-.5)*.017;
+        col=mix(col,backing,.91*panel);
+        col=mix(col,brass,.68*box(p,a,a+vec2(3,71)));
+        col=mix(col,cream,.25*box(p,vec2(282,643),vec2(283,685)));
+        if(done) {
+            col=mix(col,lamp,glyph(p,vec2(48,640),vec2(0,417),vec2(197,32)));
+            col=mix(col,cream,glyph(p,vec2(49,674),vec2(0,458),vec2(205,23)));
+        } else {
+            int pose=page==0?0:(page==1?1:(uPose.w>.5?0:2));
+            int status=sensed?(activePose?2:1):0;
+            vec3 accent=activePose?mint:(sensed?lamp:cream);
+            vec2 lens=vec2(55,652);
+            float cameraBody=box(p,lens+vec2(-11,-7),lens+vec2(11,8))-box(p,lens+vec2(-9,-5),lens+vec2(9,6));
+            cameraBody+=box(p,lens+vec2(-6,-10),lens+vec2(1,-7));
+            col=mix(col,accent,clamp(cameraBody+disk(p,lens,4.)-disk(p,lens,2.5),0.,1.));
+            col=mix(col,cream,glyph(p,vec2(79,641),vec2(318,float(pose*48+7)),vec2(198,30)));
+            col=mix(col,accent,glyph(p,vec2(79,675),vec2(263,220+float(status*25)),vec2(201,23)));
+            col=mix(col,brass,.52*box(p,vec2(44,679),vec2(66,681)));
+            col=mix(col,mint,box(p,vec2(44,678),vec2(44+22.*clamp(uPose.z,0.,1.),682)));
+        }
+        int action=done?(page==2?4:3):page;
+        col=mix(col,cream,glyph(p,vec2(305,641),vec2(600,float(action*100)+2.),vec2(314,33)));
+        col=mix(col,vec3(.87,.84,.73),glyph(p,vec2(306,675),vec2(600,float(action*100)+(uPlay.x>.5?38.:68.)),vec2(312,23)));
+    }
+    return mix(under,col,opacity);
 }
 vec3 endpaper(vec2 p, vec3 bg) {
     vec2 a=vec2(304,174),b=vec2(976,546);

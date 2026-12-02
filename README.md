@@ -1,6 +1,6 @@
 # 纸间游记 · Lantern
 
-打开 **Lantern_PaperTheatre.toe**，进入三张可以玩的立体贺卡。一个人用摄像头操作纸机关，另一个人用手柄控制小骑士。先看守书人示范，再看页脚提示和场景中亮起的机关。每页收齐过关印后，走进右侧书签即可翻页。
+打开 **Lantern_PaperTheatre.toe**，进入三张可以玩的立体贺卡。翻页时能看到整本书，书页落平后镜头降低并推到小骑士身边。镜头前的人用手势激活机关，手柄玩家操作小骑士完成挑战。收齐本页的过关印后，走进右侧书签即可翻页。
 
 ![灯影巷实机画面](docs/paper-theatre.png)
 
@@ -12,9 +12,9 @@
 | 潮汐折桥 | 向两侧张开双臂，等两片桥叶铺开 | 从左岸靠近中缝，向右按 ○ 或 R1 冲过水面，到对岸落地 |
 | 月下双铃 | 先放低双手选低铃，再举起一只手选高铃 | 面向铃，在月牙射程内按 △，让回刃依次敲响两只铃 |
 
-摄像头能看见肩、腕时，守书人跟随真人动作。没有有效姿态时，守书人会循环示范；单人可按住手柄 **L1** 代做当前手势，或用键盘 **J** 举手、**K** 展臂、**L** 放低手。键盘玩家用 **A / D** 移动、**Z** 跳跃、**X** 冲刺、**C** 挥剑、**V** 投掷、**R** 重试当前页。
+面向摄像头，让肩膀和手腕进入画面。左下角显示当前需要的手势、跟踪状态和小骑士要做的动作。展臂和放低双手需要两侧手腕同时可见。手势信号直接来自摄像头，手柄和键盘控制骑士。键盘用 **A / D** 移动、**Z** 跳跃、**X** 冲刺、**C** 挥剑、**V** 投掷、**R** 重试当前页。
 
-本版从双关卡分支的动画门版本继续制作。旧版战斗仍可打开 `Lantern_AnimatedDoors.toe` 游玩，其中保留真人 Boss 四肢碰撞、击退和动画出口。贺卡篇中，原先的 Boss 扮演协作守书人。
+本版从双关卡分支的动画门版本继续制作。旧版战斗可打开 `Lantern_AnimatedDoors.toe` 游玩，其中保留真人 Boss 四肢碰撞、击退和动画出口。
 
 ## 下载与启动
 
@@ -29,7 +29,7 @@
 
 2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
-4. 在 `/project1/MediaPipe` 选择本机摄像头并授权相机访问。保证光照、手部和关节可见。首次打开可能需要刷新组件；此时游戏仍可使用键盘操作。
+4. 在 `/project1/MediaPipe` 选择本机摄像头并允许访问。面向镜头，让肩膀和手腕入画。左下角会显示跟踪状态。骑士随时可以移动，机关会等待本页所需的手势。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
 
 不要直接使用 GitHub 的普通 “Download ZIP” 来获取大文件：它可能只含 Git LFS 指针。如果 Releases 中提供完整资源包，也可下载该 ZIP 并整体解压。
@@ -77,13 +77,13 @@ python tools/verify_bundle.py
 
 ## 修改和排查
 
-立体贺卡的正面、折脚、投影和书页都在同一三维坐标系中。书页绕书脊转动，纸片在它所属书页的局部空间绕底边折下或立起。骑士、守书人和月牙分别渲染到独立的透明 TOP，再作为纸件参与深度判断。原始 FBX、手部骨架和游戏碰撞仍驱动这些画面。查看 `touchdesigner/storybook/book.frag` 可以调整纸件的尺寸、前后位置和铰链；`src/tdmotion/storybook.py` 管理机关、通关和翻页时序。
+立体贺卡的纸件、折脚、投影和书页共用一个三维坐标系。翻页时，书页绕书脊转动，纸件绕自身底边折下或立起。骑士和月牙分别渲染到透明 TOP，再作为纸件参与深度判断。可以在 `touchdesigner/storybook/book.frag` 调整镜头、纸件位置和铰链，在 `src/tdmotion/storybook.py` 调整机关和翻页时序。摄像头手势读取 MediaPipe 的肩膀和手腕关键点，入口在 `touchdesigner/storybook/adapter.py`。
 
 造型研究参考了 iam小韩展示的《The Folded Atlas》翻页，以及太阳系睡眠展示的插接式树冠、折屋和纸树立起的过程。本篇的纸景图集由仓库内的绘制程序生成。[翻页示例](https://www.douyin.com/video/7711158561259485923) · [纸艺风制作示例](https://www.douyin.com/video/7712495094833679865)
 
 源码映射见 `docs/embedded_sources.json`。`touchdesigner/embedded` 是发布工程内实际 DAT／Shader 的导出；只修改外部 `.py` 不会自动覆盖已内嵌的 DAT。修改时应在 TD 对应 DAT 中更新，并另存工程。可复用算法位于 `src/tdmotion`。
 
-启动后 `.runtime/release_check.json` 检查资源位置、贴图尺寸、Shader／脚本错误；`game_health.json` 和 `retarget_health.json` 提供运行诊断。该目录不进入 Git。未连接手柄时的 joystick warning 属于硬件状态；摄像头权限、驱动和 USB 手柄映射需要在使用者机器上配置。
+启动后可在 `.runtime/release_check.json` 查看资源位置、贴图尺寸及 Shader、脚本错误。立体贺卡的 `.runtime/gesture_health.json` 每两秒更新一次，记录最近姿态包的年龄、是否看见肩腕和机关手势是否已激活。旧版战斗工程的诊断文件为 `game_health.json` 和 `retarget_health.json`。
 
 单目摄像头在遮挡、出画和快速运动下可能丢失关节；当前实现使用限角、平滑和短时保持，不能保证动作捕捉与真人完全一致。本仓库是实验性项目，非《空洞骑士》官方项目。
 

@@ -62,8 +62,9 @@ def check():
             'output': game.op('OUT_GAME').inputs[0].path,
             'shaders': {node.name: str(node.compileResult) for node in (spread, game.op('book_folio'))},
             'atlases': {n.name: [n.width, n.height] for n in game.ops('book_plate_*','book_lettering')},
-            'guardian_mesh_points': [game.op('boss_rig/' + part + '/mesh').numPoints
-                                     for part in ('Alpha_Joints', 'Alpha_Surface')],
+            'camera_settle': float(state['camera_settle'][0]),
+            'guardian_present': any(game.op(name) is not None
+                                    for name in ('boss_rig', 'book_guardian_actor', 'book_guardian_fragment')),
             'valid_pose': bool(state['camera_tracking'][0]),
             'controller': bool(state['connected'][0]),
         }

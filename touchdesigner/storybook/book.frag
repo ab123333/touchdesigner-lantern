@@ -1,8 +1,8 @@
-// Pop-up greeting card. Inputs: knight, three sprite atlases, guardian, crescent.
+// Pop-up greeting card. Inputs: knight, three sprite atlases, crescent.
 uniform vec4 uBook;   // page, destination page, turn phase, seconds
 uniform vec4 uAction; // gesture charge, objective bit mask, flash, exit open
 uniform vec4 uStage;  // bridge extension, selected upper bell, end, live pose
-uniform vec4 uCast;  // Knight and guardian world-space foot positions (xy, xy)
+uniform vec4 uCast;  // Knight foot x/y, page landing progress, reserved
 uniform vec4 uBlade; // Crescent world position (xy) and active flag
 out vec4 fragColor;
 
@@ -44,9 +44,7 @@ void lantern(inout vec3 color,vec2 pixel,float x,float charge,float lit,float cl
     paint(color,vec3(.34,.25,.21),lineDist(p,vec2(-8,37),vec2(-1,20))-.75);
     float wave=sin(clock*1.6+x)*.025 + sin(clock*5.)*.028*charge;
     p=rotateBy(wave)*(p-vec2(0,19))+vec2(0,19);
-    float warmth=clamp(.2*charge+.87*lit,0.,1.);
-    float airy=exp(-dot(p,p)/520.)*warmth;
-    color=mix(color,vec3(1.,.76,.30),airy*.54);
+    float warmth=clamp(.78*charge+.98*lit,0.,1.);
     // Octagonal sides and pleated ribs of a real paper lantern.
     float shade=boxDist(p-vec2(2,-3),vec2(12,16));
     color=mix(color,ink,.34*cover(shade));
@@ -56,6 +54,7 @@ void lantern(inout vec3 color,vec2 pixel,float x,float charge,float lit,float cl
     paper*=.90+.10*cos(p.x*.22);
     paint(color,paper,shell);
     if(shell<0.){
+        color=mix(color,vec3(1.,.95,.67),.65*warmth*exp(-dot(p,p)/112.));
         float ribs=min(abs(abs(p.x)-7.)-.5,abs(abs(p.y)-9.)-.36);
         color=mix(color,vec3(.58,.30,.16),cover(ribs)*.56);
         float emblem=abs(abs(p.x)+abs(p.y)-5.3)-.8;
@@ -67,6 +66,11 @@ void lantern(inout vec3 color,vec2 pixel,float x,float charge,float lit,float cl
     }
     paint(color,gold,lineDist(p,vec2(0,-18.),vec2(0,-25.))-.8);
     paint(color,vec3(.72,.30,.19),max(abs(p.x)-2.,abs(p.y+27.)-3.6));
+    if(charge>.22&&lit<.5){
+        vec2 ray=abs(p-vec2(0.,1.));
+        float mark=lineDist(ray,vec2(17.5,7.),vec2(18.,7.)+vec2(6.,3.)*charge)-.85;
+        paint(color,mix(gold,stock,charge),mark);
+    }
     if(lit>.5){
         float spark=abs(p.x-17.)+abs(p.y-18.)*.65-(1.7+.85*sin(clock*3.+x));
         paint(color,stock,spark);
@@ -158,7 +162,7 @@ void leafDoor(inout vec3 color,vec2 pixel,float opened,float clock,int page){
 vec3 rayO,rayD,bestColor;
 float bestDepth;
 vec2 pixelUV;
-float clockS;
+float clockS,nearView;
 const float frontZ=-3.57, backZ=6.85, bookWidth=8.84;
 const vec3 ivory=vec3(.936,.854,.687);
 const vec3 forest=vec3(.104,.204,.192);
@@ -237,6 +241,15 @@ void folioBoard(int chapter,float side,float ang,float rise,bool moving){
                 paper=mix(vec3(.28,.49,.52),vec3(.62,.75,.70),.28+.18*sin(z*26.+x*2.+clockS*1.2));
             }
         }
+        // From the playing lane the paper reads as the landscape under the
+        // knight. The binder's ruling and colophon return on the pullback.
+        vec3 field=mix(ivory,edgeInk(chapter),.31+.075*sin(.67*x+z*.44));
+        field+=vec3(.03,.024,.012)*sin(z*7.+sin(x*.49))*.15;
+        float trail=1.-smoothstep(.045,.18,abs(z+.36+.10*sin(.61*x)));
+        field=mix(field,stock,.22*trail);
+        if(chapter==1 && abs(x)<1.45 && z<1.28 && z>-.47)
+            field=mix(vec3(.19,.49,.53),vec3(.61,.81,.74),.30+.15*sin(z*21.+x*2.+clockS));
+        paper=mix(paper,field+f*.022,nearView);
         // Side lighting increases with the physical angle of the sheet.
         paper*=.83+.17*cos(ang)+.07*sin(ang);
         put(paper,d,moving?-.014:.002);
@@ -273,11 +286,10 @@ vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
     }
     vec2 point=bounds.xy+vec2((uv.x-.5)*bounds.z,uv.y*bounds.w);
     vec2 screen=world(point.x,point.y);
-    if(tile== -10||tile== -11||tile== -12){
+    if(tile== -10||tile== -12){
         vec4 sampleInk;
         if(tile== -10)sampleInk=texture(sTD2DInputs[0],screen/resolution);
-        else if(tile== -11)sampleInk=texture(sTD2DInputs[4],screen/resolution);
-        else sampleInk=texture(sTD2DInputs[5],screen/resolution);
+        else sampleInk=texture(sTD2DInputs[4],screen/resolution);
         float coverage=max(sampleInk.a, smoothstep(.025,.55,max(max(sampleInk.r,sampleInk.g),sampleInk.b))*.93);
         if(coverage<.035)return vec4(0.);
         vec3 pigment=sampleInk.rgb/max(coverage,.22);
@@ -295,25 +307,11 @@ vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
         vec2 stand=screen-world(2.3,0.);
         float post=lineDist(stand,vec2(38,0),vec2(38,194))-2.7;
         paint(color,ink,post-1.);paint(color,vec3(.63,.32,.24),post);
-        festivalBell(color,screen,0,1.-uStage.y,flag(mask,0),uAction.z,clockS);
-        festivalBell(color,screen,1,uStage.y,flag(mask,1),uAction.z,clockS);
+        float tuned=live?charge*max(.35,uStage.w):0.;
+        festivalBell(color,screen,0,(1.-uStage.y)*tuned,flag(mask,0),uAction.z,clockS);
+        festivalBell(color,screen,1,uStage.y*tuned,flag(mask,1),uAction.z,clockS);
     }else if(tile== -5){
         leafDoor(color,screen,live?uAction.w:0.,clockS,chapter);
-    }else if(tile== -6){
-        // Guardian's integral scored riser, with fluted side and gilded top edge.
-        float halfW=.39+.065*step(uv.y,.09)+.082*step(.90,uv.y)-.025*uv.y;
-        if(abs(uv.x-.5)<halfW){
-            vec3 vellum=mix(edgeInk(chapter),stock,.44);
-            color=uv.x>.70?vellum*.76:vellum;
-            if(uv.y<.095||uv.y>.90)color=mix(vellum,stock,.35);
-            float key=max(abs(uv.x-.405)-.195,abs(uv.y-.50)-.295);
-            float inset=abs(key)-.009;
-            color=mix(color,vellum*.79,1.-smoothstep(.0,.012,inset));
-            vec2 badge=(uv-vec2(.405,.52))*vec2(1.4,1.);
-            float curl=abs(length(badge)-.082)-.006;
-            color=mix(color,stock,1.-smoothstep(.0,.008,curl));
-            if(abs(badge.x)+abs(badge.y)<.036)color=stock;
-        }
     }else if(tile== -7){
         // A little freestanding arrow shows where to cast the crescent.
         float stem=lineDist(uv,vec2(.50,.0),vec2(.50,.66))-.045;
@@ -486,24 +484,45 @@ void modelLeaf(int chapter,float side,float angle,float opening,bool live,float 
         cutout(chapter,-7,-.8,.14,.59,.31,0.,angle,opening,side,live,lift);
     }
     cutout(chapter,-5,6.75,.025,1.21,1.53,0.,angle,opening,side,live,lift);
-    cutout(chapter,-6,uCast.z,.055,1.45,max(.1,uCast.w),0.,angle,opening,side,live,lift);
-    // Runtime GPU passes are distinct for knight, guardian and boomerang. Their
-    // own foot/pivot supplies the hinge. Energy and weapons move with their actor.
-    cutout(chapter,-11,uCast.z,0.,4.15,4.65,uCast.w-.09,angle,opening,side,live,lift);
     bool resetSpawn=!live&&abs(uBook.x-uBook.y)>.5;
     cutout(chapter,-10,resetSpawn?-6.8:uCast.x,-.055,5.60,4.35,(resetSpawn?0.:uCast.y)-.16,angle,opening,side,live,lift);
     if(live&&uBlade.z>.3)cutout(chapter,-12,uBlade.x,-.079,3.35,2.20,uBlade.y-.91,angle,opening,side,live,lift);
 }
+float cameraRays(vec2 uv,out vec3 origin,out vec3 direction){
+    float progress=clamp(uBook.z,0.,1.);
+    float swing=smoothstep(0.,1.,progress);
+    float dolly=1.-.255*pow(sin(swing*PI),2.);
+    vec2 wideUV=vec2(.50,.115)+(uv-vec2(.50,.115))/dolly;
+    vec2 wideOrigin=vec2((wideUV.x-.5)*20.,(wideUV.y-.30)*11.25);
+    // Look slightly into the route. Near either end the lens stops panning
+    // before the side edges of the leaf enter the field of view.
+    float focusX=3.03*tanh(.42*(uCast.x+.82));
+    vec2 nearOrigin=vec2(focusX,0.)+(uv-vec2(.50,.165))*vec2(10.60,5.9625);
+    float closeness=smoothstep(0.,1.,uCast.z)*(1.-smoothstep(0.,.32,progress));
+    if(uStage.z>.5)closeness=0.;
+    origin=vec3(mix(wideOrigin,nearOrigin,closeness),0.);
+    vec2 wideSlope=wideOrigin*.021-vec2(0.,.50625);
+    vec2 nearSlope=(nearOrigin-vec2(focusX,0.))*.011-vec2(0.,.29);
+    direction=vec3(mix(wideSlope,nearSlope,closeness),1.);
+    return closeness;
+}
+
+vec3 stageSky(int page,vec2 uv,float fiber){
+    vec3 zenith=page==0?vec3(.244,.44,.462):
+                page==1?vec3(.086,.30,.394):vec3(.227,.225,.342);
+    vec3 horizon=page==0?vec3(.92,.792,.619):
+                 page==1?vec3(.57,.76,.736):vec3(.88,.615,.58);
+    float vapor=.13*sin(uv.x*4.6+uv.y*6.)+.045*sin(uv.x*21.-uv.y*8.);
+    float wash=smoothstep(.18,1.10,uv.y+vapor*.23);
+    vec3 sky=mix(horizon,zenith,wash);
+    float brush=.5+.5*sin(uv.y*51.+vapor*6.);
+    sky+=vec3(.031,.025,.017)*pow(brush,12.)*(1.-wash*.6);
+    return sky+fiber*.022;
+}
+
 void main(){
     pixelUV=vUV.st;clockS=uBook.w;
-    // As the broad leaf rises, the lens eases back so the entire upright page stays in view.
-    float progress=clamp(uBook.z,0.,1.);
-    float swing=progress*progress*(3.-2.*progress);
-    float dolly=1.-.255*pow(sin(swing*PI),2.);
-    vec2 view=vec2(.50,.115)+(pixelUV-vec2(.50,.115))/dolly;
-    rayO=vec3((view.x-.5)*20.,(view.y-.30)*11.25,0.);
-    // At z=0 canonical actor coordinates are unchanged. Positive z is the rear.
-    rayD=vec3(rayO.x*.021,rayO.y*.021-.50625,1.);
+    nearView=cameraRays(pixelUV,rayO,rayD);
     bestDepth=999.;
     float noise=grain(pixelUV*resolution)-.5;
     float vignette=clamp(1.05-.62*length((pixelUV-vec2(.45,.58))*vec2(1.,.86)),.38,1.);
@@ -514,8 +533,9 @@ void main(){
     vec3 deskPos=rayO+rayD*deskZ;
     vec2 shadow=max(abs(deskPos.xz-vec2(.12,1.58))-vec2(9.5,5.43),vec2(0));
     bestColor*=1.-.46*exp(-dot(shadow,shadow)*4.);
-    caseBoard();
     int page=clamp(int(floor(uBook.x+.5)),0,2),dest=clamp(int(floor(uBook.y+.5)),0,2);
+    bestColor=mix(bestColor,stageSky(page,pixelUV,noise),nearView);
+    if(nearView<.9999)caseBoard();
     float t=clamp(uBook.z,0.,1.);
 
     bool turning=t>=.0001;

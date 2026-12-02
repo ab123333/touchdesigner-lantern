@@ -12,8 +12,6 @@ class BookInput(Input):
     spread: float = 0.0
     low: float = 0.0
     tracked: bool = False
-    manual: bool = False
-    pad_pose: bool = False
 
 
 LANTERNS = ((-3.1, 1.12), (2.6, 1.12))
@@ -24,6 +22,7 @@ FLOOR = ((-8.0, 8.0, -2.5, 0.0),)
 BANKS = ((-8.0, -1.45, -2.5, 0.0), (1.45, 8.0, -2.5, 0.0))
 BRIDGE = ((-1.45, -.53, -.25, 0.0), (.53, 1.45, -.25, 0.0))
 TURN_SECONDS = 1.65
+CAMERA_SETTLE_SECONDS = .78
 
 
 class StorybookGame(Game):
@@ -37,9 +36,11 @@ class StorybookGame(Game):
         self.finished = False
         self.turn_elapsed = None
         self._open_page(0)
+        self.camera_settle = 1.0
 
     def _open_page(self, page):
         self.page = page
+        self.camera_settle = 0.0
         self.mask = 0
         self.turn_elapsed = None
         self.pose_charge = self.bridge = self.bridge_hold = 0.0
@@ -72,14 +73,17 @@ class StorybookGame(Game):
         return self.mask == (1 if self.page == 1 else 3)
 
     def _pose_step(self, controls):
-        available = controls.tracked or controls.manual
+        if not controls.tracked:
+            self.pose_charge = 0.0
+            self.pose_active = False
+            return
         signal = (controls.raised if self.page == 0 else controls.spread
                   if self.page == 1 else controls.raised if self.mask & 1 else controls.low)
-        confidence = max(0.0, min(1.0, signal)) if available and math.isfinite(signal) else 0.0
+        confidence = max(0.0, min(1.0, signal)) if math.isfinite(signal) else 0.0
         speed = 4.8 if confidence >= self.pose_charge else 2.5
         self.pose_charge = approach(self.pose_charge, confidence, STEP * speed)
         threshold = .43 if self.pose_active else .70
-        self.pose_active = bool(available and self.pose_charge >= threshold)
+        self.pose_active = confidence >= .43 and self.pose_charge >= threshold
 
     def _mark(self, bit):
         self.mask |= bit
@@ -199,12 +203,15 @@ class StorybookGame(Game):
             if self.turn_elapsed + 1e-9 >= TURN_SECONDS:
                 if self.page == 2:
                     self.finished, self.turn_elapsed = True, None
+                    self.camera_settle = 0.0
                 else:
                     self._open_page(self.page + 1)
             return
         if "reset" in edges:
             self._open_page(self.page)
+            self.camera_settle = 1.0
             return
+        self.camera_settle = min(1.0, self.camera_settle + STEP / CAMERA_SETTLE_SECONDS)
         self._pose_step(controls)
         self.objective_flash = max(0.0, self.objective_flash - STEP * 1.6)
         self.mistake_flash = max(0.0, self.mistake_flash - STEP * 1.8)
@@ -237,6 +244,7 @@ class StorybookGame(Game):
             page=self.page, next_page=min(2, self.page + int(turning)),
             turning=float(turning), turn=self.turn_elapsed / TURN_SECONDS if turning else 0.0,
             finished=float(self.finished), mask=self.mask, goal_ready=float(self.goal_ready),
+            camera_settle=self.camera_settle,
             pose_charge=self.pose_charge, pose_active=float(self.pose_active), bridge=self.bridge,
             objective_flash=self.objective_flash, mistake_flash=self.mistake_flash,
             target_x=target[0], target_y=target[1], bell_high=float(bool(self.mask & 1)),

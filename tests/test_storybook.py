@@ -74,14 +74,14 @@ def test_lantern_requires_pose_distance_and_swing_direction():
     walk_to(game, -3.85)
     hold(game, .5, attack=True, raised=1)
     assert game.mask == 0  # stale samples without tracking
-    hold(game, .25, raised=1, manual=True)
-    hold(game, .02, move=-1, raised=1, manual=True)
-    hold(game, .30, attack=True, raised=1, manual=True)
+    hold(game, .25, raised=1, tracked=True)
+    hold(game, .02, move=-1, raised=1, tracked=True)
+    hold(game, .30, attack=True, raised=1, tracked=True)
     assert game.mask == 0
-    hold(game, .02, move=1, raised=1, manual=True)
-    hold(game, .35, attack=True, raised=1, manual=True)
+    hold(game, .02, move=1, raised=1, tracked=True)
+    hold(game, .35, attack=True, raised=1, tracked=True)
     assert game.mask == 1
-    hold(game, .6, attack=True, raised=1, manual=True)
+    hold(game, .6, attack=True, raised=1, tracked=True)
     assert game.hits == 1
     walk_to(game, 6.9)
     assert not game.channels()["turning"]
@@ -91,7 +91,7 @@ def test_lantern_requires_pose_distance_and_swing_direction():
 def test_current_requires_both_bridge_and_dash(pose, dashes):
     game = StorybookGame()
     game._open_page(1)
-    action = dict(manual=True, spread=float(pose))
+    action = dict(tracked=True, spread=float(pose))
     walk_to(game, -1.35, **action)
     state = hold(game, .65, move=1, dash=dashes, **action)
     assert state["goal_ready"] == 0 and state["x"] < 0
@@ -113,14 +113,14 @@ def test_bells_require_a_valid_throw_and_specific_gesture():
     hold(game, .5, throw=True, tracked=True, low=1)
     assert game.mask == 0  # from the left margin the blade falls short
     walk_to(game, -.8)
-    hold(game, 2.0, manual=True, raised=1)
-    hold(game, .50, throw=True, manual=True, raised=1)
+    hold(game, 2.0, tracked=True, raised=1)
+    hold(game, .50, throw=True, tracked=True, raised=1)
     assert game.mask == 0
-    hold(game, 2.1, manual=True, low=1)
-    hold(game, 1.3, throw=True, manual=True, low=1)
+    hold(game, 2.1, tracked=True, low=1)
+    hold(game, 1.3, throw=True, tracked=True, low=1)
     assert game.mask == 1 and game.blade_phase == 0
-    hold(game, .25, manual=True, raised=1)
-    hold(game, .25, throw=True, manual=True, raised=1)
+    hold(game, .25, tracked=True, raised=1)
+    hold(game, .25, throw=True, tracked=True, raised=1)
     assert game.blade_phase == 0 and game.mask == 1  # still in cooldown
 
 
@@ -139,9 +139,35 @@ def test_fixed_step_motion_and_edge_buffering(fps):
 def test_reset_in_current_chapter_clears_only_page_puzzle():
     game = StorybookGame()
     game._open_page(2)
-    walk_to(game, -.8, manual=True, low=1)
-    hold(game, .60, manual=True, low=1, throw=True)
+    walk_to(game, -.8, tracked=True, low=1)
+    hold(game, .60, tracked=True, low=1, throw=True)
     assert game.mask == 1
     state = hold(game, .01, reset=True)
     assert state["page"] == 2 and state["mask"] == 0 and state["blade_phase"] == 0
     assert state["x"] < -6
+
+
+def test_camera_pushes_in_after_landing_and_stays_wide_during_ending():
+    game = StorybookGame()
+    assert game.channels()['camera_settle'] == 1.
+    game.mask = 3
+    game.x = 6.8
+    hold(game, 1/120)
+    hold(game, TURN_SECONDS)
+    assert game.page == 1 and game.camera_settle == 0.
+    assert hold(game, .39)['camera_settle'] == pytest.approx(.5, abs=.013)
+    assert hold(game, .41)['camera_settle'] == 1.
+    game._open_page(2)
+    game.mask = 3
+    game.x = 6.8
+    hold(game, 1/120)
+    assert hold(game, TURN_SECONDS+.25)['finished']
+    assert game.camera_settle == 0.
+    assert hold(game, 1/120, jump=True)['camera_settle'] == 0.
+
+
+def test_lost_pose_clears_charge_and_reacquisition_requires_a_new_gesture():
+    game = StorybookGame()
+    assert hold(game,.4,tracked=True,raised=1)['pose_active']
+    assert hold(game,1/120,tracked=False,raised=1)['pose_charge'] == 0.
+    assert not hold(game,1/120,tracked=True,raised=0)['pose_active']

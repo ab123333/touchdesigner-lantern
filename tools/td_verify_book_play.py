@@ -59,7 +59,29 @@ class BookPlaybackCheck:
             wrists = ((.86, .46), (.14, .46))
         for index, (x, y) in enumerate(wrists, start=15):
             pts[index].update(x=x, y=y)
-        tracked, raised, spread, low = self.module.pose_gestures(pts)
+        # Deliver a fixture through the same WebSocket callback that timestamps
+        # real camera packets, then restore the live camera's input.
+        source = op('/project1/MediaPipe')
+        raw = source.op('pose_results')
+        original = raw.text
+        arrival = source.fetch('retarget_pose_arrived', None)
+        receive = source.op('webserver1_callbacks').module.onWebSocketReceiveText
+        reader = self.module.CameraPose()
+        def send(people):
+            packet = dict(poseResults=dict(landmarks=people), resolution=dict(width=1280, height=720))
+            receive(source.op('webserver1'), None, json.dumps(packet))
+            return time.monotonic()
+        try:
+            now = send([pts])
+            tracked, raised, spread, low = reader.read(source, now)
+            assert reader.read(source, now + .46) == (False, 0., 0., 0.)
+            assert reader.read(source, send([])) == (False, 0., 0., 0.)
+        finally:
+            raw.text = original
+            if arrival is None:
+                source.unstore('retarget_pose_arrived')
+            else:
+                source.store('retarget_pose_arrived', arrival)
         values = dict(raised=raised, spread=spread, low=low)
         selected = {'high':'raised', 'low':'low', 'open':'spread'}[gesture]
         assert tracked and values[selected] > .85, (gesture, values)
@@ -88,17 +110,31 @@ class BookPlaybackCheck:
             assert abs(self.current['turn'] - progress) < .021
             assert self.current['next_page'] == min(2, page+1)
             yield label + suffix
-        self.hold(.48)
-        assert not self.current['turning']
+        for _ in range(55):
+            self.hold(1/120)
+            if not self.current['turning']:
+                break
+        assert not self.current['turning'] and self.current['camera_settle'] == 0.
         if page < 2:
             assert self.current['page'] == page+1 and self.current['mask'] == 0
+            landing = 'p%d' % (page + 2)
+            yield landing + '_landed'
+            self.hold(.39)
+            assert abs(self.current['camera_settle'] - .5) < .013
+            yield landing + '_moving_in'
+            self.hold(.41)
+            assert self.current['camera_settle'] == 1.
+            yield landing + '_settled'
 
     def route(self):
         high, low, spread = self.pose('high'), self.pose('low'), self.pose('open')
         self.hold(.03)
-        assert self.current['page'] == 0 and self.current['mask'] == 0
+        assert self.current['page'] == 0 and self.current['mask'] == 0 and self.current['camera_settle'] == 1.
         yield 'p1_idle'
-        self.walk(-3.95, **high)
+        self.walk(-3.95)
+        self.hold(.38, attack=True)
+        assert not self.current['mask'] and not self.current['pose_charge']
+        self.hold(.4, **high)
         self.hold(.34, attack=True, **high)
         assert self.current['mask'] == 1
         self.hold(.08, **high)
@@ -128,7 +164,7 @@ class BookPlaybackCheck:
             self.hold(1.52)
         assert self.current['goal_ready'] and self.current['hits'] == 5
         yield from self.turn(2)
-        assert self.current['finished'] and self.current['stage_clear']
+        assert self.current['finished'] and self.current['stage_clear'] and not self.current['camera_settle']
         yield 'ending'
         self.hold(.03, jump=True)
         assert self.current['page'] == 0 and self.current['mask'] == 0 and not self.current['finished']
@@ -139,7 +175,7 @@ class BookPlaybackCheck:
         self.module._channels = self.current
         self.module._last_frame = absTime.frame
         self.chop.cook(force=True)
-        for name in ('page','mask','turn','turning','finished','blade_phase','x','input_raise','input_spread'):
+        for name in ('page','mask','turn','turning','finished','camera_settle','blade_phase','x','input_raise','input_spread'):
             assert math.isclose(float(self.chop[name][0]), self.current[name], abs_tol=1e-5), name
         for name in ('art_state', 'slash_state', 'dash_state'):
             node = self.g.op(name)
@@ -152,10 +188,9 @@ class BookPlaybackCheck:
 
     def capture(self):
         self.publish()
-        for name in ('book_actors', 'book_guardian_actor', 'book_moon_actor', 'book_spread', 'book_folio', 'OUT_GAME'):
+        assert self.g.op('boss_rig') is None and self.g.op('book_guardian_actor') is None
+        for name in ('book_actors', 'book_moon_actor', 'book_spread', 'book_folio', 'OUT_GAME'):
             node = self.g.op(name)
-            if node is None and name in ('book_guardian_actor','book_moon_actor'):
-                continue
             assert node is not None, 'Missing render pass ' + name
             node.cook(force=True)
             assert not node.errors(), (node.path, node.errors())
@@ -166,6 +201,8 @@ class BookPlaybackCheck:
         for axis, name in zip('xyzw', ('page','next_page','turn','book_time')):
             value = float(getattr(book.par, 'vec%dvalue%s' % (block,axis)).eval())
             assert math.isclose(value, self.current[name], abs_tol=1e-4), (self.label, name, value, self.current[name])
+        settle = float(getattr(book.par, 'vec%dvaluez' % bindings['uCast']).eval())
+        assert math.isclose(settle, self.current['camera_settle'], abs_tol=1e-4)
         image = self.output.numpyArray(delayed=False)
         assert image is not None and image.shape[:2] == (720, 1280), self.output.path
         rgb = image[::8, ::8, :3].astype(np.float32)
@@ -175,14 +212,16 @@ class BookPlaybackCheck:
         self.output.save(str(dest))
         data = dest.read_bytes()
         assert data.startswith(b'\x89PNG') and len(data) > 10000, dest
-        wanted = ('page','mask','turn','next_page','finished','goal_ready','pose_active',
+        wanted = ('page','mask','turn','next_page','finished','camera_settle','goal_ready','camera_tracking','pose_active',
                   'bridge','x','y','attack','dash','blade_phase','blade_x','blade_y')
         self.samples[self.label] = dict(file=dest.name, frame=absTime.frame, bytes=len(data),
             sha256=hashlib.sha256(data).hexdigest(), channels={k:self.current[k] for k in wanted})
 
     def visual_checks(self, differences, page_motion):
         for a, b in (('p1_idle','p2_bridge'), ('p2_bridge','p3_low'),
-                     ('p1_lit','turn_1_to_2'), ('p3_high','ending')):
+                     ('p1_lit','turn_1_to_2'), ('p3_high','ending'),
+                     ('p2_landed','p2_moving_in'), ('p2_moving_in','p2_settled'),
+                     ('p3_landed','p3_moving_in'), ('p3_moving_in','p3_settled')):
             delta = float(np.abs(self.thumbnails[a] - self.thumbnails[b]).mean())
             differences[a + '/' + b] = delta
             assert delta > .012, ('Indistinguishable displays', a, b, delta)
@@ -199,7 +238,6 @@ class BookPlaybackCheck:
     def reset(self):
         self.module._game = self.module.StorybookGame()
         self.module._camera = self.module.CameraPose()
-        self.module._tracker_mix = 0.
         self.current = self.live_step(0, self.module.BookInput())
         self.module._last_time = time.monotonic()
         self.publish()

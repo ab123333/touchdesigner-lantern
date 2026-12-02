@@ -15,15 +15,33 @@ def install_game(g, repo):
         node.text = source
         return node
 
-    def assign(par, value):
-        par.mode = ParMode.CONSTANT
-        par.val = value
-
     # Keep the former campaign for its material/mesh factory. Only the book lifecycle drives play.
     legacy = g.op('game_lifecycle')
     legacy.par.active = False
     original = legacy.module
     original._blade_nodes = original.setup_blade(g)
+    root = g.parent()
+    root.op('retarget_lifecycle').par.active = False
+    for name in ('book_guardian_actor', 'boss_rig', 'boss_Alpha_Joints_mat',
+                 'boss_Alpha_Surface_mat', 'book_guardian_fragment'):
+        old = g.op(name)
+        if old is not None:
+            old.destroy()
+    slots = g.op('art_slots')
+    for row in slots.rows()[1:]:
+        if row[1].val == 'boss_rig':
+            row[3].val = '0'
+    # The source Mixamo archive is retained in the editor, outside the live game.
+    source_rig = root.op('Y_Bot')
+    source_rig.op('exportAnim').export = False
+    source_rig.par.render = False
+    source_rig.viewer = False
+    source_rig.allowCooking = False
+    for name in ('script1','hand_retarget','filter1','null_retarget'):
+        root.op(name).viewer = False
+    camera = root.op('MediaPipe')
+    camera.par.Detectgestures = False
+    camera.par.Detectposes = True
 
     movement = (repo / 'src/tdmotion/knight_game.py').read_text(encoding='utf-8')
     game = (repo / 'src/tdmotion/storybook.py').read_text(encoding='utf-8')
@@ -34,7 +52,7 @@ def install_game(g, repo):
     text_node('book_callbacks', '\n'.join((movement, game, (authored / 'adapter.py').read_text(encoding='utf-8'))))
     game_state = g.op('game_state')
     game_state.par.callbacks = 'book_callbacks'
-    g.op('keyboard').par.keys = 'a d w s z x c r v j k l'
+    g.op('keyboard').par.keys = 'a d w s z x c r v'
     game_state.cook(force=True)
 
     cam = operator(cameraCOMP, 'book_camera')
@@ -45,7 +63,6 @@ def install_game(g, repo):
     layers = (
         ('book_actors', 'knight_asset equipped_weapon equipped_weapon_ink weapon_grip '
                         'weapon_forearm slash dash_streak'),
-        ('book_guardian_actor', 'boss_rig'),
         ('book_moon_actor', 'flyingBlade*'),
     )
     for index, (layer, geometry) in enumerate(layers):
@@ -58,41 +75,13 @@ def install_game(g, repo):
         for name in ('bgcolorr', 'bgcolorg', 'bgcolorb', 'bgalpha'):
             par = getattr(render.par, name, None)
             if par is not None:
-                assign(par, 0.)
-
-    guardian = g.op('boss_rig')
-    # The duplicated FBX COMP retains the game skeleton but its importer has
-    # no geometry table after a cold open. Share the original FBX import data.
-    source_rig = op('/project1/Y_Bot')
-    for name in ('Alpha_Joints', 'Alpha_Surface'):
-        mesh = guardian.op(name + '/mesh')
-        mesh.par.parent = source_rig
-        mesh.par.reload.pulse()
-        mesh.cook(force=True)
-        if not mesh.numPoints:
-            raise RuntimeError('Missing guardian mesh ' + mesh.path)
-    assign(guardian.par.render, True)
-    assign(guardian.par.tx, 5.35)
-    assign(guardian.par.ty, 1.50)
-    assign(guardian.par.tz, -.55)
-    for name in ('sx', 'sy', 'sz'):
-        assign(getattr(guardian.par, name), .012)
-    for side in ('Left', 'Right'):
-        for part in ('Arm', 'ForeArm'):
-            segment = side + part
-            bone = guardian.op('mixamorig_' + segment)
-            for axis in ('rx', 'ry', 'rz'):
-                getattr(bone.par, axis).expr = (
-                    "op('/project1/knight_game/book_callbacks').module."
-                    "paper_rotation(%r, %r)" % (segment, axis))
-    paper = text_node('book_guardian_fragment', (authored / 'guardian.frag').read_text(encoding='utf-8'))
-    for name in ('boss_Alpha_Joints_mat', 'boss_Alpha_Surface_mat'):
-        g.op(name).par.pdat = paper.path
+                par.val = 0.
 
     lifecycle = operator(executeDAT, 'book_lifecycle')
     lifecycle.par.active = False
     lifecycle.text = (authored / 'lifecycle.py').read_text(encoding='utf-8')
     lifecycle.par.start = True
     lifecycle.par.framestart = True
+    lifecycle.par.frameend = True
     lifecycle.par.active = True
     return g.op('book_actors')

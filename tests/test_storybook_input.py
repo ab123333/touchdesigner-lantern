@@ -80,64 +80,52 @@ class Channels(dict):
         return None
 
 
-def test_pad_and_manual_fallback_combination_and_pose_override():
+def test_only_camera_can_operate_poses_even_with_all_former_assist_buttons_held():
     api = adapter()
     sample = api['read_controls']
     packets = Packets()
     sample.__globals__['op'] = lambda path: packets
     pad = Channels(connected=[1.], b1=[1.], b2=[1.], b4=[1.], b6=[1.], lx=[.76], ly=[1.])
-    keyboard = Channels(kk=[1.])
+    keyboard = Channels(kj=[1.], kk=[1.], kl=[1.])
+    pad['b5'] = [1.]
     def named(name):
         return SimpleNamespace(eval=lambda: name)
     g = SimpleNamespace(par=SimpleNamespace(Keyboard=True, Deadzone=.15, Invertattacky=False,
                             Jumpbutton=named('b2'), Dashbutton=named('b3'), Attackbutton=named('b1')),
                         op={'dualsense_raw': pad, 'keyboard': keyboard}.__getitem__)
     controls, connected = sample(g, 10.03)
-    assert connected and controls.tracked and controls.manual
+    assert connected and controls.tracked
     assert controls.jump and controls.dash and controls.attack and controls.throw
     assert controls.move == pytest.approx((.76-.15)/.85)
     assert controls.aim == 1.
-    assert (controls.raised, controls.spread, controls.low) == (0., 1., 0.)
-    keyboard.clear()
-    assert sample(g, 10.04)[0].raised == 1.
-    pad['b5'] = [1.]
-    assert not sample(g, 10.04)[0].pad_pose
+    assert (controls.raised, controls.spread, controls.low) == (1., 0., 0.)
     packets.arrival = None
-    for page, mask, needed in ((0,0,'raised'), (1,0,'spread'), (2,0,'low'), (2,1,'raised')):
+    for page, mask in ((0,0), (1,0), (2,0), (2,1)):
         model = sample.__globals__['_game']
         model._open_page(page)
         model.mask = mask
-        assisted, _ = sample(g, 10.1)
-        assert assisted.manual and assisted.pad_pose and not assisted.tracked
-        assert getattr(assisted, needed) == 1.
-        numbers = api['step_book'](1/60, assisted, True)
-        assert numbers['pad_pose'] == 1. and numbers['camera_tracking'] == 0.
-    keyboard['kl'] = [1.]
-    override, _ = sample(g, 10.1)
-    assert override.low and not override.raised and not override.pad_pose
-    keyboard.clear()
+        controls, _ = sample(g, 10.1)
+        assert not controls.tracked
+        assert (controls.raised, controls.spread, controls.low) == (0., 0., 0.)
+        for _ in range(30):
+            numbers = api['step_book'](1/60, controls, True)
+        assert numbers['pose_active'] == numbers['camera_tracking'] == numbers['pose_charge'] == 0.
+        assert model.mask == mask
     pad['connected'] = [0.]
     keyboard.update(ka=[1.], kj=[1.], kv=[1.], ks=[1.])
     local, connected = sample(g, 10.1)
-    assert not connected and not local.tracked and local.manual
-    assert (local.move, local.aim, local.raised) == (-1., -1., 1.)
+    assert not connected and not local.tracked
+    assert (local.move, local.aim, local.raised) == (-1., -1., 0.)
     assert local.throw and not local.attack
 
 
-def test_guardian_demonstrates_pose_without_triggering_puzzle_and_blends_to_live_input():
-    api = adapter()
-    angle = api['guide_angles']
-    for page, high, expected in ((0,False,'raised'), (1,False,'wide'), (2,False,'low'), (2,True,'raised')):
-        left, elbow, right, _ = angle(page, high, 2.4)
-        if expected == 'raised':
-            assert left < -35. and elbow < -20. and right > 40.
-        elif expected == 'low':
-            assert min(left, right) > 60.
-        else:
-            assert max(abs(left), abs(right)) < 3.
-    step = api['step_book']
-    state = step(.1, BookInput())
-    assert state['guide_tracking'] == state['pose_charge'] == 0.
-    assert 0. < step(.1, BookInput(tracked=True))['guide_tracking'] < 1.
-    assert step(.1, BookInput(tracked=True))['guide_tracking'] == 1.
-    assert step(.1, BookInput())['guide_tracking'] == .5
+def test_lowering_requires_both_wrists_visible_in_frame_and_below_the_shoulders():
+    recognize = adapter()['pose_gestures']
+    pts = landmarks((.57,.69),(.43,.40))
+    assert recognize(pts)[3] == 0.
+    pts[16].update(y=.71, visibility=.2)
+    assert recognize(pts)[3] == 0.
+    pts[16].update(y=1.1, visibility=1.)
+    assert recognize(pts)[3] == 0.
+    pts[16].update(y=.72)
+    assert recognize(pts)[3] == 1.

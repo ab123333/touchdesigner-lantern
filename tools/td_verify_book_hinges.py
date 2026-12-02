@@ -95,7 +95,7 @@ def diagnostic(source):
         float side=((rowNo/3)%2)==0?-1.:1.;
         float angles[4]=float[4](0.,.55,1.48,2.73);
         float angle=side*angles[rowNo/6];
-        uCast=vec4(side*3.11,1.2,side*5.35,1.5);
+        uCast=vec4(side*3.11,1.2,0.,0.);
         uBlade=vec4(side*2.42,1.76,1.,0.);
         reading=vec4(-1.);
         modelLeaf(chapter,side,angle,opening,true,.072);
@@ -125,10 +125,11 @@ def assess(data):
         summary[str(target)] = dict(configurations=len(rows), leaf_normal_dot=np.round(normal_dot.mean(axis=0),7).tolist(),
             max_normal_error=delta, max_hinge_anchor_error=anchor, max_basis_or_seam_error=form,
             source_rows=sorted(int(row)-1 for row in present[:,0,3]))
-    expected = set(range(0,12)) | {15,16,17,-1,-2,-3,-4,-5,-6,-7,-10,-11,-12}
-    assert set(map(int,summary)) >= expected, ('Untested model features', expected-set(map(int,summary)))
+    expected = set(range(0,12)) | {15,16,17,-1,-2,-3,-4,-5,-7,-10,-12}
+    measured = set(map(int,summary))
+    assert measured == expected, ('Missing or unexpected model features', expected ^ measured)
     # Width and height on both left/right moving leaves, with the knight airborne.
-    for target in (-10,-11,-12,16,17):
+    for target in (-10,-12,16,17):
         rows = summary[str(target)]['source_rows']
         assert {int(row/3)%2 for row in rows} == {0,1} and {row//6 for row in rows} == {0,1,2,3}
     return summary
@@ -172,8 +173,8 @@ def run_hinge_check():
             angles_radians=[0,.55,1.48,2.73], leaf_sides=[-1,1], chapters=[0,1,2],
             opening=[0,.5,1], features=summary,
             controls='Only visible-gating and dynamic actor positions are synthetic. Every sampled placement uses shipped modelLeaf.',
-            feature_types={'-10':'knight','-11':'guardian','-12':'moon blade','-1/-2':'lanterns',
-              '-3':'bridge','-4':'bells','-5':'door','-6':'pedestal','-7':'cast marker',
+            feature_types={'-10':'knight','-12':'moon blade','-1/-2':'lanterns',
+              '-3':'bridge','-4':'bells','-5':'door','-7':'cast marker',
               '0..11,15':'decorative cutouts','16':'folded house walls','17':'pitched roof ridge'},
             roof='The two sloped facets share their ridge. Normalized ridge elevation is tested; the facets stay pitched.')
     finally:
