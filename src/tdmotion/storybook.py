@@ -8,6 +8,7 @@ from .knight_game import Game, Input, STEP, approach, segment_distance
 @dataclass
 class BookInput(Input):
     throw: bool = False
+    interact: bool = False
     raised: float = 0.0
     spread: float = 0.0
     low: float = 0.0
@@ -15,6 +16,7 @@ class BookInput(Input):
 
 
 LANTERNS = ((-3.1, 1.12), (2.6, 1.12))
+TIDE_LANTERNS = (2.15, 3.65, 5.15)
 BELLS = ((2.3, 1.0), (2.3, 2.45))
 EXIT_X = 6.75
 SPAWN_X = -6.8
@@ -30,7 +32,8 @@ class StorybookGame(Game):
 
     def __init__(self):
         super().__init__()
-        self.previous["throw"] = False
+        self.previous.update(throw=False, interact=False)
+        self.cast_serial = 0
         self.boss_contact_enabled = self.boss_limb_enabled = False
         self.enemy_hp[:] = [0, 0]
         self.finished = False
@@ -42,6 +45,8 @@ class StorybookGame(Game):
         self.page = page
         self.camera_settle = 0.0
         self.mask = 0
+        self.door_age = 0.0
+        self.last_lamp = -1
         self.turn_elapsed = None
         self.pose_charge = self.bridge = self.bridge_hold = 0.0
         self.pose_active = self.crossed_midstream = False
@@ -70,7 +75,7 @@ class StorybookGame(Game):
 
     @property
     def goal_ready(self):
-        return self.mask == (1 if self.page == 1 else 3)
+        return self.mask == (15 if self.page == 1 else 3)
 
     def _pose_step(self, controls):
         if not controls.tracked:
@@ -106,6 +111,14 @@ class StorybookGame(Game):
                 self._mark(1 << i)
                 return
 
+    def nearby_lamp(self):
+        if self.page != 1 or not self.mask & 1 or not self.grounded:
+            return -1
+        for i, x in enumerate(TIDE_LANTERNS):
+            if not self.mask & (2 << i) and abs(self.x - x) <= .54:
+                return i
+        return -1
+
     def _fold_bridge(self):
         # A short mechanical latch lets a single performer release the gesture
         # and take the controller. A completed crossing pins the bridge open.
@@ -113,15 +126,15 @@ class StorybookGame(Game):
             self.bridge_hold = 2.4
         else:
             self.bridge_hold = max(0.0, self.bridge_hold - STEP)
-        deployed = self.goal_ready or self.bridge_hold > 0
+        deployed = bool(self.mask & 1) or self.bridge_hold > 0
         self.bridge = approach(self.bridge, float(deployed), STEP * (2.3 if deployed else 1.35))
-        if self.goal_ready:
+        if self.mask & 1:
             self.platforms = FLOOR
         else:
             self.platforms = BANKS + BRIDGE if self.bridge >= .84 else BANKS
 
     def _cross_current(self, old_x, was_dashing):
-        if self.goal_ready:
+        if self.mask & 1:
             # Both leaves lock together after the knight reaches the far bank.
             self.platforms = FLOOR
             return
@@ -147,6 +160,7 @@ class StorybookGame(Game):
     def _blade_step(self, pressed):
         self.blade_cd = max(0.0, self.blade_cd - STEP)
         if pressed and not self.blade_phase and not self.blade_cd:
+            self.cast_serial += 1
             self.blade_face = self.face
             self.blade_phase, self.blade_age, self.blade_cd = 1, 0.0, 2.0
             self.blade_x, self.blade_y = self.x, self.y + .72
@@ -211,6 +225,7 @@ class StorybookGame(Game):
             self._open_page(self.page)
             self.camera_settle = 1.0
             return
+        self.door_age = self.door_age + STEP if self.goal_ready else 0.0
         self.camera_settle = min(1.0, self.camera_settle + STEP / CAMERA_SETTLE_SECONDS)
         self._pose_step(controls)
         self.objective_flash = max(0.0, self.objective_flash - STEP * 1.6)
@@ -225,6 +240,11 @@ class StorybookGame(Game):
             self._strike_lanterns()
         elif self.page == 1:
             self._cross_current(old_x, was_dashing)
+            if "interact" in edges:
+                lamp = self.nearby_lamp()
+                if lamp >= 0:
+                    self.last_lamp = lamp
+                    self._mark(2 << lamp)
         self._blade_step("throw" in edges)
         if self.goal_ready and self.x >= EXIT_X and self.y < 1.5:
             self.turn_elapsed = 0.0
@@ -236,7 +256,7 @@ class StorybookGame(Game):
         elif self.page == 0:
             target = LANTERNS[1 if self.mask & 1 else 0]
         elif self.page == 1:
-            target = (0.0, 0.0)
+            target = (next(x for i, x in enumerate(TIDE_LANTERNS) if not self.mask & (2 << i)), 1.12) if self.mask & 1 else (0.0, 0.0)
         else:
             target = BELLS[1 if self.mask & 1 else 0]
         turning = self.turn_elapsed is not None
@@ -244,7 +264,8 @@ class StorybookGame(Game):
             page=self.page, next_page=min(2, self.page + int(turning)),
             turning=float(turning), turn=self.turn_elapsed / TURN_SECONDS if turning else 0.0,
             finished=float(self.finished), mask=self.mask, goal_ready=float(self.goal_ready),
-            camera_settle=self.camera_settle,
+            camera_settle=self.camera_settle, door_age=self.door_age,
+            last_lamp=self.last_lamp, lamp_near=self.nearby_lamp(),
             pose_charge=self.pose_charge, pose_active=float(self.pose_active), bridge=self.bridge,
             objective_flash=self.objective_flash, mistake_flash=self.mistake_flash,
             target_x=target[0], target_y=target[1], bell_high=float(bool(self.mask & 1)),

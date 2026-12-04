@@ -56,6 +56,7 @@ def install_folio(game, repo):
         ("uStage", ("bridge","bell_high","finished","pose_active")),
         ("uCast", ("x","y","camera_settle","target_x")),
         ("uBlade", ("blade_x","blade_y","blade_phase",0.0)),
+        ("uWay", ("door_age","last_lamp","lamp_near","target_x")),
     ], 910, 120)
     lettering = image_reader("book_lettering", "lettering.png", -365)
     hud = shader("book_folio", "folio.frag", [art, lettering], [

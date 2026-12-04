@@ -52,7 +52,7 @@ def install_game(g, repo):
     text_node('book_callbacks', '\n'.join((movement, game, (authored / 'adapter.py').read_text(encoding='utf-8'))))
     game_state = g.op('game_state')
     game_state.par.callbacks = 'book_callbacks'
-    g.op('keyboard').par.keys = 'a d w s z x c r v'
+    g.op('keyboard').par.keys = 'a d w s z x c r v e'
     game_state.cook(force=True)
 
     cam = operator(cameraCOMP, 'book_camera')
@@ -79,7 +79,9 @@ def install_game(g, repo):
 
     lifecycle = operator(executeDAT, 'book_lifecycle')
     lifecycle.par.active = False
-    lifecycle.text = (authored / 'lifecycle.py').read_text(encoding='utf-8')
+    lifecycle.text = '\n'.join((authored / name).read_text(encoding='utf-8')
+                               for name in ('feedback.py', 'lifecycle.py'))
+    lifecycle.par.exit = True
     lifecycle.par.start = True
     lifecycle.par.framestart = True
     lifecycle.par.frameend = True

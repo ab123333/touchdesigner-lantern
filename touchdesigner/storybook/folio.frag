@@ -42,8 +42,8 @@ vec3 folio(vec2 p, vec3 under, int page) {
     float corner = exp(-pow(p.x/239.,2.)-pow(p.y/113.,2.));
     col = mix(col, vec3(.06,.12,.12), .69*corner);
     col = mix(col, cream, glyph(p,vec2(31,22),vec2(0,float(page*64)),vec2(185,61)));
-    int seals = page==1?1:2;
-    for(int i=0;i<2;i++) {
+    int seals = page==1?4:2;
+    for(int i=0;i<4;i++) {
         if(i>=seals) break;
         vec2 c=vec2(38.+17.*float(i),90.);
         bool marked=(int(uPage.y+.5)&(1<<i))!=0;
@@ -57,9 +57,10 @@ vec3 folio(vec2 p, vec3 under, int page) {
         col=mix(col,backing,.91*panel);
         col=mix(col,brass,.68*box(p,a,a+vec2(3,71)));
         col=mix(col,cream,.25*box(p,vec2(282,643),vec2(283,685)));
-        if(done) {
-            col=mix(col,lamp,glyph(p,vec2(48,640),vec2(0,417),vec2(197,32)));
-            col=mix(col,cream,glyph(p,vec2(49,674),vec2(0,458),vec2(205,23)));
+        bool shore = page==1 && (int(uPage.y+.5)&1)!=0;
+        if(done || shore) {
+            col=mix(col,lamp,glyph(p,vec2(48,640),vec2(0,done?417:500),vec2(197,32)));
+            col=mix(col,cream,glyph(p,vec2(49,674),vec2(0,done?458:539),vec2(205,23)));
         } else {
             int pose=page==0?0:(page==1?1:(uPose.w>.5?0:2));
             int status=sensed?(activePose?2:1):0;
@@ -73,7 +74,7 @@ vec3 folio(vec2 p, vec3 under, int page) {
             col=mix(col,brass,.52*box(p,vec2(44,679),vec2(66,681)));
             col=mix(col,mint,box(p,vec2(44,678),vec2(44+22.*clamp(uPose.z,0.,1.),682)));
         }
-        int action=done?(page==2?4:3):page;
+        int action=done?(page==2?4:3):(shore?5:page);
         col=mix(col,cream,glyph(p,vec2(305,641),vec2(600,float(action*100)+2.),vec2(314,33)));
         col=mix(col,vec3(.87,.84,.73),glyph(p,vec2(306,675),vec2(600,float(action*100)+(uPlay.x>.5?38.:68.)),vec2(312,23)));
     }

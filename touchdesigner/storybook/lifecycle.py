@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
+_feedback = Feedback()
 _port = None
 _next_report = 0.
 
@@ -26,7 +27,9 @@ def onFrameStart(frame):
     legacy = g.op('game_lifecycle').module
     if not legacy._blade_nodes:
         legacy._blade_nodes = [g.op('flyingBlade' + str(i)) for i in range(9)]
-    legacy.draw_blade(g.op('book_callbacks').module._game)
+    hero = g.op('book_callbacks').module._game
+    legacy.draw_blade(hero)
+    _feedback.update(hero, bool(g.op('game_state')['connected'][0]))
 
 
 def onFrameEnd(frame):
@@ -56,8 +59,12 @@ def onFrameEnd(frame):
         report = dict(project=project.name, timestamp=time.time(),
                       pose_packet_age=now-arrived if arrived is not None else None,
                       tracked=bool(state['camera_tracking'][0]), active=bool(state['pose_active'][0]),
-                      page=int(state['page'][0]))
+                      page=int(state['page'][0]), rumble_output=_feedback.status)
         try:
             Path(project.folder, '.runtime', 'gesture_health.json').write_text(json.dumps(report), encoding='utf-8')
         except OSError:
             pass
+
+
+def onExit():
+    _feedback.shutdown()

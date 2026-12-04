@@ -48,7 +48,12 @@ def test_three_spreads_from_spawn_to_ending_and_replay():
     walk_to(game, -.90, **pose)
     hold(game, .33, move=1, dash=True, **pose)
     walk_to(game, 2.0)
-    assert game.goal_ready and game.mask == 1 and game.hits == 3
+    assert not game.goal_ready and game.mask == 1 and game.hits == 3
+    for x in (2.15, 3.65, 5.15):
+        walk_to(game, x)
+        hold(game, .04, interact=True)
+        hold(game, .12)
+    assert game.goal_ready and game.mask == 15 and game.hits == 6
     assert turn_page(game)["page"] == 2
     # Low then high; each bell needs a new, physically intersecting blade.
     walk_to(game, -.85)
@@ -58,7 +63,7 @@ def test_three_spreads_from_spawn_to_ending_and_replay():
         hold(game, .46, throw=True, **pose)
         assert game.mask == (1 if cue == "low" else 3)
         hold(game, 1.70)
-    assert game.hits == 5
+    assert game.hits == 8
     assert turn_page(game)["finished"] == 1
     hold(game, .2, move=1, throw=True)
     assert game.finished

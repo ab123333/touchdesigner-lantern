@@ -4,6 +4,7 @@ uniform vec4 uAction; // gesture charge, objective bit mask, flash, exit open
 uniform vec4 uStage;  // bridge extension, selected upper bell, end, live pose
 uniform vec4 uCast;  // Knight foot x/y, page landing progress, reserved
 uniform vec4 uBlade; // Crescent world position (xy) and active flag
+uniform vec4 uWay; // time since unlock, last lamp, nearby lamp, next x
 out vec4 fragColor;
 
 const vec2 resolution = vec2(1280.,720.);
@@ -143,16 +144,20 @@ void leafDoor(inout vec3 color,vec2 pixel,float opened,float clock,int page){
     float inner=max(abs(p.x)-16.,-p.y-2.);
     inner=max(inner,q.y>0.?length(vec2(q.x,q.y*.78))-16.:-1e3);
     float frame=max(outer,-inner);
-    vec3 edge=mix(vec3(.48,.43,.33),gold,opened);
+    float frameAge=uWay.x - clamp(p.y/71.,0.,1.)*.53;
+    float frameGlow=opened * smoothstep(0.,.23,frameAge);
+    vec3 edge=mix(vec3(.48,.43,.33),gold,frameGlow);
     color=mix(color,ink,cover(frame-1.6)*alpha);
     color=mix(color,edge,cover(frame)*alpha);
     if(opened>.5){
         float glow=exp(-pow(p.x/16.,2.)-pow((p.y-28.)/36.,2.));
-        color=mix(color,vec3(.99,.78,.43),glow*.46);
+        color=mix(color,vec3(.99,.78,.43),glow*.46*smoothstep(0.,.36,uWay.x));
         for(int i=0;i<2;i++){
             vec2 arrow=p-vec2(float(i)*8.-5.,30.);
             float d=min(lineDist(arrow,vec2(-2.,5.),vec2(2.,0.)),lineDist(arrow,vec2(2.,0.),vec2(-2.,-5.)))-1.6;
-            paint(color,mix(gold,stock,.5+.5*sin(clock*4.-float(i))),d);
+            float beat=uWay.x<.31 ? -1. : mod(uWay.x-.31,1.65)-.30*float(i);
+            float flash=smoothstep(0.,.13,beat)*(1.-smoothstep(.24,.52,beat));
+            paint(color,mix(vec3(.46,.30,.18),stock,flash),d);
         }
     }
 }
@@ -312,6 +317,28 @@ vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
         festivalBell(color,screen,1,uStage.y*tuned,flag(mask,1),uAction.z,clockS);
     }else if(tile== -5){
         leafDoor(color,screen,live?uAction.w:0.,clockS,chapter);
+    }else if(tile<=-13 && tile>=-15){
+        int i=-13-tile;
+        float x=2.15+1.50*float(i);
+        float lit=flag(mask,i+1);
+        bool ready=flag(mask,0)>.5;
+        float isNext=float(ready&&abs(uWay.w-x)<.05&&lit<.5);
+        float nearLamp=float(ready&&abs(uWay.z-float(i))<.1&&lit<.5);
+        lantern(color,screen,x,max(isNext*.65,nearLamp),lit,clockS);
+        if(isNext>.5||nearLamp>.5){
+            vec2 mark=screen-world(x,1.93+.03*sin(clockS*3.));
+            paint(color,stock,abs(mark.x)+abs(mark.y)*1.15-4.4);
+        }
+    }else if(tile== -16 && live && uWay.y>=0.){
+        float x=2.15+1.50*uWay.y;
+        float target=uWay.w;
+        float dx=target-x;
+        float t=(point.x-x)/(abs(dx)<.01?.01:dx);
+        if(t>=0.&&t<=1.){
+            float cordY=1.72-.24*sin(PI*t);
+            float running=1.-smoothstep(.035,.16,abs(t-fract(clockS*.76)));
+            paint(color,mix(vec3(.51,.34,.20),stock,running),abs(point.y-cordY)*64.-.85);
+        }
     }else if(tile== -7){
         // A little freestanding arrow shows where to cast the crescent.
         float stem=lineDist(uv,vec2(.50,.0),vec2(.50,.66))-.045;
@@ -479,6 +506,12 @@ void modelLeaf(int chapter,float side,float angle,float opening,bool live,float 
         cutout(chapter,-2,2.6,.02,1.39,1.85,0.,angle,opening,side,live,lift);
     }else if(chapter==1){
         cutout(chapter,-3,x*.76,-.045,1.52,.44,-.05,angle,opening,side,live,lift);
+        if(side>0.){
+            for(int i=0;i<3;i++){
+                cutout(chapter,-13-i,2.15+1.50*float(i),.02,1.39,2.08,0.,angle,opening,side,live,lift);
+            }
+            cutout(chapter,-16,4.45,.05,4.9,.60,1.36,angle,opening,side,live,lift);
+        }
     }else{
         cutout(chapter,-4,2.63,.02,1.70,3.16,0.,angle,opening,side,live,lift);
         cutout(chapter,-7,-.8,.14,.59,.31,0.,angle,opening,side,live,lift);

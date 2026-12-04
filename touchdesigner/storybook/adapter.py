@@ -89,6 +89,7 @@ def read_controls(g, now):
                        dash=button(g.par.Dashbutton.eval()) or button('b6') or key('x'),
                        attack=button(g.par.Attackbutton.eval()) or key('c'),
                        reset=button('b10') or key('r'), throw=button('b4') or key('v'),
+                       interact=key('e') or button('p1_Y'),
                        raised=raised, spread=spread, low=low, tracked=tracked)
     return values, connected
 

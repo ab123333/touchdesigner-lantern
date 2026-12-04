@@ -151,7 +151,17 @@ class BookPlaybackCheck:
         yield 'p2_dash'
         self.hold(.24, move=1, **spread)
         self.walk(2.0)
-        assert self.current['goal_ready']
+        assert self.current['mask'] == 1 and not self.current['goal_ready']
+        for i,x in enumerate((2.15, 3.65, 5.15)):
+            self.walk(x)
+            assert self.current['lamp_near'] == i
+            self.hold(.04, interact=True)
+            assert self.current['last_lamp'] == i
+            self.hold(.30)
+            yield 'p2_lantern_%d' % (i+1)
+        assert self.current['goal_ready'] and self.current['mask'] == 15
+        self.hold(.60)
+        yield 'p2_bookmark_lit'
         yield from self.turn(1)
         self.walk(-.85)
         for cue, expected, label in ((low, 1, 'p3_low'), (high, 3, 'p3_high')):
@@ -162,7 +172,7 @@ class BookPlaybackCheck:
             self.hold(.20, **cue)
             assert self.current['blade_phase'] == 2
             self.hold(1.52)
-        assert self.current['goal_ready'] and self.current['hits'] == 5
+        assert self.current['goal_ready'] and self.current['hits'] == 8
         yield from self.turn(2)
         assert self.current['finished'] and self.current['stage_clear'] and not self.current['camera_settle']
         yield 'ending'
