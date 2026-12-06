@@ -1,4 +1,6 @@
 // Pop-up greeting card. Inputs: knight, three sprite atlases, crescent.
+uniform vec4 uPieces; // two draggable paper charms, world X and height above page
+uniform vec4 uGrip; // visible, pinched, hovered ID, held ID
 uniform vec4 uBook;   // page, destination page, turn phase, seconds
 uniform vec4 uAction; // gesture charge, objective bit mask, flash, exit open
 uniform vec4 uStage;  // bridge extension, selected upper bell, end, live pose
@@ -284,6 +286,22 @@ void caseBoard(){
 // Positive IDs index original illustrated physical pieces. Negative IDs are
 // live cutouts, with artwork driven directly by the gesture and gameplay state.
 vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
+    if(tile==-6 || tile==-8){
+        // Two folded paper charms, a vermilion star and a jade four-petal flower.
+        bool star=tile==-6;
+        float id=star?0.:1.;
+        vec2 q=(uv-.5)*2.;
+        float a=atan(q.y,q.x);
+        float r=length(q);
+        float wave=cos((star?5.:4.)*(a-PI*.5));
+        float edge=star?.72+.22*wave:.77+.17*wave;
+        if(r>edge)return vec4(0.);
+        bool selected=live && uGrip.x>.5 && (uGrip.z==id || uGrip.w==id);
+        vec3 dye=star?vec3(.80,.26,.12):vec3(.13,.54,.48);
+        vec3 color=mix(dye,stock,.24*step(0.,sin((star?5.:4.)*(a-PI*.5))));
+        if(r>edge-.085 || r<.135)color=selected?vec3(1.,.89,.46):stock;
+        return vec4(color,1.);
+    }
     if(tile>=0){
         vec4 painted=sprite(chapter,tile==15?6:tile,uv);
         if(tile==15)painted.rgb*=vec3(.84,.91,.83);
@@ -516,6 +534,8 @@ void modelLeaf(int chapter,float side,float angle,float opening,bool live,float 
         cutout(chapter,-4,2.63,.02,1.70,3.16,0.,angle,opening,side,live,lift);
         cutout(chapter,-7,-.8,.14,.59,.31,0.,angle,opening,side,live,lift);
     }
+    cutout(chapter,-6,live?uPieces.x:-4.8,-.45,.82,.82,live?uPieces.y:0.,angle,opening,side,live,lift);
+    cutout(chapter,-8,live?uPieces.z:1.65,-.45,.82,.82,live?uPieces.w:0.,angle,opening,side,live,lift);
     cutout(chapter,-5,6.75,.025,1.21,1.53,0.,angle,opening,side,live,lift);
     bool resetSpawn=!live&&abs(uBook.x-uBook.y)>.5;
     cutout(chapter,-10,resetSpawn?-6.8:uCast.x,-.055,5.60,4.35,(resetSpawn?0.:uCast.y)-.16,angle,opening,side,live,lift);

@@ -1,4 +1,5 @@
 // Input 0: full spread, input 1: printed lettering mask. Screen design is 1280 x 720.
+uniform vec4 uTips, uGrip;
 uniform vec4 uPage;  // current folio, completion bit mask, exit open, terminal state
 uniform vec4 uPose;  // valid camera, active gesture, charge, high bell
 uniform vec4 uPlay;  // controller connected, page turn, landing progress, time
@@ -101,6 +102,18 @@ void main() {
     vec2 p=vec2(uv.x,1.-uv.y)*vec2(1280,720);
     int page=clamp(int(uPage.x+.5),0,2);
     vec3 col=folio(p, texture(sTD2DInputs[0],uv).rgb,page);
+    if(uGrip.x>.5){
+        vec2 thumb=uTips.xy*vec2(1280,720), idx=uTips.zw*vec2(1280,720);
+        vec3 thumbInk=vec3(1.,.74,.27), indexInk=vec3(.51,.98,.90);
+        for(int i=0;i<2;i++){
+            vec2 tip=i==0?thumb:idx;
+            float radius=i==0?13.:8.;
+            float edge=abs(length(p-tip)-radius);
+            col=mix(col,ink,1.-smoothstep(2.,3.6,edge));
+            col=mix(col,i==0?thumbInk:indexInk,1.-smoothstep(.7,1.8,edge));
+        }
+        if(uGrip.w>=0.)col=mix(col,vec3(1.,.97,.79),disk(p,(thumb+idx)*.5,3.));
+    }
     if(uPage.w>.5) col=endpaper(p,col*.77);
     fragColor=TDOutputSwizzle(vec4(col,1.));
 }

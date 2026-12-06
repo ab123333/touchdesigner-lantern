@@ -59,10 +59,10 @@ def diagnostic(source):
     # The full modelLeaf is intentionally unedited. A new class of geometry needs its
     # own observation rather than silently falling back to a fabricated representative.
     assert set(re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*', '', model))) <= {
-        'modelLeaf','cutout','foldedHouse','if','max','min','clamp','abs','mix','float'}
+        'for','modelLeaf','cutout','foldedHouse','if','max','min','clamp','abs','mix','float'}
     return pi + '''
     out vec4 fragColor;
-    vec4 uCast,uBlade,uBook;
+    vec4 uCast,uBlade,uBook,uPieces;
     int target,rowNo;
     vec3 hFoot,hNormal,roofJoin;
     float hScale,hPivotError;
@@ -87,8 +87,8 @@ def diagnostic(source):
     void main(){
         int col=int(gl_FragCoord.x);
         rowNo=int(gl_FragCoord.y);
-        // 30 feature IDs (-12..17), three opening fractions per ID.
-        target=col/3-12;
+        // 34 feature IDs (-16..17), three opening fractions per ID.
+        target=col/3-16;
         float opening=float(col%3)*.5;
         int chapter=rowNo%3;
         uBook=vec4(float(chapter),float((chapter+1)%3),opening,0.);
@@ -96,6 +96,7 @@ def diagnostic(source):
         float angles[4]=float[4](0.,.55,1.48,2.73);
         float angle=side*angles[rowNo/6];
         uCast=vec4(side*3.11,1.2,0.,0.);
+        uPieces=vec4(-4.8,0.,1.65,.7);
         uBlade=vec4(side*2.42,1.76,1.,0.);
         reading=vec4(-1.);
         modelLeaf(chapter,side,angle,opening,true,.072);
@@ -105,11 +106,11 @@ def diagnostic(source):
 
 
 def assess(data):
-    assert data.shape == (24,90,4) and np.isfinite(data).all(), data.shape
+    assert data.shape == (24,102,4) and np.isfinite(data).all(), data.shape
     summary = {}
     max_error = 4e-5
-    for target in range(-12,18):
-        area = data[:,(target+12)*3:(target+13)*3,:]
+    for target in range(-16,18):
+        area = data[:,(target+16)*3:(target+17)*3,:]
         mask = area[:,:,3] > .5
         if not np.any(mask):
             continue
@@ -125,7 +126,7 @@ def assess(data):
         summary[str(target)] = dict(configurations=len(rows), leaf_normal_dot=np.round(normal_dot.mean(axis=0),7).tolist(),
             max_normal_error=delta, max_hinge_anchor_error=anchor, max_basis_or_seam_error=form,
             source_rows=sorted(int(row)-1 for row in present[:,0,3]))
-    expected = set(range(0,12)) | {15,16,17,-1,-2,-3,-4,-5,-7,-10,-12}
+    expected = set(range(0,12)) | {15,16,17,-1,-2,-3,-4,-5,-6,-7,-8,-10,-12,-13,-14,-15,-16}
     measured = set(map(int,summary))
     assert measured == expected, ('Missing or unexpected model features', expected ^ measured)
     # Width and height on both left/right moving leaves, with the knight airborne.
@@ -154,7 +155,7 @@ def run_hinge_check():
         target=g.create(glslTOP, 'probe_hinge_'+token); nodes.append(target)
         target.par.pixeldat=pix.path
         target.par.outputresolution='custom'
-        target.par.resolutionw,target.par.resolutionh=90,24
+        target.par.resolutionw,target.par.resolutionh=102,24
         if hasattr(target.par,'resmult'):
             target.par.resmult=False
         par = target.par.format

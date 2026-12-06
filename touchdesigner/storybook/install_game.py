@@ -40,7 +40,8 @@ def install_game(g, repo):
     for name in ('script1','hand_retarget','filter1','null_retarget'):
         root.op(name).viewer = False
     camera = root.op('MediaPipe')
-    camera.par.Detectgestures = False
+    camera.par.Gnumhands = 1
+    camera.par.Detectgestures = True
     camera.par.Detectposes = True
 
     movement = (repo / 'src/tdmotion/knight_game.py').read_text(encoding='utf-8')

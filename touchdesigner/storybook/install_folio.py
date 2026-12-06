@@ -55,6 +55,8 @@ def install_folio(game, repo):
         ("uAction", ("pose_charge","mask","objective_flash","goal_ready")),
         ("uStage", ("bridge","bell_high","finished","pose_active")),
         ("uCast", ("x","y","camera_settle","target_x")),
+        ("uPieces", ("piece0_x","piece0_y","piece1_x","piece1_y")),
+        ("uGrip", ("fingers","pinch","hover_piece","held_piece")),
         ("uBlade", ("blade_x","blade_y","blade_phase",0.0)),
         ("uWay", ("door_age","last_lamp","lamp_near","target_x")),
     ], 910, 120)
@@ -62,6 +64,8 @@ def install_folio(game, repo):
     hud = shader("book_folio", "folio.frag", [art, lettering], [
         ("uPage", ("page","mask","goal_ready","finished")),
         ("uPose", ("camera_tracking","pose_active","pose_charge","bell_high")),
+        ("uTips", ("thumb_x","thumb_y","index_x","index_y")),
+        ("uGrip", ("fingers","pinch","hover_piece","held_piece")),
         ("uPlay", ("connected","turn","camera_settle","book_time")),
     ], 1130, 120)
     output = game.op("OUT_GAME")
