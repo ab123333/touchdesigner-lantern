@@ -78,13 +78,38 @@
     },
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 181351360,
-      "sha256": "d2e9576c2f2d75cb1db1d121150fcb5bead4b821e092d6f1faabf9a87204828c"
+      "bytes": 181357016,
+      "sha256": "f28947a988fbdcb885ab985a9e5bfcfd01c4ccd74cdd31be142bfe5274a5d65d"
     },
     {
       "path": "assets/storybook/campaign_lettering.png",
       "bytes": 119122,
       "sha256": "67127047f96441001c1259209252d6919d0b35181440d8aa6765ef356333f136"
+    },
+    {
+      "path": "assets/tutorial_art/00_Storybook_Cover.png",
+      "bytes": 2686534,
+      "sha256": "578782e67c4eef691acd485300f5fff8f4ab205099167834ab020fa783b78d1f"
+    },
+    {
+      "path": "assets/tutorial_art/01_Lantern_Alley.png",
+      "bytes": 2757128,
+      "sha256": "44b79449762ccb1171db3047f927dd7e0f92f9ea211473aca85d23161fd5576b"
+    },
+    {
+      "path": "assets/tutorial_art/02_Tidefold_Bridge.png",
+      "bytes": 2740574,
+      "sha256": "8e3712b8a8704a8f9e894b1ccbbc268e98641814ba09aa3194425686189c7432"
+    },
+    {
+      "path": "assets/tutorial_art/03_Twin_Bells.png",
+      "bytes": 2745197,
+      "sha256": "d9fca3ea133a52122310491fb35f4afe4d3ea48e60df50369866bf08f586466e"
+    },
+    {
+      "path": "assets/tutorial_art/cover_title.png",
+      "bytes": 7178,
+      "sha256": "560f0fcd27476aa2bb6136517b82c6528c50cf700a27d517d9b37e74b2d09f3d"
     }
   ],
   "embedded_resources": "embedded_resources.json",

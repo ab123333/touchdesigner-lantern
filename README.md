@@ -1,10 +1,10 @@
 # 纸间游记 · Lantern
 
-**从教学玩到正式关卡**。打开 `Lantern_PaperTheatre_Campaign.toe`，三页教学结束后按 **Z** 或 DualSense **×**，进入正式第一关「灯笼屋」。把两个工程和 `assets` 保存在仓库目录内。
+**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「灯笼屋」。请将 `Lantern_LightPuzzle.toe` 和 `assets` 保存在主工程旁边。
 
 刚拉取工程，可以先看[玩家交接日志与三关攻略](PLAYER_LOG.md)，里面有本版更新、双指抓取方法和手柄／键盘对照。
 
-打开 **Lantern_PaperTheatre.toe**，进入三张可以玩的立体贺卡。翻页时能看到整本书，书页落平后镜头降低并推到小骑士身边。镜头前的人用手势激活机关，手柄玩家操作小骑士完成挑战。收齐本页的过关印后，走进右侧书签即可翻页。
+三张立体贺卡都可操作。翻页时能看到整本书，书页落平后镜头降低并推到小骑士身边。镜头前的人用手势激活机关，手柄玩家操作小骑士完成挑战。收齐本页的过关印后，走进右侧书签即可翻页。
 
 ![灯影巷实机画面](docs/paper-theatre.png)
 
@@ -35,7 +35,7 @@
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
+2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Campaign.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
 4. 在 `/project1/MediaPipe` 选择本机摄像头并允许访问。面向镜头，让肩膀和手腕入画。左下角会显示跟踪状态。骑士随时可以移动，机关会等待本页所需的手势。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
@@ -59,10 +59,12 @@
 ## 仓库内容
 
 ```text
+Lantern_PaperTheatre_Campaign.toe  纸雕教学与正式关卡的主入口
 Lantern_PaperTheatre.toe  三页立体贺卡（Git LFS）
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
 assets/storybook/        纸雕部件与中文页脚字样图集
+assets/tutorial_art/     教学封面、三页场景及标题贴图
 touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
 assets/vfx/              刀光、闪避的原始序列图集
