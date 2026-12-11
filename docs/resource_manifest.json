@@ -78,8 +78,8 @@
     },
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 181355488,
-      "sha256": "26fa4c08a3668a965e06c16aba5f73470c04e7af7c3ed77a9fef5d35d8262e0c"
+      "bytes": 208938132,
+      "sha256": "58a9b89a41967338a9a484ae14d78fa1fd9e67d426321abc00c4a6c0bfc0de86"
     },
     {
       "path": "assets/storybook/campaign_lettering.png",
@@ -250,6 +250,11 @@
       "path": "assets/night_watch/Room.png",
       "bytes": 2718704,
       "sha256": "9b2b426ab186ec287a993174b0acaea50638478d8b9e0ebec8e4efd40abd0a28"
+    },
+    {
+      "path": "assets/storybook/chapters.png",
+      "bytes": 27306,
+      "sha256": "38c381d378960deb2a096a68cb04809c9c53690fc50bb6202e057a3dfa18bb2c"
     }
   ],
   "embedded_resources": "embedded_resources.json",

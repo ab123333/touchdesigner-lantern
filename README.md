@@ -1,6 +1,8 @@
 # 纸间游记 · Lantern
 
-**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「小人妖怪国 · 借影出阁」，通关后进入正式第二关「百鬼借道 · 夜巡封街」。请将 `Lantern_LittleFolk.toe`、`Lantern_SpiritFestival.toe` 和 `assets` 保存在主工程旁边。
+**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「小人妖怪国 · 借影出阁」，通关后进入正式第二关「百鬼借道 · 夜巡封街」。三个章节共用同一窗口、摄像头和手柄。主工程内置运行素材，单独复制这个文件到可写目录即可使用。首次启动会自动释放缺少的素材到旁边的 `assets` 目录。仓库中的其他 `.toe` 是历史版本，主工程不会调用它们。
+
+按 **M / Options** 暂停并选章，按 A / D 或左右推左摇杆，按 Z / × 确认，再按 M / Options 可继续当前关。数字键 **1、2、3** 可直接切换到教学、借影出阁、夜巡封街。切到其他章节会从该章起点开始。夜巡通关后按 Z / × 返回封面，按 R 重玩本关。
 
 刚拉取工程，可以先看[玩家交接日志与三关攻略](PLAYER_LOG.md)，里面有本版更新、双指抓取方法和手柄／键盘对照。
 
@@ -22,9 +24,9 @@
 
 键盘用 **A / D** 移动、**Z** 跳跃、**X** 冲刺、**C** 挥剑、**V** 投掷、**R** 重试当前页。
 
-正式第一关 `Lantern_LittleFolk.toe` 用 E / □ 拔销、敲铃和插楔。抽屉和托盘自动动作。左右移动让手影对准低闩，互动后等灯降下，再对准高闩，按互动键抓住，按住 S 或下推左摇杆拉开门闩。
+正式第一关「借影出阁」 用 E / □ 拔销、敲铃和插楔。抽屉和托盘自动动作。左右移动让手影对准低闩，互动后等灯降下，再对准高闩，按互动键抓住，按住 S 或下推左摇杆拉开门闩。
 
-想直接试玩正式第二关，可打开 `Lantern_SpiritFestival.toe`。小骑士用 **□** 或 **E** 操作机关。摄像头前先张开拇指和食指，再捏住横移来转动狐主的灯。拖过右上角的刻线会触发一次巡查或封袖，松手后可再次捏合。
+按 3 可直接试玩正式第二关「夜巡封街」。小骑士用 **□** 或 **E** 操作机关。摄像头前先张开拇指和食指，再捏住横移来转动狐主的灯。拖过右上角的刻线会触发一次巡查或封袖，松手后可再次捏合。
 
 双关卡战斗版可打开 `Lantern_LightPuzzle.toe`。这里可以试玩第二关祭典街点灯和动画出口，以及挥空、打中小怪和打中 Boss 的不同手柄震感。
 
@@ -39,7 +41,7 @@
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Campaign.toe`。保持 `assets` 与工程的相对位置，允许 TD 执行工程内 Python 脚本。
+2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Campaign.toe`。允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
 4. 如要双指抓取或控制狐主，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指和食指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
@@ -64,9 +66,6 @@
 
 ```text
 Lantern_PaperTheatre_Campaign.toe  纸雕教学与正式关卡的主入口
-Lantern_PaperTheatre.toe  三页立体贺卡（Git LFS）
-Lantern_LittleFolk.toe   正式第一关「借影出阁」
-Lantern_SpiritFestival.toe 正式第二关「夜巡封街」
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
 assets/storybook/        纸雕部件与中文页脚字样图集
