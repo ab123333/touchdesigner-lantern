@@ -11,10 +11,9 @@ _next_report = 0.
 
 
 def onStart():
-    # Browser pose packets from a previous session must never operate the paper mechanisms.
+    # Browser hand packets from a previous session must never operate the paper mechanisms.
     camera = op('/project1/MediaPipe')
     if camera is not None:
-        camera.unstore('retarget_pose_arrived')
         camera.unstore('hand_pose_arrived')
     Path(project.folder, '.runtime').mkdir(exist_ok=True)
     run("args[0].openViewer()", parent().op('PLAY'), delayFrames=45)
@@ -42,7 +41,7 @@ def onFrameEnd(frame):
         browser = source.op('webBrowser1')
         old = urlsplit(str(browser.par.Address.eval()))
         query = dict(parse_qsl(old.query, keep_blank_values=True))
-        query.update(Detectgestures='1', Gnumhands='1', Detectposes='1')
+        query.update(Detectgestures='1', Gnumhands='1', Detectposes='0')
         url = urlunsplit(('http', 'localhost:' + str(port), old.path, urlencode(query), ''))
         source.par.Mediapipeport = port
         if str(browser.par.Address.eval()) != url:
@@ -56,11 +55,10 @@ def onFrameEnd(frame):
     if now >= _next_report:
         _next_report = now + 2.
         state = parent().op('game_state')
-        arrived = source.fetch('retarget_pose_arrived', None)
+        arrived = source.fetch('hand_pose_arrived', None)
         report = dict(project=project.name, timestamp=time.time(),
-                      pose_packet_age=now-arrived if arrived is not None else None,
+                      hand_packet_age=now-arrived if arrived is not None else None,
                       hand_visible=bool(state['fingers'][0]), held_piece=int(state['held_piece'][0]),
-                      tracked=bool(state['camera_tracking'][0]), active=bool(state['pose_active'][0]),
                       page=int(state['page'][0]), rumble_output=_feedback.status)
         try:
             Path(project.folder, '.runtime', 'gesture_health.json').write_text(json.dumps(report), encoding='utf-8')

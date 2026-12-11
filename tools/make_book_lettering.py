@@ -22,14 +22,6 @@ for i, (number, name) in enumerate(chapters):
     line(0, y+1, "纸 间 游 记   /   卷 " + number, 13)
     line(0, y+24, name, 30)
 
-for i, title in enumerate(("举起一只手", "向两侧张开双臂", "放低双手")):
-    y = i * 48
-    line(318, y+8, title, 22)
-
-status = ["让肩膀和手腕进入镜头", "已看到你 · 保持手势", "手势已激活"]
-for i, label in enumerate(status):
-    line(263, 220+i*25, label, 15, "msyh.ttc")
-
 actions = [
     ("走近纸灯，挥刀点亮", "左摇杆 移动     □ 轻斩", "A / D 移动     C 轻斩"),
     ("纸桥展开后，向对岸冲刺", "左摇杆向右     ○ 或 R1 冲刺", "按住 D 向右     X 冲刺"),

@@ -320,7 +320,7 @@ vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
         return vec4(pigment*light,coverage);
     }
     vec3 color=vec3(-2.);
-    float mask=live?uAction.y:0., charge=live?uAction.x:0.;
+    float mask=live?uAction.y:0., charge=live && uAction.w<.5?.53:0.;
     if(tile== -1||tile== -2){
         int k=tile== -1?0:1;
         lantern(color,screen,k==0?-3.1:2.6,charge,flag(mask,k),clockS);
@@ -330,7 +330,7 @@ vec4 cardInk(int chapter,int tile,vec2 uv,vec4 bounds,bool live){
         vec2 stand=screen-world(2.3,0.);
         float post=lineDist(stand,vec2(38,0),vec2(38,194))-2.7;
         paint(color,ink,post-1.);paint(color,vec3(.63,.32,.24),post);
-        float tuned=live?charge*max(.35,uStage.w):0.;
+        float tuned=live && uAction.w<.5?1.:0.;
         festivalBell(color,screen,0,(1.-uStage.y)*tuned,flag(mask,0),uAction.z,clockS);
         festivalBell(color,screen,1,uStage.y*tuned,flag(mask,1),uAction.z,clockS);
     }else if(tile== -5){

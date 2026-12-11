@@ -18,8 +18,8 @@
     },
     {
       "path": "Lantern_PaperTheatre.toe",
-      "bytes": 181347232,
-      "sha256": "71e8cbf12b8a8e4d6c4aece1523ddc3b293e9f8026bd5156e097d0bc08d469f6"
+      "bytes": 181349856,
+      "sha256": "e0e330c24f46e00325bf212d41fbeb96c08eebad8cdd06a2b6730451a3d41dca"
     },
     {
       "path": "Lantern_LightPuzzle.toe",
@@ -78,8 +78,8 @@
     },
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 181357016,
-      "sha256": "80e3c52ff4a3b6975c40c5da1b645511aa393d24f5a8f8c76b84982fbf284ff3"
+      "bytes": 181355488,
+      "sha256": "26fa4c08a3668a965e06c16aba5f73470c04e7af7c3ed77a9fef5d35d8262e0c"
     },
     {
       "path": "assets/storybook/campaign_lettering.png",
@@ -113,8 +113,8 @@
     },
     {
       "path": "Lantern_LittleFolk.toe",
-      "bytes": 181346776,
-      "sha256": "9984676f3cdaf831667f952eb7b7b099c6275fd41156ac7af5145e365ae7a416"
+      "bytes": 181345224,
+      "sha256": "9313477b4b1d195026d6807244c53b4ad0f8029007acfb10262742845042f111"
     },
     {
       "path": "Lantern_SpiritFestival.toe",
@@ -123,8 +123,8 @@
     },
     {
       "path": "assets/little_folk/lettering.png",
-      "bytes": 137643,
-      "sha256": "83f2f37000ea94df24649ac41e7fe826a053026ff1b7ee6dc92e975dd9880c67"
+      "bytes": 150872,
+      "sha256": "d01040854f4e62112f8479d04cc0c696461e32ad32c95a57943cfcafc8603189"
     },
     {
       "path": "assets/little_folk/Moving_Parts.png",

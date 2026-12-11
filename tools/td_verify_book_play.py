@@ -42,50 +42,9 @@ class BookPlaybackCheck:
 
     def report(self, status, **extra):
         document = dict(status=status, project=project.name, started=self.started,
-                        steps=self.samples, input='Simulated buttons and normalized pose landmarks',
+                        steps=self.samples, input='Simulated buttons only',
                         source=self.output.path, **extra)
         write_receipt(self.receipt, document)
-
-    def pose(self, gesture):
-        # Front-facing synthetic MediaPipe landmarks exercise the live gesture interpreter.
-        pts = [dict(x=.5, y=.5, visibility=1., presence=1.) for _ in range(33)]
-        for index, x in ((11, .62), (12, .38)):
-            pts[index].update(x=x, y=.46)
-        if gesture == 'high':
-            wrists = ((.68, .12), (.36, .80))
-        elif gesture == 'low':
-            wrists = ((.66, .91), (.34, .91))
-        else:
-            wrists = ((.86, .46), (.14, .46))
-        for index, (x, y) in enumerate(wrists, start=15):
-            pts[index].update(x=x, y=y)
-        # Deliver a fixture through the same WebSocket callback that timestamps
-        # real camera packets, then restore the live camera's input.
-        source = op('/project1/MediaPipe')
-        raw = source.op('pose_results')
-        original = raw.text
-        arrival = source.fetch('retarget_pose_arrived', None)
-        receive = source.op('webserver1_callbacks').module.onWebSocketReceiveText
-        reader = self.module.CameraPose()
-        def send(people):
-            packet = dict(poseResults=dict(landmarks=people), resolution=dict(width=1280, height=720))
-            receive(source.op('webserver1'), None, json.dumps(packet))
-            return time.monotonic()
-        try:
-            now = send([pts])
-            tracked, raised, spread, low = reader.read(source, now)
-            assert reader.read(source, now + .46) == (False, 0., 0., 0.)
-            assert reader.read(source, send([])) == (False, 0., 0., 0.)
-        finally:
-            raw.text = original
-            if arrival is None:
-                source.unstore('retarget_pose_arrived')
-            else:
-                source.store('retarget_pose_arrived', arrival)
-        values = dict(raised=raised, spread=spread, low=low)
-        selected = {'high':'raised', 'low':'low', 'open':'spread'}[gesture]
-        assert tracked and values[selected] > .85, (gesture, values)
-        return dict(values, tracked=tracked)
 
     def hold(self, seconds, **keys):
         controls = self.module.BookInput(**keys)
@@ -127,29 +86,25 @@ class BookPlaybackCheck:
             yield landing + '_settled'
 
     def route(self):
-        high, low, spread = self.pose('high'), self.pose('low'), self.pose('open')
         self.hold(.03)
         assert self.current['page'] == 0 and self.current['mask'] == 0 and self.current['camera_settle'] == 1.
         yield 'p1_idle'
         self.walk(-3.95)
         self.hold(.38, attack=True)
-        assert not self.current['mask'] and not self.current['pose_charge']
-        self.hold(.4, **high)
-        self.hold(.34, attack=True, **high)
         assert self.current['mask'] == 1
-        self.hold(.08, **high)
-        self.walk(1.85, **high)
-        self.hold(.12, attack=True, **high)
+        self.hold(.08)
+        self.walk(1.85)
+        self.hold(.12, attack=True)
         assert self.current['attack'] and self.current['goal_ready']
         yield 'p1_lit'
         yield from self.turn(0)
-        self.walk(-.90, **spread)
-        assert self.current['bridge'] > .99 and self.current['pose_active']
+        self.walk(-.90)
+        assert self.current['bridge'] > .99
         yield 'p2_bridge'
-        self.hold(.09, move=1, dash=True, **spread)
+        self.hold(.09, move=1, dash=True)
         assert self.current['dash'] and self.current['x'] > 0
         yield 'p2_dash'
-        self.hold(.24, move=1, **spread)
+        self.hold(.24, move=1)
         self.walk(2.0)
         assert self.current['mask'] == 1 and not self.current['goal_ready']
         for i,x in enumerate((2.15, 3.65, 5.15)):
@@ -164,12 +119,12 @@ class BookPlaybackCheck:
         yield 'p2_bookmark_lit'
         yield from self.turn(1)
         self.walk(-.85)
-        for cue, expected, label in ((low, 1, 'p3_low'), (high, 3, 'p3_high')):
-            self.hold(.25, **cue)
-            self.hold(.41, throw=True, **cue)
+        for expected, label in ((1, 'p3_low'), (3, 'p3_high')):
+            self.hold(.25)
+            self.hold(.41, throw=True)
             assert self.current['mask'] == expected and self.current['blade_phase'] == 1
             yield label
-            self.hold(.20, **cue)
+            self.hold(.20)
             assert self.current['blade_phase'] == 2
             self.hold(1.52)
         assert self.current['goal_ready'] and self.current['hits'] == 8
@@ -247,7 +202,7 @@ class BookPlaybackCheck:
 
     def reset(self):
         self.module._game = self.module.StorybookGame()
-        self.module._camera = self.module.CameraPose()
+        self.module._hand = self.module.CameraHand()
         self.current = self.live_step(0, self.module.BookInput())
         self.module._last_time = time.monotonic()
         self.publish()

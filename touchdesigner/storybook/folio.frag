@@ -1,7 +1,7 @@
 // Input 0: full spread, input 1: printed lettering mask. Screen design is 1280 x 720.
 uniform vec4 uTips, uGrip;
 uniform vec4 uPage;  // current folio, completion bit mask, exit open, terminal state
-uniform vec4 uPose;  // valid camera, active gesture, charge, high bell
+uniform vec4 uPose;  // reserved for older project bindings
 uniform vec4 uPlay;  // controller connected, page turn, landing progress, time
 out vec4 fragColor;
 
@@ -31,8 +31,6 @@ const vec3 green=vec3(.16,.40,.36);
 vec3 folio(vec2 p, vec3 under, int page) {
     // Transparent corner lettering keeps the stage continuous to all four edges.
     bool done = uPage.z > .5;
-    bool sensed = uPose.x > .5;
-    bool activePose = sensed && uPose.y > .5;
     vec3 cream = vec3(.985,.948,.834);
     vec3 lamp = vec3(.98,.75,.37);
     vec3 mint = vec3(.58,.88,.73);
@@ -51,33 +49,16 @@ vec3 folio(vec2 p, vec3 under, int page) {
         col=mix(col,marked?lamp:cream,(disk(p,c,4.8)-(marked?0.:disk(p,c,3.4)))*.95);
     }
 
-    vec2 a = vec2(25,629), b = vec2(622,700);
+    vec2 a = vec2(25,629), b = vec2(373,700);
     float panel = box(p,a,b);
     if(panel>0.) {
         vec3 backing = vec3(.075,.135,.132)+(grain(floor(p))-.5)*.017;
         col=mix(col,backing,.91*panel);
         col=mix(col,brass,.68*box(p,a,a+vec2(3,71)));
-        col=mix(col,cream,.25*box(p,vec2(282,643),vec2(283,685)));
         bool shore = page==1 && (int(uPage.y+.5)&1)!=0;
-        if(done || shore) {
-            col=mix(col,lamp,glyph(p,vec2(48,640),vec2(0,done?417:500),vec2(197,32)));
-            col=mix(col,cream,glyph(p,vec2(49,674),vec2(0,done?458:539),vec2(205,23)));
-        } else {
-            int pose=page==0?0:(page==1?1:(uPose.w>.5?0:2));
-            int status=sensed?(activePose?2:1):0;
-            vec3 accent=activePose?mint:(sensed?lamp:cream);
-            vec2 lens=vec2(55,652);
-            float cameraBody=box(p,lens+vec2(-11,-7),lens+vec2(11,8))-box(p,lens+vec2(-9,-5),lens+vec2(9,6));
-            cameraBody+=box(p,lens+vec2(-6,-10),lens+vec2(1,-7));
-            col=mix(col,accent,clamp(cameraBody+disk(p,lens,4.)-disk(p,lens,2.5),0.,1.));
-            col=mix(col,cream,glyph(p,vec2(79,641),vec2(318,float(pose*48+7)),vec2(198,30)));
-            col=mix(col,accent,glyph(p,vec2(79,675),vec2(263,220+float(status*25)),vec2(201,23)));
-            col=mix(col,brass,.52*box(p,vec2(44,679),vec2(66,681)));
-            col=mix(col,mint,box(p,vec2(44,678),vec2(44+22.*clamp(uPose.z,0.,1.),682)));
-        }
         int action=done?(page==2?4:3):(shore?5:page);
-        col=mix(col,cream,glyph(p,vec2(305,641),vec2(600,float(action*100)+2.),vec2(314,33)));
-        col=mix(col,vec3(.87,.84,.73),glyph(p,vec2(306,675),vec2(600,float(action*100)+(uPlay.x>.5?38.:68.)),vec2(312,23)));
+        col=mix(col,cream,glyph(p,vec2(46,641),vec2(600,float(action*100)+2.),vec2(314,33)));
+        col=mix(col,vec3(.87,.84,.73),glyph(p,vec2(47,675),vec2(600,float(action*100)+(uPlay.x>.5?38.:68.)),vec2(312,23)));
     }
     return mix(under,col,opacity);
 }
