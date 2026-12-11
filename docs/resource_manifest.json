@@ -118,8 +118,8 @@
     },
     {
       "path": "Lantern_SpiritFestival.toe",
-      "bytes": 181338312,
-      "sha256": "a21c0d2a745b674269c61b07a6e3a4f365b29966e855a65c3d0ab923ac93564a"
+      "bytes": 181350984,
+      "sha256": "c17b6540fd492fddb08170fbf0a8f68962b2a889a4e9315930aea5b9c955b12d"
     },
     {
       "path": "assets/little_folk/lettering.png",
@@ -185,6 +185,71 @@
       "path": "assets/little_folk/Room_Clean.png",
       "bytes": 2183498,
       "sha256": "b3ca2c4f2e96a4188e60213aca5087fd67c904955169b18f8cafccf5e21a9243"
+    },
+    {
+      "path": "assets/night_watch/lettering.png",
+      "bytes": 114932,
+      "sha256": "cdaad4dd3c89cba83c9f34f0141c519c3fb94c60a1a3ceb1de813aaf6d1edf9a"
+    },
+    {
+      "path": "assets/night_watch/Moving_Parts.png",
+      "bytes": 1338234,
+      "sha256": "2ae7db205608d92411a2606c264870dd7e943ab3c6de29c225e6cc9461ea06f6"
+    },
+    {
+      "path": "assets/night_watch/parts/cart.png",
+      "bytes": 106568,
+      "sha256": "623828086edbd591ad84b6b8747cbf0aa37d857f7f73ff8829ea1f3999c47921"
+    },
+    {
+      "path": "assets/night_watch/parts/head.png",
+      "bytes": 244521,
+      "sha256": "871442a3fdc2fb2f4ac139a904d44addfa5ee06b8404013459ee25204c4fce46"
+    },
+    {
+      "path": "assets/night_watch/parts/knight.png",
+      "bytes": 43159,
+      "sha256": "9ad371e09c387abb1fcdd35e54f7bf370082dccf46182a69ce1ca876551fa00e"
+    },
+    {
+      "path": "assets/night_watch/parts/lantern.png",
+      "bytes": 32173,
+      "sha256": "894e7c210d2521efd148785d5928153d397b9aa0a612a918e98a20c4037d1bde"
+    },
+    {
+      "path": "assets/night_watch/parts/lantern_arm.png",
+      "bytes": 121495,
+      "sha256": "39bfef759fd34a63d90f199630601667274216bc236261f4c8c4f8551931a86c"
+    },
+    {
+      "path": "assets/night_watch/parts/latch.png",
+      "bytes": 17994,
+      "sha256": "772c1faa44632ef32d29b7a72804ba19b2927b50e3456cff5c20c563255dc7ed"
+    },
+    {
+      "path": "assets/night_watch/parts/robe.png",
+      "bytes": 290171,
+      "sha256": "517263c3b177dfee14b51def2f592de58812fade8618ada57c255f4e8324cef5"
+    },
+    {
+      "path": "assets/night_watch/parts/sleeve.png",
+      "bytes": 334472,
+      "sha256": "2fa12ad9810b54f2c9931a191b4d4b65e7c01e3d66efb714ed41822f351dec77"
+    },
+    {
+      "path": "assets/night_watch/parts/stand.png",
+      "bytes": 78173,
+      "sha256": "a29f3c16c6113176f641ddbb54e46a9880381e9e6a3d10568f0711b02f9339ea"
+    },
+    {
+      "path": "assets/night_watch/parts.json",
+      "bytes": 1237,
+      "sha256": "2fcadf8b202f5c295f140b810eadeb35862042d169e3c4400f8112b01b3b86f9"
+    },
+    {
+      "path": "assets/night_watch/Room.png",
+      "bytes": 2718704,
+      "sha256": "9b2b426ab186ec287a993174b0acaea50638478d8b9e0ebec8e4efd40abd0a28"
     }
   ],
   "embedded_resources": "embedded_resources.json",

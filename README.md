@@ -1,6 +1,6 @@
 # 纸间游记 · Lantern
 
-**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「小人妖怪国 · 借影出阁」，通关后进入「祭典街」。请将 `Lantern_LittleFolk.toe`、`Lantern_SpiritFestival.toe` 和 `assets` 保存在主工程旁边。
+**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「小人妖怪国 · 借影出阁」，通关后进入正式第二关「百鬼借道 · 夜巡封街」。请将 `Lantern_LittleFolk.toe`、`Lantern_SpiritFestival.toe` 和 `assets` 保存在主工程旁边。
 
 刚拉取工程，可以先看[玩家交接日志与三关攻略](PLAYER_LOG.md)，里面有本版更新、双指抓取方法和手柄／键盘对照。
 
@@ -21,6 +21,8 @@
 每页有一枚朱红纸星和一枚青绿纸花。把一只手张开放在镜头前，金色大圈跟随拇指，青色小圈跟随食指。让两圈在纸件上合拢即可拿起，保持捏合可拖动。张开手或移出镜头，纸件就会落回书页。
 
 键盘用 **A / D** 移动、**Z** 跳跃、**X** 冲刺、**C** 挥剑、**V** 投掷、**R** 重试当前页。
+
+想直接试玩正式第二关，可打开 `Lantern_SpiritFestival.toe`。小骑士用 **□** 或 **E** 操作机关。摄像头前先张开拇指和食指，再捏住横移来转动狐主的灯。拖过右上角的刻线会触发一次巡查或封袖，松手后可再次捏合。
 
 双关卡战斗版可打开 `Lantern_LightPuzzle.toe`。这里可以试玩第二关祭典街点灯和动画出口，以及挥空、打中小怪和打中 Boss 的不同手柄震感。
 
@@ -62,12 +64,13 @@
 Lantern_PaperTheatre_Campaign.toe  纸雕教学与正式关卡的主入口
 Lantern_PaperTheatre.toe  三页立体贺卡（Git LFS）
 Lantern_LittleFolk.toe   正式第一关「借影出阁」
-Lantern_SpiritFestival.toe 正式第二关「祭典街」
+Lantern_SpiritFestival.toe 正式第二关「夜巡封街」
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
 assets/storybook/        纸雕部件与中文页脚字样图集
 assets/tutorial_art/     教学封面、三页场景及标题贴图
 assets/little_folk/      「借影出阁」背景、拆分纸件与字幕
+assets/night_watch/      「夜巡封街」背景、活动纸件与机关提示
 touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
 assets/vfx/              刀光、闪避的原始序列图集

@@ -12,3 +12,4 @@
 *.task filter=lfs diff=lfs merge=lfs -text
 *.tflite filter=lfs diff=lfs merge=lfs -text
 assets/little_folk/parts.json text eol=lf
+assets/night_watch/parts.json text eol=lf
