@@ -1,6 +1,6 @@
 # 纸间游记 · Lantern
 
-**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「灯笼屋」。请将 `Lantern_LightPuzzle.toe` 和 `assets` 保存在主工程旁边。
+**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 三页教学包含纸雕封面、风动背景和双指抓取。教学结束后按 **Z** 或 DualSense **×** 进入正式第一关「小人妖怪国 · 借影出阁」，通关后进入「祭典街」。请将 `Lantern_LittleFolk.toe`、`Lantern_SpiritFestival.toe` 和 `assets` 保存在主工程旁边。
 
 刚拉取工程，可以先看[玩家交接日志与三关攻略](PLAYER_LOG.md)，里面有本版更新、双指抓取方法和手柄／键盘对照。
 
@@ -61,10 +61,13 @@
 ```text
 Lantern_PaperTheatre_Campaign.toe  纸雕教学与正式关卡的主入口
 Lantern_PaperTheatre.toe  三页立体贺卡（Git LFS）
+Lantern_LittleFolk.toe   正式第一关「借影出阁」
+Lantern_SpiritFestival.toe 正式第二关「祭典街」
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
 assets/storybook/        纸雕部件与中文页脚字样图集
 assets/tutorial_art/     教学封面、三页场景及标题贴图
+assets/little_folk/      「借影出阁」背景、拆分纸件与字幕
 touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
 assets/vfx/              刀光、闪避的原始序列图集

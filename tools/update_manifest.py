@@ -6,7 +6,16 @@ from pathlib import Path
 
 def main():
     base = Path(__file__).resolve().parents[1]
-    entries_to_check = ('Lantern.toe', 'Lantern_Crescent.toe', 'Lantern_AnimatedDoors.toe', 'Lantern_PaperTheatre.toe', 'Lantern_LightPuzzle.toe', 'Lantern_PaperTheatre_Campaign.toe')
+    entries_to_check = (
+        'Lantern.toe',
+        'Lantern_Crescent.toe',
+        'Lantern_AnimatedDoors.toe',
+        'Lantern_PaperTheatre.toe',
+        'Lantern_LightPuzzle.toe',
+        'Lantern_PaperTheatre_Campaign.toe',
+        'Lantern_LittleFolk.toe',
+        'Lantern_SpiritFestival.toe',
+    )
     files = [base / name for name in entries_to_check] + sorted((base / 'assets').rglob('*'))
     entries = []
     for path in files:

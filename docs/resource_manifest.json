@@ -79,12 +79,12 @@
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
       "bytes": 181357016,
-      "sha256": "f28947a988fbdcb885ab985a9e5bfcfd01c4ccd74cdd31be142bfe5274a5d65d"
+      "sha256": "80e3c52ff4a3b6975c40c5da1b645511aa393d24f5a8f8c76b84982fbf284ff3"
     },
     {
       "path": "assets/storybook/campaign_lettering.png",
-      "bytes": 119122,
-      "sha256": "67127047f96441001c1259209252d6919d0b35181440d8aa6765ef356333f136"
+      "bytes": 120213,
+      "sha256": "96ec66606f50f192f35f72f68f513605fc05be0de00f2d6b545d133a9513895d"
     },
     {
       "path": "assets/tutorial_art/00_Storybook_Cover.png",
@@ -110,6 +110,81 @@
       "path": "assets/tutorial_art/cover_title.png",
       "bytes": 7178,
       "sha256": "560f0fcd27476aa2bb6136517b82c6528c50cf700a27d517d9b37e74b2d09f3d"
+    },
+    {
+      "path": "Lantern_LittleFolk.toe",
+      "bytes": 181346776,
+      "sha256": "9984676f3cdaf831667f952eb7b7b099c6275fd41156ac7af5145e365ae7a416"
+    },
+    {
+      "path": "Lantern_SpiritFestival.toe",
+      "bytes": 181338312,
+      "sha256": "a21c0d2a745b674269c61b07a6e3a4f365b29966e855a65c3d0ab923ac93564a"
+    },
+    {
+      "path": "assets/little_folk/lettering.png",
+      "bytes": 137643,
+      "sha256": "83f2f37000ea94df24649ac41e7fe826a053026ff1b7ee6dc92e975dd9880c67"
+    },
+    {
+      "path": "assets/little_folk/Moving_Parts.png",
+      "bytes": 524778,
+      "sha256": "f58b58c11d160a3f642c152646ec39b3fce7baa88f1ba118abb72b0fc487119d"
+    },
+    {
+      "path": "assets/little_folk/parts/Drawer_Bottom.png",
+      "bytes": 87731,
+      "sha256": "bba40b6433285a75eff0155abd197d63ba42070d82961765bfa27dff706bab59"
+    },
+    {
+      "path": "assets/little_folk/parts/Drawer_Middle.png",
+      "bytes": 62841,
+      "sha256": "b6c3ab3837dd1a8d13e057df8ed601cb47d461b8924c65893a1c275d3f94f0d7"
+    },
+    {
+      "path": "assets/little_folk/parts/Drawer_Top.png",
+      "bytes": 39565,
+      "sha256": "64cf380c009755afaf8c5414edcb5b20adf4213797206a49b1d65bd8d461d00d"
+    },
+    {
+      "path": "assets/little_folk/parts/Knight.png",
+      "bytes": 43159,
+      "sha256": "9ad371e09c387abb1fcdd35e54f7bf370082dccf46182a69ce1ca876551fa00e"
+    },
+    {
+      "path": "assets/little_folk/parts/Lantern.png",
+      "bytes": 95580,
+      "sha256": "5e37d4cf78a9136afe2501d9afde944b25d3547d758bc4d10dcdd96fd4e8d180"
+    },
+    {
+      "path": "assets/little_folk/parts/Latch.png",
+      "bytes": 22753,
+      "sha256": "5e1e6d058d822b3aaa54763ecbc659529089bdeaa240dfcfe4e9dd6c8af9b342"
+    },
+    {
+      "path": "assets/little_folk/parts/Palm_Forearm.png",
+      "bytes": 66934,
+      "sha256": "eabe6817d5bc6144433f214e3c7175c18dcf75a1c8d44bcf0e2129f71033e74b"
+    },
+    {
+      "path": "assets/little_folk/parts/Tray.png",
+      "bytes": 68060,
+      "sha256": "de8cdea8c15acbcf15d880d03842da161cf3f1de68f9c58fca0e981bb5ae7e35"
+    },
+    {
+      "path": "assets/little_folk/parts/Wedge.png",
+      "bytes": 10689,
+      "sha256": "e4b58a3b38f2819c59c5138bb9619bac1cac4c6e7d9d3a3670dcb9b4043262d7"
+    },
+    {
+      "path": "assets/little_folk/parts.json",
+      "bytes": 1266,
+      "sha256": "4b7744fd45902c5eced7d186b504b10b89da4dac94adfccc83191fcd374caaa1"
+    },
+    {
+      "path": "assets/little_folk/Room_Clean.png",
+      "bytes": 2183498,
+      "sha256": "b3ca2c4f2e96a4188e60213aca5087fd67c904955169b18f8cafccf5e21a9243"
     }
   ],
   "embedded_resources": "embedded_resources.json",

@@ -11,3 +11,4 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.task filter=lfs diff=lfs merge=lfs -text
 *.tflite filter=lfs diff=lfs merge=lfs -text
+assets/little_folk/parts.json text eol=lf
