@@ -78,8 +78,8 @@
     },
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 208938132,
-      "sha256": "58a9b89a41967338a9a484ae14d78fa1fd9e67d426321abc00c4a6c0bfc0de86"
+      "bytes": 212090662,
+      "sha256": "a34ea8276482972c23cbb5f1ed871f6b53ebbdbbbe37958125eebb2f35ac834c"
     },
     {
       "path": "assets/storybook/campaign_lettering.png",
@@ -255,6 +255,16 @@
       "path": "assets/storybook/chapters.png",
       "bytes": 27306,
       "sha256": "38c381d378960deb2a096a68cb04809c9c53690fc50bb6202e057a3dfa18bb2c"
+    },
+    {
+      "path": "assets/storybook/island.png",
+      "bytes": 2818730,
+      "sha256": "959e8878dfc73aee8add9ef501c939f2007b1ae5aef56e9ba49db13365b9711c"
+    },
+    {
+      "path": "assets/storybook/island_type.png",
+      "bytes": 326484,
+      "sha256": "de7e4f267ca99ef5cdde18a2ae1dfbdf7e806276bbacab9ce665ba40b21c504f"
     }
   ],
   "embedded_resources": "embedded_resources.json",
