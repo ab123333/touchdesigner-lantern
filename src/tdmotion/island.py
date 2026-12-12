@@ -1,13 +1,15 @@
 """Overworld navigation and optional discoveries, in the illustration's own coordinates."""
 import math
+from .fair import Fair
 
 # The same nodes anchor the prompts, walking lanes and return spawns.
 STOPS = ((231,565),(836,323),(1467,518),(338,807),(836,813),(1350,806),
-         (218,176),(1440,184),(836,577))
+         (218,176),(1440,184),(836,577), (495,250), (1165,250), (1075,740))
 # Ground footprints and shoreline follow the uncluttered hand-painted island.
 OBSTACLES = ((196,412,181,129),(835,220,176,78),(836,484,190,79),
              (1342,449,46,78),(1597,449,48,78),(324,759,60,46),
-             (208,137,36,26),(1440,145,34,25),(1355,788,32,19))
+             (208,137,36,26),(1440,145,34,25),(1355,788,32,19),
+             (495,195,62,36),(1165,195,62,36),(1075,685,62,36))
 SHORE = ((75,202),(138,640),(218,788),(340,836),(485,820),(578,824),
          (694,787),(803,774),(804,841),(868,841),(869,774),(987,774),
          (1116,840),(1283,822),(1400,812),(1482,755),(1560,642),(1575,292))
@@ -35,6 +37,7 @@ def ground(x,y):
 
 class Island:
     def __init__(self):
+        self.fair = Fair()
         self.x, self.y = STOPS[0]
         self.face = 1
         self.walk = self.clock = self.speed = self.action = self.gauge = 0.
@@ -78,12 +81,26 @@ class Island:
         self.cx = min(1672.-hw,max(hw,self.cx))
         self.cy = min(941.-hh,max(hh,self.cy))
 
-    def update(self,b,edges,dt):
+    def update(self,b,edges,dt,hand=None):
         self.clock += dt
         self.rotor += dt*(2.8 if self.stamps & 1 else 1.35 if self.focus==3 else .52)
         self.burst = max(0., self.burst-dt)
         self.notice = max(0.,self.notice-dt)
         self.cooldown = max(0.,self.cooldown-dt)
+        f = self.fair
+        f.signal = None
+        f.dusk += (float(f.night)-f.dusk)*(1.-math.exp(-dt*2.1))
+        if f.mode:
+            won = f.state == f.WON
+            f.update(b,edges,dt,hand)
+            if won and not f.mode:
+                self.reward(60 if f.seals < 7 else 61)
+            return
+        if 'journal' in edges:
+            f.open(f.BOOK)
+            f.signal = 'turn'
+            self.dashing = self.speed = 0.
+            return
         if 'wide' in edges or 'menu' in edges:
             self.first_walk = False
             self.overview = not self.overview
@@ -118,14 +135,26 @@ class Island:
         if self.y>=375 and math.hypot(self.x-836,self.y-397)<68:
             i=8
         if i != self.focus:
+            f.hand(None)
             self.focus,self.action,self.gauge,self.mode,self.notice = i,0.,0.,0,0.
-        press = bool({'accept','use'} & edges)
-        held = b.get('use') or b.get('accept')
+        # Each place needs its own open-hand sample. Carrying a closed hand
+        # through a stop must never spend a stamp or trigger the fast-travel loop.
+        pinch,_ = f.hand(hand if i >= 3 else None)
+        press = bool({'accept','use'} & edges) or pinch
+        held = b.get('use') or b.get('accept') or f.grip
         if i < 0:
             return
+        if f.trail == i:
+            f.trail = -1
         if i < 3:
             if press:
                 return i
+            return
+        if i>=9:
+            if press:
+                f.open(i-8)
+                f.signal = 'turn'
+                self.dashing = self.speed = 0.
             return
         if self.stamps & (1 << (i-3)):
             if press and i in (3,4,5) and self.stamps&7 == 7:
@@ -168,6 +197,8 @@ class Island:
             return 0
         if i<3:
             return i+1
+        if i>=9:
+            return 57+i-9
         if self.stamps & (1 << (i-3)):
             return 21 if i<=5 and self.stamps&7==7 else 22
         if i==4 and self.mode:

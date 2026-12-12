@@ -2,17 +2,30 @@
 
 **打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 一份主工程包含纸间岛、单关教学和两幕剧情。将这个文件单独复制到可写目录即可运行，首次启动会在旁边的 `assets` 目录释放缺少的素材。其他工程保留作历史对照。
 
-![纸间岛实机全景](docs/island.jpg)
+![纸间岛实机全景](docs/festival-island.jpg)
 
-用 **WASD / 左摇杆** 自由移动，按 **E / □** 进入建筑或互动。**V / △** 切换全景，**X / ○** 冲刺。在关内按 **M / Options** 翻回岛上。通关后建筑会升起红旗。收集进度保留到关闭工程。
+用 **WASD / 左摇杆** 自由移动，按 **E / □** 进入建筑或互动。**V / △** 切换全景，**X / ○** 冲刺。在关内按 **M / Options** 翻回岛上。通关后建筑会升起红旗。**Q / L1** 打开十二印手账。通关、收藏、昼夜和音效保存在 `.runtime/album.json`。
 
 | 入口 | 玩法 |
 | --- | --- |
-| 左侧书本 · 风铃学堂 | 向右走、跳过木箱、挥剑斩封条、冲过逆风、投月牙敲铃、开门回岛 |
-| 中央抽屉楼 · 借影出阁 | 拔销，跳上抽屉和托盘，敲铃升高，插楔并用手影开闩 |
+| 左上红棚 · 听风铃 | 看铃的摆动，依次重奏两段短旋律 |
+| 右上青棚 · 转花窗 | 一次转动相邻的花窗，让三枚花尖全部朝上 |
+| 码头右侧蓝棚 · 放河灯 | 手柄按住升灯或捏合上提，让灯心对齐金线后放开 |
+| 左侧书本 · 风铃学堂 | 跳箱、破封、冲过逆风、投月牙敲铃，再用星纹板架桥开门 |
+| 中央抽屉楼 · 借影出阁 | 拔销，跳到最上层抽屉，拼好菱形和圆形桥板，过桥敲铃升高，插楔并用手影开闩 |
 | 右侧狐面门 · 夜巡封街 | 推车过帘，拉铃引狐，收袖后绕绳，掀开锁罩并分两次拉闩 |
 
-在风车磨坊、码头和花树旁收集三枚风物印，可以解锁环岛传送。全程可用键盘或手柄，摄像头用于可选的双指互动。详见[操作与通关攻略](PLAYER_LOG.md)、[学堂实机](docs/primer.jpg)、[钓鱼实机](docs/angling.jpg)。
+三座灯摊都盖印后解锁夜游，在手账里按 **X / ○** 切换昼夜。用 **WASD / 左摇杆** 在手账中选地点，按 **E / □** 指路。按 **N** 开关音效。
+
+## 搭桥机关
+
+![借影出阁的两块桥板](docs/workshop-attic.png)
+
+走到断口后，分开拇指和食指，对准悬挂的木板再捏住。拖到相同图案的槽位，边框变绿再张开。放错会回弹，跟踪中断会取消抓取。也可按 **Q / L1** 切换光标，按住 **E / □** 用 **WASD / 左摇杆** 拖动，松开放置。放好的板会成为可以行走的平台。只有整座桥拼好才能继续。
+
+抓住、对准、放错、扣入和成桥都有各自的反馈。[对照 38 种 DualSense 震动节奏](docs/DualSense.md) · [查看学堂](docs/workshop-school.png) · [查看夜巡](docs/workshop-parade.png)
+
+在风车磨坊、码头和花树旁收集三枚风物印，可以解锁环岛传送。全程可用键盘或手柄，摄像头用于可选的双指互动。详见[操作与通关攻略](PLAYER_LOG.md)、[灯摊实机](docs/festival-bells.jpg)、[夜游实机](docs/festival-night.jpg)。
 
 ## 下载与启动
 
@@ -42,6 +55,8 @@
 | 闪避 | ○ 或 R1 | X |
 | 攻击 | □ | C |
 | 月牙回刃 | △ | V |
+| 搭桥时切换双指与光标 | L1 | Q |
+| 光标抓取与摆放 | 按住 □ 后移动左摇杆，松开放置 | 按住 E 后用 WASD 移动，松开放置 |
 | 上劈／空中下劈 | 摇杆上／下 + 攻击 | W / S + C |
 | 重置 | — | R |
 
@@ -78,15 +93,29 @@ python -m pytest -q
 python tools/verify_bundle.py
 ```
 
+## 机关与灯会版源码打包
+
+`src/tdmotion/fair.py` 负责灯摊、双指判定、手账和存档。`island.py` 处理地图移动和地点触发。`touchdesigner/storybook/chapters.py` 连接四个场景，`chapter_turn.frag` 绘制公共界面和小游戏。`island.frag` 与 `stalls.glsl` 合并为岛屿着色器。学堂、借影、夜巡分别使用 `school.frag`、`attic.frag`、`parade.frag`。主角保留 [装帧猫两种画法](docs/装帧猫.md)。
+
+只改游戏逻辑或着色器时，运行下面的命令把源文件嵌入工程副本。输出目录需要是新目录。若 TD 安装在其他位置，用 `--bin` 指定其 bin 目录。
+
+```powershell
+python tools/pack_festival.py Lantern_PaperTheatre_Campaign.toe dist/festival
+```
+
+重绘灯摊图集时运行 `python tools/fair_art.py`，需 Node.js 和 `@resvg/resvg-js`。中文图集由 `python tools/island_type.py` 生成，依赖 Pillow、微软雅黑和思源宋体对应的 Noto Serif SC 文件。两份成品图集均已内嵌，游玩不需要这些工具。
+
 ## 修改和排查
 
-地图由 `src/tdmotion/island.py` 与 `touchdesigner/storybook/island.frag` 驱动。教学使用 `src/tdmotion/primer.py`、`touchdesigner/storybook/primer.glsl`。共用路由与提示位于 `chapters.py`、`chapter_turn.frag`。文字由 `tools/island_type.py` 排版。[地图美术记录](docs/ISLAND_ART.md) 保留生成提示词。工程内的对应节点位于 `/project1/knight_game`，分别是 `book_lifecycle`、`island_pixel`、`book_callbacks`、`book_spread_pixel` 和 `chapter_pixel`。
+地图由 `src/tdmotion/island.py` 与 `touchdesigner/storybook/island.frag` 驱动。教学使用 `src/tdmotion/primer.py` 和 `touchdesigner/storybook/school.frag`。共用路由与提示位于 `chapters.py`、`chapter_turn.frag`。文字由 `tools/island_type.py` 排版。[地图美术记录](docs/ISLAND_ART.md) 保留生成提示词。工程内的对应节点位于 `/project1/knight_game`，分别是 `book_lifecycle`、`island_pixel`、`book_callbacks`、`book_spread_pixel` 和 `chapter_pixel`。
 
-立体贺卡的纸件、折脚、投影和书页共用一个三维坐标系。翻页时，书页绕书脊转动，纸件绕自身底边折下或立起。骑士和月牙分别渲染到透明 TOP，再作为纸件参与深度判断。可以在 `touchdesigner/storybook/book.frag` 调整镜头、纸件位置和铰链，在 `src/tdmotion/storybook.py` 调整机关和翻页时序。双指抓取读取 MediaPipe 的手部关键点，入口在 `touchdesigner/storybook/adapter.py`。
+三关的背景、木件、齿轮与连杆由场景着色器分件绘制。装帧猫和月牙分别渲染到透明 TOP。地图建筑固定在插画坐标上，水波、风车、灯光和旗子独立更新。切页效果由 `chapter_turn.frag` 合成。原版背景资源留在工程中供历史对照。
+
+`src/tdmotion/planks.py` 负责捏合、吸附判定和手动光标，搭桥界面由 `assembly.glsl` 绘制。`primer.py` 和 `attic.py` 分别根据已装板创建碰撞面。岛上、学堂、借影共用内嵌 `book_callbacks` 的 `CameraHand`，夜巡使用 `night_callbacks`。动作到震动的映射见 `src/tdmotion/tactile.py`，双通道波形和 HID 输出见 `touchdesigner/storybook/feedback.py`。
 
 造型研究参考了 iam小韩展示的《The Folded Atlas》翻页，以及太阳系睡眠展示的插接式树冠、折屋和纸树立起的过程。本篇的纸景图集由仓库内的绘制程序生成。[翻页示例](https://www.douyin.com/video/7711158561259485923) · [纸艺风制作示例](https://www.douyin.com/video/7712495094833679865)
 
-源码映射见 `docs/embedded_sources.json`。`touchdesigner/embedded` 是发布工程内实际 DAT／Shader 的导出；只修改外部 `.py` 不会自动覆盖已内嵌的 DAT。修改时应在 TD 对应 DAT 中更新，并另存工程。可复用算法位于 `src/tdmotion`。
+历史源码映射见 `docs/embedded_sources.json`。本版剧情工程以 `tools/pack_festival.py` 中的嵌入清单为准。只修改外部文件不会更新已内嵌的 DAT，需重新打包或在 TD 内修改对应节点后另存。
 
 启动后可在 `.runtime/release_check.json` 查看资源位置、贴图尺寸及 Shader、脚本错误。立体贺卡的 `.runtime/gesture_health.json` 每两秒更新一次，记录最近手部数据的时间、指尖可见性及抓取的纸件。旧版战斗工程的诊断文件为 `game_health.json` 和 `retarget_health.json`。
 

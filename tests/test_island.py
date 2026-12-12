@@ -75,7 +75,22 @@ def test_single_page_in_sequence():
     hold(60,move=1)
     assert game.lesson==4
     hold(40,throw=True)
-    assert game.goal_ready
+    assert game.lesson==5 and not game.goal_ready
+    hold(45,move=1)
+    puzzle=game.planks
+    assert puzzle.active and game.x<4.55
+    # Q / L1 borrows the stick for the plank until the player releases it.
+    puzzle.update(1/60,{}, {'journal'},None)
+    puzzle.update(1/60,dict(use=True),set(),None)
+    for index,axis in enumerate(('dx','dy')):
+        for _ in range(120):
+            if puzzle.cursor[index]>=puzzle.slots[0][index]:
+                break
+            puzzle.update(1/60,dict(use=True,**{axis:1}),set(),None)
+    assert puzzle.aligned and not game.goal_ready
+    puzzle.update(1/60,{},set(),None)
+    hold(1)
+    assert game.goal_ready and game.lesson==6
     hold(90,move=1)
     hold(1,interact=True)
     assert game.finished and game.page==0

@@ -21,7 +21,6 @@ def onStart():
 
 def onFrameStart(frame):
     g = parent()
-    g.op('game_state').cook(force=True)
     if not g.op('dash_state').cookedThisFrame:
         g.op('dash_state').cook(force=True)
     legacy = g.op('game_lifecycle').module
@@ -29,7 +28,6 @@ def onFrameStart(frame):
         legacy._blade_nodes = [g.op('flyingBlade' + str(i)) for i in range(9)]
     hero = g.op('book_callbacks').module._game
     legacy.draw_blade(hero)
-    _feedback.update(hero, bool(g.op('game_state')['connected'][0]))
 
 
 def onFrameEnd(frame):
@@ -56,9 +54,24 @@ def onFrameEnd(frame):
         _next_report = now + 2.
         state = parent().op('game_state')
         arrived = source.fetch('hand_pose_arrived', None)
-        report = dict(project=project.name, timestamp=time.time(),
+        if _campaign.current in (1,2):
+            state = _campaign.states[_campaign.current]
+            record = dict(project=project.name, phase=int(state['phase'][0]), camera=float(state['camera'][0]))
+            filename = ('little_folk.json','night_watch.json')[_campaign.current-1]
+            Path(project.folder,'.runtime',filename).write_text(json.dumps(record), encoding='utf-8')
+        state = parent().op('game_state')
+        planks=(_campaign.models[_campaign.current]._game.planks if _campaign.current in (0,1) else None)
+        report = dict(project=project.name, timestamp=time.time(), chapter=_campaign.current,
                       hand_packet_age=now-arrived if arrived is not None else None,
-                      hand_visible=bool(state['fingers'][0]), held_piece=int(state['held_piece'][0]),
+                      planks=planks.mask if planks else 0,
+                      building=bool(planks and planks.active),
+                      last_rumble=_campaign.last_rumble, controller=_campaign.connected,
+                      hand_visible=(bool(planks.visible and not planks.manual) if planks and planks.active else
+                                    _campaign.island.fair.visible if _campaign.current==3 else
+                                    bool(_campaign.states[2]['camera'][0]) if _campaign.current==2 else
+                                    bool(state['fingers'][0]) if _campaign.current==0 else False),
+                      stall=_campaign.island.fair.mode, seals=_campaign.island.fair.seals,
+                      saved=not _campaign.save.failed, audio=_campaign.audio.status, held_piece=int(state['held_piece'][0]),
                       page=int(state['page'][0]), rumble_output=_feedback.status)
         try:
             Path(project.folder, '.runtime', 'gesture_health.json').write_text(json.dumps(report), encoding='utf-8')
@@ -68,3 +81,5 @@ def onFrameEnd(frame):
 
 def onExit():
     _feedback.shutdown()
+    if _campaign is not None and _campaign.save.failed:
+        _campaign.save.sync(_campaign.island, force=True)

@@ -27,89 +27,9 @@
       "sha256": "74892ea7623ed81d4e68b6e575cdfe38e6d835c16cb7164f583aeac81bf19f4a"
     },
     {
-      "path": "assets/level_art/stage1.png",
-      "bytes": 1965810,
-      "sha256": "1a24703721261705ef15fd492828047c16afcbff808203e95aedff1d55475ace"
-    },
-    {
-      "path": "assets/level_art/stage2.png",
-      "bytes": 2591644,
-      "sha256": "57ddd96f45bf35c19ac8498f66b9e0898dfd550291a04a26078970fc9013f4f8"
-    },
-    {
-      "path": "assets/models/knight.fbx",
-      "bytes": 507276,
-      "sha256": "385f56899e57fb40b6e9d64a2ba09336556da310937f625ea6713c94f90fbbf7"
-    },
-    {
-      "path": "assets/models/y_bot.fbx",
-      "bytes": 1982368,
-      "sha256": "75c119dfcedda38d2a61e703fe50c05a56da7b6386becd6d727e7ac268e48ab8"
-    },
-    {
-      "path": "assets/storybook/folio_bells.png",
-      "bytes": 1049076,
-      "sha256": "f440a775435084df9f4e97fd027f4d60159e55761f928a6b755f69cef71fa7f6"
-    },
-    {
-      "path": "assets/storybook/folio_lantern.png",
-      "bytes": 1055278,
-      "sha256": "cbabcd15353b14c30baec7d43aa58867264dc7cf60bec1f128f5db3337232b41"
-    },
-    {
-      "path": "assets/storybook/folio_tide.png",
-      "bytes": 1011748,
-      "sha256": "c21bc1f8eec24d115d44246fc9968b21b0fc43738fa0a5baf05e14d9f02660f9"
-    },
-    {
-      "path": "assets/storybook/lettering.png",
-      "bytes": 89565,
-      "sha256": "d903aa390a44a37befd3f4110485b8460fb8d0b7f78a6c7a76e645f7c062779a"
-    },
-    {
-      "path": "assets/vfx/knight_dash_atlas.png",
-      "bytes": 1028112,
-      "sha256": "dc07432ab923d7f0b980649619a67903e2c12fd6bf8faed28000d2424359cecf"
-    },
-    {
-      "path": "assets/vfx/knight_slash_atlas.png",
-      "bytes": 1201158,
-      "sha256": "a25de29bc03cfe273c3fd8f01ae617b5a07e1d30e572a1a9a390ef39fc4b5763"
-    },
-    {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 212090662,
-      "sha256": "a34ea8276482972c23cbb5f1ed871f6b53ebbdbbbe37958125eebb2f35ac834c"
-    },
-    {
-      "path": "assets/storybook/campaign_lettering.png",
-      "bytes": 120213,
-      "sha256": "96ec66606f50f192f35f72f68f513605fc05be0de00f2d6b545d133a9513895d"
-    },
-    {
-      "path": "assets/tutorial_art/00_Storybook_Cover.png",
-      "bytes": 2686534,
-      "sha256": "578782e67c4eef691acd485300f5fff8f4ab205099167834ab020fa783b78d1f"
-    },
-    {
-      "path": "assets/tutorial_art/01_Lantern_Alley.png",
-      "bytes": 2757128,
-      "sha256": "44b79449762ccb1171db3047f927dd7e0f92f9ea211473aca85d23161fd5576b"
-    },
-    {
-      "path": "assets/tutorial_art/02_Tidefold_Bridge.png",
-      "bytes": 2740574,
-      "sha256": "8e3712b8a8704a8f9e894b1ccbbc268e98641814ba09aa3194425686189c7432"
-    },
-    {
-      "path": "assets/tutorial_art/03_Twin_Bells.png",
-      "bytes": 2745197,
-      "sha256": "d9fca3ea133a52122310491fb35f4afe4d3ea48e60df50369866bf08f586466e"
-    },
-    {
-      "path": "assets/tutorial_art/cover_title.png",
-      "bytes": 7178,
-      "sha256": "560f0fcd27476aa2bb6136517b82c6528c50cf700a27d517d9b37e74b2d09f3d"
+      "bytes": 214367352,
+      "sha256": "3e063bbb20ce05377c4e4a4ba215ba878bd444625a8ce229973371cbb262de67"
     },
     {
       "path": "Lantern_LittleFolk.toe",
@@ -120,6 +40,16 @@
       "path": "Lantern_SpiritFestival.toe",
       "bytes": 181350984,
       "sha256": "c17b6540fd492fddb08170fbf0a8f68962b2a889a4e9315930aea5b9c955b12d"
+    },
+    {
+      "path": "assets/level_art/stage1.png",
+      "bytes": 1965810,
+      "sha256": "1a24703721261705ef15fd492828047c16afcbff808203e95aedff1d55475ace"
+    },
+    {
+      "path": "assets/level_art/stage2.png",
+      "bytes": 2591644,
+      "sha256": "57ddd96f45bf35c19ac8498f66b9e0898dfd550291a04a26078970fc9013f4f8"
     },
     {
       "path": "assets/little_folk/lettering.png",
@@ -187,6 +117,16 @@
       "sha256": "b3ca2c4f2e96a4188e60213aca5087fd67c904955169b18f8cafccf5e21a9243"
     },
     {
+      "path": "assets/models/knight.fbx",
+      "bytes": 507276,
+      "sha256": "385f56899e57fb40b6e9d64a2ba09336556da310937f625ea6713c94f90fbbf7"
+    },
+    {
+      "path": "assets/models/y_bot.fbx",
+      "bytes": 1982368,
+      "sha256": "75c119dfcedda38d2a61e703fe50c05a56da7b6386becd6d727e7ac268e48ab8"
+    },
+    {
       "path": "assets/night_watch/lettering.png",
       "bytes": 114932,
       "sha256": "cdaad4dd3c89cba83c9f34f0141c519c3fb94c60a1a3ceb1de813aaf6d1edf9a"
@@ -252,9 +192,44 @@
       "sha256": "9b2b426ab186ec287a993174b0acaea50638478d8b9e0ebec8e4efd40abd0a28"
     },
     {
+      "path": "assets/storybook/bindery.png",
+      "bytes": 155609,
+      "sha256": "509f3364207156100679b540932cbb7b8c92beef10a6a5c1f2d9466649d0a68c"
+    },
+    {
+      "path": "assets/storybook/campaign_lettering.png",
+      "bytes": 120213,
+      "sha256": "96ec66606f50f192f35f72f68f513605fc05be0de00f2d6b545d133a9513895d"
+    },
+    {
       "path": "assets/storybook/chapters.png",
       "bytes": 27306,
       "sha256": "38c381d378960deb2a096a68cb04809c9c53690fc50bb6202e057a3dfa18bb2c"
+    },
+    {
+      "path": "assets/storybook/fair.png",
+      "bytes": 1032834,
+      "sha256": "531ea0d0cf3d8d92786a646ad84df08ba683af5aa2c9e95d8ffa3f21812a9d8d"
+    },
+    {
+      "path": "assets/storybook/festival_type.png",
+      "bytes": 484104,
+      "sha256": "0b9517dfd4b838a1b98c396dc9787e87ed9f9bb70c7fe8d7fddde32edcf6fa49"
+    },
+    {
+      "path": "assets/storybook/folio_bells.png",
+      "bytes": 1049076,
+      "sha256": "f440a775435084df9f4e97fd027f4d60159e55761f928a6b755f69cef71fa7f6"
+    },
+    {
+      "path": "assets/storybook/folio_lantern.png",
+      "bytes": 1055278,
+      "sha256": "cbabcd15353b14c30baec7d43aa58867264dc7cf60bec1f128f5db3337232b41"
+    },
+    {
+      "path": "assets/storybook/folio_tide.png",
+      "bytes": 1011748,
+      "sha256": "c21bc1f8eec24d115d44246fc9968b21b0fc43738fa0a5baf05e14d9f02660f9"
     },
     {
       "path": "assets/storybook/island.png",
@@ -265,6 +240,51 @@
       "path": "assets/storybook/island_type.png",
       "bytes": 326484,
       "sha256": "de7e4f267ca99ef5cdde18a2ae1dfbdf7e806276bbacab9ce665ba40b21c504f"
+    },
+    {
+      "path": "assets/storybook/lettering.png",
+      "bytes": 89565,
+      "sha256": "d903aa390a44a37befd3f4110485b8460fb8d0b7f78a6c7a76e645f7c062779a"
+    },
+    {
+      "path": "assets/storybook/workshop_type.png",
+      "bytes": 585741,
+      "sha256": "f8e61ee9ac38fa723790646d5bd043c72bc6260706966b20f28101b1b5f6d9ee"
+    },
+    {
+      "path": "assets/tutorial_art/00_Storybook_Cover.png",
+      "bytes": 2686534,
+      "sha256": "578782e67c4eef691acd485300f5fff8f4ab205099167834ab020fa783b78d1f"
+    },
+    {
+      "path": "assets/tutorial_art/01_Lantern_Alley.png",
+      "bytes": 2757128,
+      "sha256": "44b79449762ccb1171db3047f927dd7e0f92f9ea211473aca85d23161fd5576b"
+    },
+    {
+      "path": "assets/tutorial_art/02_Tidefold_Bridge.png",
+      "bytes": 2740574,
+      "sha256": "8e3712b8a8704a8f9e894b1ccbbc268e98641814ba09aa3194425686189c7432"
+    },
+    {
+      "path": "assets/tutorial_art/03_Twin_Bells.png",
+      "bytes": 2745197,
+      "sha256": "d9fca3ea133a52122310491fb35f4afe4d3ea48e60df50369866bf08f586466e"
+    },
+    {
+      "path": "assets/tutorial_art/cover_title.png",
+      "bytes": 7178,
+      "sha256": "560f0fcd27476aa2bb6136517b82c6528c50cf700a27d517d9b37e74b2d09f3d"
+    },
+    {
+      "path": "assets/vfx/knight_dash_atlas.png",
+      "bytes": 1028112,
+      "sha256": "dc07432ab923d7f0b980649619a67903e2c12fd6bf8faed28000d2424359cecf"
+    },
+    {
+      "path": "assets/vfx/knight_slash_atlas.png",
+      "bytes": 1201158,
+      "sha256": "a25de29bc03cfe273c3fd8f01ae617b5a07e1d30e572a1a9a390ef39fc4b5763"
     }
   ],
   "embedded_resources": "embedded_resources.json",

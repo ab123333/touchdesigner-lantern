@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="fur" x2="0.35" y2="1"><stop stop-color="#ffcb68"/><stop offset=".66" stop-color="#ef9635"/><stop offset="1" stop-color="#c96022"/></linearGradient>
+ <linearGradient id="coat" x2=".9" y2=".5"><stop stop-color="#14353b"/><stop offset="1" stop-color="#237477"/></linearGradient>
+ <linearGradient id="boot" x2=".2" y2="1"><stop stop-color="#b36130"/><stop offset="1" stop-color="#6b351e"/></linearGradient>
+</defs>
+<g stroke="#361e17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Three-quarter head. Eyes, brows, whiskers and mouth are articulated in the shader. -->
+<g transform="translate(64 62)">
+ <path fill="#c86a27" d="M9 -32Q13 -47 28 -56L31 -44L37 -48L38 -22Z"/>
+ <path stroke="none" fill="#ffd685" d="M18 -36L26 -50L28 -40L34 -43L35 -29Z"/>
+ <path fill="url(#fur)" d="M-46 -3Q-52 -26 -46 -49Q-32 -47 -17 -36Q8 -45 32 -32Q46 -23 50 -6Q51 3 55 7L51 10L55 16L47 17Q39 38 11 39Q-22 42 -40 26L-49 27L-46 20L-55 17L-49 11L-55 8Z"/>
+ <path stroke="none" fill="#ffbf9b" d="M-42 -43Q-36 -42 -24 -33Q-36 -28 -43 -15Z"/>
+ <path stroke="none" fill="#ffe4ac" d="M-46 -46Q-34 -44 -22 -35L-25 -32L-43 -42L-46 -21Z"/>
+ <path stroke="none" fill="#9e451c" d="M-45 -29L-39 -20L-39 -25L-32 -18Q-42 -14 -43 -9Z"/>
+ <path stroke="none" fill="#91401c" d="M-14 -36Q0 -34 5 -20Q-4 -26 -15 -27L-22 -32ZM3 -38Q19 -36 21 -23Q16 -30 6 -30ZM-41 -6Q-25 -10 -13 0Q-28 -3 -41 3ZM-44 7Q-32 2 -18 8Q-31 9 -40 15ZM-34 19Q-25 12 -15 13L-26 24Z"/>
+ <path stroke="none" fill="#ffd171" d="M-11 -17Q-6 -14 0 -17L-4 -10Z"/>
+ <path stroke="none" fill="#ffebbd" d="M-36 26Q-19 28 -6 13Q6 0 19 6Q36 -7 49 3L53 7L48 10L52 15L46 15Q38 35 10 37Q-18 39 -36 26"/>
+ <path stroke="none" fill="#fff7db" d="M-7 19Q-2 3 17 7Q31 0 41 9Q37 23 23 26Q2 30 -7 19Z"/>
+ <path fill="#842e21" stroke-width="1.6" d="M21 7Q25 5 31 7Q31 10 26 12Q21 10 21 7Z"/>
+ <path fill="none" stroke="#ffda96" stroke-width="1.8" d="M-19 -32Q-6 -40 14 -36M31 -30Q43 -23 46 -13"/>
+ <path fill="#b74b23" stroke="none" d="M-18 9Q-7 6 -10 13Q-21 16 -18 9Z"/>
+</g>
+<!-- Frontal pivot -->
+<g transform="translate(64 183)">
+ <path fill="url(#fur)" d="M-46 -9Q-54 -30 -44 -52L-18 -35Q0 -41 18 -35L44 -52Q54 -30 46 -9L54 5L48 8L54 15L44 17Q32 38 0 39Q-32 38 -44 17L-54 15L-48 8L-54 5Z"/>
+ <path stroke="none" fill="#ffb796" d="M-43 -44L-26 -30L-43 -16ZM43 -44L26 -30L43 -16Z"/>
+ <path stroke="none" fill="#92451f" d="M-6 -36Q0 -38 6 -36L0 -18ZM-22 -30L-12 -34L-12 -21ZM22 -30L12 -34L12 -21ZM-46 0L-29 4L-44 8ZM46 0L29 4L44 8ZM-42 12L-29 10L-35 18ZM42 12L29 10L35 18Z"/>
+ <path stroke="none" fill="#ffefc6" d="M-39 21Q-24 23 -18 12Q-10 3 0 7Q10 3 18 12Q24 23 39 21Q27 37 0 37Q-27 37 -39 21Z"/>
+ <path stroke-width="1.6" fill="#842e21" d="M-5 7Q0 5 5 7Q4 11 0 12Q-4 11 -5 7Z"/>
+</g>
+<g transform="translate(164 51)">
+ <path fill="url(#coat)" d="M-21 -30Q0 -40 19 -28L24 -5L31 29Q9 34 -7 30Q-24 29 -32 24Q-22 10 -25 -5Z"/>
+ <path stroke="#ebaf60" stroke-width="2.6" fill="none" d="M-27 23Q-10 30 27 26M7 -27L12 29"/>
+ <path stroke="#432419" stroke-width="5" d="M1 -10L17 -10M3 7L20 7"/>
+ <path stroke="#ffc462" d="M1 -10L17 -10M3 7L20 7"/>
+ <path stroke="#ffdfa1" stroke-width="4.7" d="M14 -12L14 -8M16 5L16 9"/>
+</g>
+<g transform="translate(224 43)">
+ <path fill="#81371e" d="M-18 -24L15 -24L18 22L-18 22Z"/>
+ <path fill="#ffdc8c" stroke-width="2" d="M-14 13L16 13L16 20L-14 20Q-19 17 -14 13Z"/>
+ <path fill="#9a4723" stroke-width="2" d="M-17 15L-18 -24L16 -24L16 13L-14 13Z"/>
+ <path fill="none" stroke="#f2ae5e" stroke-width="1.6" d="M-11 -21L-10 10M-6 -19L11 -19L11 8L-6 8Z"/>
+ <path fill="#ffe2a3" stroke="none" d="M-2 -6L3 -13L8 -6L3 1Z"/>
+ <path fill="#e54823" stroke-width="1.4" d="M4 16L10 16L10 29L7 25L4 29Z"/>
+</g>
+<g transform="translate(162 110)">
+ <path fill="url(#boot)" d="M-14 -12L2 -12L5 -4Q17 -6 21 3Q26 13 10 13L-14 13Q-18 7 -14 -12Z"/>
+ <path stroke-width="2.4" fill="#50251a" d="M-15 8Q2 11 22 7Q22 15 9 14L-14 14Z"/>
+ <path fill="#b7632a" stroke-width="2" d="M-17 -14L2 -14L5 -7L-16 -5Z"/>
+ <path stroke="#e5974e" stroke-width="2" d="M8 -1L13 0"/>
+</g>
+</g>
+</svg>
