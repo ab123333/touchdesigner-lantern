@@ -245,8 +245,10 @@ def test_campaign_stops_before_emitting_clear_only_on_success(connected, cleared
     app = campaign.__new__(campaign)
     app.current, app.connected, app.island = 1, connected, Island()
     app.game, app.display = Mock(), Mock()
+    app.room = Mock()
     app.models, app.animators = [Mock() for _ in range(3)], [Mock() for _ in range(4)]
     app.animate, app.draw_island, app.chime = Mock(), Mock(), Mock()
     campaign.open_chapter.__globals__["uniform"] = Mock()
     app.open_chapter(3, cleared)
+    app.room.reset_camera.assert_called_once_with()
     assert fake.method_calls == expected

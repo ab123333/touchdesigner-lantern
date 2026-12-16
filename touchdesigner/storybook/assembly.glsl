@@ -15,6 +15,16 @@ void looseBoard(vec2 p,vec2 center,int id,bool school,float angle,float pulse){
     if(abs(q.x)>hw+25.||abs(q.y)>56.)return;
     vec3 wood=id==0?vec3(.60,.246,.105):vec3(.075,.379,.336);
     vec3 rim=ready?vec3(.49,1.,.78):hovering||held?butter:cream;
+    if(!school){
+        // The attic carries real 3D planks while the fingers move them.
+        if(hovering||held)paint(rim,rect(q,vec2(50.,23.),5.)-rect(q,vec2(47.,20.),4.));
+        if(!held){
+            vec2 m=q+vec2(0,34.+3.*pulse);
+            paint(dark,edgeAA(max(abs(m.x)+m.y-3.,abs(m.y)-6.)-1.6));
+            paint(rim,edgeAA(max(abs(m.x)+m.y-3.,abs(m.y)-6.)));
+        }
+        return;
+    }
     paint(dark,.30*rect(q-vec2(2,held?12.:6.),vec2(hw,13),6.));
     if(hovering||held)paint(rim,rect(q,vec2(hw+5.,18.),6.));
     paint(dark,rect(q,vec2(hw+2.,14.),4.));
@@ -40,7 +50,7 @@ void looseBoard(vec2 p,vec2 center,int id,bool school,float angle,float pulse){
 void hangBoard(vec2 p,vec2 pos,bool school,int i,bool held){
     vec2 rack=school?vec2(532,293):i==0?vec2(388,245):vec2(672,272);
     float amount=smoothstep(3.,87.,length(pos-rack));
-    float top=school?123.:128.;
+    float top=school?123.:0.;
     float bottom=mix(rack.y-10.,top,amount);
     vec2 q=vec2(abs(p.x-rack.x)-(school?83.:35.),p.y-bottom);
     if(abs(q.x)>11.||p.y<top||q.y>9.)return;

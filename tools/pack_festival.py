@@ -39,7 +39,7 @@ def assemble(folder, name):
 
     life='\n'.join(source(k) for k in ('feedback.py','lifecycle.py','campaign_assets.py',
                     'fair.py','island.py','tactile.py','chimes.py','bindery_motion.py','bindery_rig.py',
-                    'bindery_stage.py','chapters.py'))
+                    'bindery_stage.py','lantern_room/stage.py','chapters.py'))
     compile(life,'book_lifecycle','exec')
     dat('book_lifecycle',life)
     def read_dat(key):
@@ -59,7 +59,32 @@ def assemble(folder, name):
     folk=(g/'folk_scene.parm').read_text()
     if 'uJoin' not in folk:
         write('folk_scene.parm',folk.rstrip().removesuffix('?')+'vec5name 67108864 uJoin\n?\n')
-    for node, file in (('book_spread_pixel','school.frag'), ('folk_pixel','attic.frag'),
+    room='\n'.join(source('lantern_room/'+s+'.py') for s in
+                   ('model','warden','bearer','sanctum','props','motion','sop'))
+    compile(room,'lantern_assembly','exec')
+    dat('lantern_assembly',room,1070,2220)
+    dat('lantern_set_vert',source('lantern_room/set.vert'),1070,2060)
+    dat('lantern_player_vert',source('lantern_room/player.vert'),1070,1900)
+    dat('lantern_finish',source('lantern_room/finish.frag'),1070,1740)
+    cuts=source('lantern_room/keeper.py')
+    compile(cuts,'keeper_patterns','exec')
+    dat('keeper_patterns',cuts,1960,2220)
+    dat('lantern_keeper_vert',source('lantern_room/keeper.vert'),1960,2060)
+    dat('keeper_paint',source('lantern_room/keeper.frag'),1960,1900)
+    paper=source('lantern_room/paper.frag').replace('// SHADOW PLAY',source('lantern_room/shoji.glsl'))
+    dat('lantern_paper_pixel',paper,1070,1580)
+    write('lantern_interior.n','TOP:moviefilein\ntile 1290 1580 130 90\nflags =  parlanguage 0\ncolor 0.32 0.42 0.48 \nend\n')
+    write('lantern_interior.parm','?\nfile 67108864 assets/storybook/lantern_interior.png\n?\n')
+    write('lantern_paper.n','TOP:glsl\ntile 1490 1580 130 90\nflags =  parlanguage 0\ninputs\n{\n0 \tlantern_interior\n1 \tcat_attic\n}\ncolor 0.2 0.55 0.42 \nend\n')
+    write('lantern_paper.parm','?\npixeldat 67108864 lantern_paper_pixel\noutputresolution 67108864 custom\n'
+          'resolutionw 67108864 1280\nresolutionh 67108864 720\nresmult 67108864 off\n'
+          'vec0name 67108864 uKnight\nvec1name 67108864 uStage\nvec2name 67108864 uLight\n'
+          'vec3name 67108864 uMeta\nvec4name 67108864 uCenter\n?\n')
+    # The keeper's material also reads the original folk_room drawing.
+    scene=(g/'folk_scene.n').read_text()
+    write('folk_scene.n',scene[:scene.index('inputs')]+'inputs\n{\n0 \tfolk_lettering\n1 \tlantern_paper\n}\n'+scene[scene.index('color '):])
+    dat('chapter_keys',source('lantern_room/shortcuts.py'),1790,2060)
+    for node, file in (('book_spread_pixel','school.frag'), ('folk_pixel','lantern_room/compose.frag'),
                         ('night_pixel','parade.frag'), ('bindery_pixel','bindery.frag'),
                         ('coat_pixel','bindery_skin.frag')):
         dat(node,source(file))
@@ -67,7 +92,7 @@ def assemble(folder, name):
     if 'fairStalls(w);' not in island:
         island=island.replace('    traveller(w);','    fairStalls(w);\n    traveller(w);')
     dat('island_pixel',island.replace('void main()',source('stalls.glsl')+'\nvoid main()'))
-    write('keyboard.parm',(g/'keyboard.parm').read_text().replace('3 b"','3 b q n"'))
+    write('keyboard.parm',(g/'keyboard.parm').read_text().replace('3 b"','3 b q n"').replace('3 b q n"','3 b q n o"'))
     write('island_type.parm','?\nfile 67108864 assets/storybook/workshop_type.png\n?\n')
     write('fair_art.n','TOP:moviefilein\ntile 850 1500 130 90\nflags =  parlanguage 0\ncolor 0.2 0.55 0.42 \nend\n')
     write('fair_art.parm','?\nfile 67108864 assets/storybook/fair.png\n?\n')
@@ -83,7 +108,7 @@ def assemble(folder, name):
         write(name+'.parm',prm+'?\n')
 
     index = dict(line.split() for line in (g/'art_index.text').read_bytes()[27:].decode().splitlines())
-    for num,fn in enumerate(('workshop_type.png','fair.png')):
+    for num,fn in enumerate(('workshop_type.png','fair.png','lantern_materials.png','lantern_interior.png')):
         path = 'assets/storybook/'+fn
         raw=(ROOT/path).read_bytes()
         digest=hashlib.sha256(raw).hexdigest()

@@ -272,7 +272,7 @@ void taskCard(vec2 q,int row,bool ready,float beat){
 void main(){
     vec2 uv=vUV.st,p=vec2(uv.x,1.-uv.y)*vec2(1280,720);
     c=sheetColor(uv);
-    if(uTurn.x>=.999){
+    if(uTurn.x>=.999 && uMenu.x> -1.5){
         int row=int(uMenu.x+.5),ch=int(uTurn.z+.5);
         float beat=.5+.5*sin(uMenu.y*5.);
         bool ready=uMenu.z>.5;
@@ -319,8 +319,9 @@ void main(){
                 else pointHere(q,beat,ready);
             }
             bool lift=island && uAim.x>685.;
-            vec2 center=vec2(640,island?(lift?103.:665.):ch==0?104.:ch==1?109.:141.);
+            vec2 center=vec2(ch==1?687.:640.,island?(lift?103.:665.):ch==0?104.:ch==1?38.:141.);
             vec2 q=p-center;
+            if(ch==1)q*=1.11;
             if(island && uAim.y<.35 && !lift)q=(p-vec2(640.,680.))*1.10;
             taskCard(q,row,ready,beat);
             if(island && uHand.w>=0. && uGuide.w>=3.){

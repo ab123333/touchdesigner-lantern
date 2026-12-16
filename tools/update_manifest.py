@@ -13,6 +13,7 @@ def main():
         'Lantern_PaperTheatre.toe',
         'Lantern_LightPuzzle.toe',
         'Lantern_PaperTheatre_Campaign.toe',
+        'Lantern_PaperTheatre_Hybrid.toe',
         'Lantern_LittleFolk.toe',
         'Lantern_SpiritFestival.toe',
     )

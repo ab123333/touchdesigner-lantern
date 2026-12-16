@@ -28,8 +28,13 @@
     },
     {
       "path": "Lantern_PaperTheatre_Campaign.toe",
-      "bytes": 214367352,
-      "sha256": "3e063bbb20ce05377c4e4a4ba215ba878bd444625a8ce229973371cbb262de67"
+      "bytes": 217474922,
+      "sha256": "94528c426c29809da3afe422ec0f81894c77124d8f9f91faf26e9fd67a0a966e"
+    },
+    {
+      "path": "Lantern_PaperTheatre_Hybrid.toe",
+      "bytes": 219235148,
+      "sha256": "733e4fda0cc77941d97fad5d873bb914ee2aa6dc83826cba8bd5f9167aded613"
     },
     {
       "path": "Lantern_LittleFolk.toe",
@@ -240,6 +245,16 @@
       "path": "assets/storybook/island_type.png",
       "bytes": 326484,
       "sha256": "de7e4f267ca99ef5cdde18a2ae1dfbdf7e806276bbacab9ce665ba40b21c504f"
+    },
+    {
+      "path": "assets/storybook/lantern_interior.png",
+      "bytes": 1810631,
+      "sha256": "92b67a7a72a8715e813a3551c16624931f1f43990a742669c99d27178cb53fbc"
+    },
+    {
+      "path": "assets/storybook/lantern_materials.png",
+      "bytes": 3085700,
+      "sha256": "91252ff587fc95567f7ce4a591a2b43f749f13292f1348b74e5100cd22fad231"
     },
     {
       "path": "assets/storybook/lettering.png",

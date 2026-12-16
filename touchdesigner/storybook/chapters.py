@@ -32,6 +32,7 @@ class Campaign:
         self.actors = [game.op('cat_'+name) for name in ('school','attic','parade','island')]
         self.model3d = True
         self.palettes = bookbinder_stage(game,self.actors)
+        self.room = LanternRoom(game)
         self.animate(MAP,0.)
         self.current = MAP
         self.progress = 1.
@@ -62,16 +63,18 @@ class Campaign:
                     int(model.planks.active),min(1.,model.door_age/.47),model.planks.flash)
         elif scene==1:
             uniform(self.game.op('folk_scene'),5,model.planks.mask,int(model.planks.active),
-                    model.planks.flash,model.planks.recent)
+                    int(self.room.inspect),int(self.model3d))
         data=self.animators[scene].sample(scene,model,dt)
-        if self.model3d:
+        if self.model3d or (scene==1 and self.room.inspect):
             palette=self.palettes[scene]
             palette.store('palette',pose(data))
             palette.cook(force=True)
             self.game.op("figure_"+self.actors[scene].name[4:]).cook(force=True)
-        uniform(self.actors[scene],7,int(self.model3d))
+        uniform(self.actors[scene],7,int(self.model3d or (scene==1 and self.room.inspect)))
         for index,values in enumerate(data):
             uniform(self.actors[scene],index,*values)
+        if scene==1:
+            self.room.update(model,self.model3d or self.room.inspect)
 
     def draw_island(self):
         a = self.island
@@ -94,11 +97,13 @@ class Campaign:
     def buttons(self):
         g = self.game
         keys,pad = g.op('keyboard'),g.op('dualsense_raw')
+        taps = self.room.shortcuts.fetch('pending')
+        self.room.shortcuts.store('pending',set())
         def value(node,name):
             channel = node[name]
             return float(channel[0]) if channel is not None else 0.
         def key(k):
-            return bool(g.par.Keyboard) and value(keys,'k'+k)>.5
+            return bool(g.par.Keyboard) and (k in taps or value(keys,'k'+k)>.5)
         connected = value(pad,'connected')>.5
         def padkey(k):
             return connected and value(pad,k)>.5
@@ -109,7 +114,7 @@ class Campaign:
         return dict(menu=key('m') or padkey('b10'),
                     accept=key('z') or padkey(g.par.Jumpbutton.eval()),
                     use=key('e') or padkey(g.par.Attackbutton.eval()),
-                    journal=key('q') or padkey('b5'), reset=key('r'),
+                    journal=key('q') or padkey('b5'), reset=key('r'), orbit=key('o'),
                     mute=key('n'), style=key('b'), wide=key('v') or padkey('b4'),
                     dash=key('x') or padkey(g.par.Dashbutton.eval()) or padkey('b6'),
                     dx=(int(key('d'))-int(key('a'))) or x,
@@ -128,6 +133,8 @@ class Campaign:
             self.chime('win')
         if old!=MAP:
             self.models[old].running = False
+        if target==1 or old==1:
+            self.room.reset_camera()
         self.game.op('previous_page').par.index = old
         self.current = target
         if target==MAP:
@@ -189,6 +196,10 @@ class Campaign:
                    (1042,286),(1165,158),(1165,158),(1216,325),(1216,325))[k]
             if k==2 and not m.planks.complete:
                 x,y=350.,455.
+            if k==3 or (k==2 and m.ready):
+                x,y=762.,m.tray-20.
+            if k==4 and m.ready:
+                x,y=894.,397.
             uniform(self.display,1,n,m.clock,int(ready),m.grab)
             uniform(self.display,2,x,y,0,0)
         else:
@@ -262,6 +273,26 @@ class Campaign:
             return
         model=self.models[self.current]
         hero=model._game
+        if self.current==1:
+            if 'orbit' in edges:
+                if self.room.inspect:
+                    self.room.reset_camera()
+                    model.running=True
+                    model._last_time=None
+                else:
+                    self.room.inspect=True
+                    model.running=False
+                    self.room.angle=.28
+                    self.room.zoom=1.04
+                    _feedback.stop()
+                    hero.planks._cancel()
+            if self.room.inspect:
+                # Stay within the paper theatre's sight lines (30 degrees either way).
+                self.room.angle=max(-.524,min(.524,self.room.angle+buttons.get('dx',0.)*dt*.8))
+                self.room.zoom=max(.8,min(1.9,self.room.zoom-buttons.get('dy',0.)*dt*.64))
+                self.animate(1,0.)
+                uniform(self.display,1,-2.,0.,0.,0.)
+                return
         before=(hero.lesson if self.current==0 else hero.phase, getattr(hero,'latch',0))
         if self.current in (0,1):
             hero.planks.update(dt,buttons,edges,hand)

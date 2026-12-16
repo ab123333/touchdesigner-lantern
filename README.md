@@ -1,6 +1,6 @@
 # 纸间游记 · Lantern
 
-**打开 `Lantern_PaperTheatre_Campaign.toe` 开始。** 一份主工程包含纸间岛、单关教学和两幕剧情。将这个文件单独复制到可写目录即可运行，首次启动会在旁边的 `assets` 目录释放缺少的素材。其他工程保留作历史对照。
+**打开 `Lantern_PaperTheatre_Hybrid.toe` 开始。** 一份主工程包含纸间岛、单关教学和两幕剧情。将这个文件单独复制到可写目录即可运行，首次启动会在旁边的 `assets` 目录释放缺少的素材。其他工程保留作历史对照。
 
 ![纸间岛实机全景](docs/festival-island.jpg)
 
@@ -17,9 +17,15 @@
 
 三座灯摊都盖印后解锁夜游，在手账里按 **X / ○** 切换昼夜。用 **WASD / 左摇杆** 在手账中选地点，按 **E / □** 指路。按 **N** 开关音效。
 
+## 借影出阁的纸板剧场
+
+![守灯人与装帧猫的纸窗影子](docs/lantern-hybrid.png)
+
+点击游戏画面，按 **2** 进入灯房。守灯人的侧脸、双角和蓑衣沿用原画。他会眨眼、低头，提灯时肩头的蓑衣也会掀起。三维手掌托起装帧猫，纸窗上会映出猫的动作。按字母 **O** 暂停，**A / D** 在左右各约 30° 内转动视角，**W / S** 缩放，再按 **O** 继续。详见[原画分层、贴图与关节控制](docs/灯房三维.md)。
+
 ## 搭桥机关
 
-![借影出阁的两块桥板](docs/workshop-attic.png)
+![借影出阁的两块桥板](docs/hybrid-bridge.png)
 
 走到断口后，分开拇指和食指，对准悬挂的木板再捏住。拖到相同图案的槽位，边框变绿再张开。放错会回弹，跟踪中断会取消抓取。也可按 **Q / L1** 切换光标，按住 **E / □** 用 **WASD / 左摇杆** 拖动，松开放置。放好的板会成为可以行走的平台。只有整座桥拼好才能继续。
 
@@ -38,7 +44,7 @@
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Campaign.toe`。允许 TD 执行工程内 Python 脚本。
+2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Hybrid.toe`。允许 TD 执行工程内 Python 脚本。
 3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
 4. 如要双指抓取或控制狐主，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指和食指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
@@ -65,7 +71,8 @@
 ## 仓库内容
 
 ```text
-Lantern_PaperTheatre_Campaign.toe  纸雕教学与正式关卡的主入口
+Lantern_PaperTheatre_Hybrid.toe    纸景与三维机关混合版，当前入口
+Lantern_PaperTheatre_Campaign.toe  全三维灯房对照版
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
 assets/storybook/        纸雕部件与中文页脚字样图集
@@ -95,13 +102,15 @@ python tools/verify_bundle.py
 
 ## 机关与灯会版源码打包
 
-`src/tdmotion/fair.py` 负责灯摊、双指判定、手账和存档。`island.py` 处理地图移动和地点触发。`touchdesigner/storybook/chapters.py` 连接四个场景，`chapter_turn.frag` 绘制公共界面和小游戏。`island.frag` 与 `stalls.glsl` 合并为岛屿着色器。学堂、借影、夜巡分别使用 `school.frag`、`attic.frag`、`parade.frag`。主角保留 [装帧猫两种画法](docs/装帧猫.md)。
+`src/tdmotion/fair.py` 负责灯摊、双指判定、手账和存档。`island.py` 处理地图移动和地点触发。`touchdesigner/storybook/chapters.py` 连接四个场景，`chapter_turn.frag` 绘制公共界面和小游戏。`island.frag` 与 `stalls.glsl` 合并为岛屿着色器。学堂、夜巡使用 `school.frag` 和 `parade.frag`。借影的三维模型、动作和着色器在 `touchdesigner/storybook/lantern_room/`。`attic.frag` 只保留作旧版对照。主角保留 [装帧猫两种画法](docs/装帧猫.md)。
 
 只改游戏逻辑或着色器时，运行下面的命令把源文件嵌入工程副本。输出目录需要是新目录。若 TD 安装在其他位置，用 `--bin` 指定其 bin 目录。
 
 ```powershell
-python tools/pack_festival.py Lantern_PaperTheatre_Campaign.toe dist/festival
+python tools/pack_festival.py Lantern_PaperTheatre_Hybrid.toe dist/festival
 ```
+
+可选用 Python 和 NumPy 在仓库根目录运行 `python tools/export_lantern_room.py Lantern-Hybrid-Actors.glb --hybrid`，导出带贴图和循环动作的双臂、灯和三维机关。分层人物和纸景在 TD 中合成。TD 运行时直接从内嵌脚本生成模型，无需加载 GLB。
 
 重绘灯摊图集时运行 `python tools/fair_art.py`，需 Node.js 和 `@resvg/resvg-js`。中文图集由 `python tools/island_type.py` 生成，依赖 Pillow、微软雅黑和思源宋体对应的 Noto Serif SC 文件。两份成品图集均已内嵌，游玩不需要这些工具。
 
@@ -109,7 +118,7 @@ python tools/pack_festival.py Lantern_PaperTheatre_Campaign.toe dist/festival
 
 地图由 `src/tdmotion/island.py` 与 `touchdesigner/storybook/island.frag` 驱动。教学使用 `src/tdmotion/primer.py` 和 `touchdesigner/storybook/school.frag`。共用路由与提示位于 `chapters.py`、`chapter_turn.frag`。文字由 `tools/island_type.py` 排版。[地图美术记录](docs/ISLAND_ART.md) 保留生成提示词。工程内的对应节点位于 `/project1/knight_game`，分别是 `book_lifecycle`、`island_pixel`、`book_callbacks`、`book_spread_pixel` 和 `chapter_pixel`。
 
-三关的背景、木件、齿轮与连杆由场景着色器分件绘制。装帧猫和月牙分别渲染到透明 TOP。地图建筑固定在插画坐标上，水波、风车、灯光和旗子独立更新。切页效果由 `chapter_turn.frag` 合成。原版背景资源留在工程中供历史对照。
+借影的守灯人由七张分层纸片和两条三维手臂组成。两组 Script SOP 和骨骼版装帧猫、提灯、木柜、托盘共用深度缓冲。墙面、茶桌、炉灶使用二维绘景，纸窗影子、门闩和滑门由独立着色器绘制。学堂与夜巡的木件、齿轮和连杆由场景着色器分件绘制。地图建筑固定在插画坐标上，水波、风车、灯光和旗子独立更新。切页效果由 `chapter_turn.frag` 合成。
 
 `src/tdmotion/planks.py` 负责捏合、吸附判定和手动光标，搭桥界面由 `assembly.glsl` 绘制。`primer.py` 和 `attic.py` 分别根据已装板创建碰撞面。岛上、学堂、借影共用内嵌 `book_callbacks` 的 `CameraHand`，夜巡使用 `night_callbacks`。动作到震动的映射见 `src/tdmotion/tactile.py`，双通道波形和 HID 输出见 `touchdesigner/storybook/feedback.py`。
 
