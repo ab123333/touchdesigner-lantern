@@ -30,3 +30,10 @@ Desktop.ini
 
 # Generated distributable archives
 dist/
+
+# Machine-specific race settings and packages
+/CT5.path
+/Windows/
+/CT5/Windows/Manifest_*.txt
+/CT5/Windows/DowntownCT5/Saved/
+/assets/storybook/pit_*.png

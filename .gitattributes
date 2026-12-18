@@ -13,3 +13,9 @@
 *.tflite filter=lfs diff=lfs merge=lfs -text
 assets/little_folk/parts.json text eol=lf
 assets/night_watch/parts.json text eol=lf
+
+# The playable race is shared through Git LFS, separately from the editable Unreal project.
+/Lantern_CT5.toe lockable
+/CT5_Play.toe lockable
+/CT5_Race.tox lockable
+/CT5/Windows/** filter=lfs diff=lfs merge=lfs -text lockable
