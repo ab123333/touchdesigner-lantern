@@ -37,6 +37,36 @@
       "sha256": "733e4fda0cc77941d97fad5d873bb914ee2aa6dc83826cba8bd5f9167aded613"
     },
     {
+      "path": "Lantern_Dragon.toe",
+      "bytes": 227841146,
+      "sha256": "49414a8cc8e7686a3cb00248cbb0b28aeaa30f8ef26f11caba3d85306e164c2b"
+    },
+    {
+      "path": "Lantern_CT5.toe",
+      "bytes": 58571364,
+      "sha256": "89c1cf9e26d729c205b18f730c12e4ee7b4e83eeb918c7e3c10a279c60b6409c"
+    },
+    {
+      "path": "Lantern_Unified.toe",
+      "bytes": 67200410,
+      "sha256": "c8ec847e4d1afb015dcc6d74291ffb59378fef83c46191bcfaed51fd26239c81"
+    },
+    {
+      "path": "CT5/Windows/Orbit/Crossing.mp4",
+      "bytes": 29041415,
+      "sha256": "b3d7eb1e406ce7492425229a96cb026818c8a1264eed5e4620123e9213d1c66e"
+    },
+    {
+      "path": "CT5/Windows/Orbit/Crossing.wav",
+      "bytes": 4704044,
+      "sha256": "4484633bcf1cbddce25bed3894f0be1035806787bbc0b1b346f6ed5e01c45464"
+    },
+    {
+      "path": "CT5/Windows/Orbit/Credits.txt",
+      "bytes": 988,
+      "sha256": "2af505562b800472beee269a0bd19f61ffe30bcb282948660499d1ef669dc0bd"
+    },
+    {
       "path": "Lantern_LittleFolk.toe",
       "bytes": 181345224,
       "sha256": "9313477b4b1d195026d6807244c53b4ad0f8029007acfb10262742845042f111"
@@ -45,6 +75,36 @@
       "path": "Lantern_SpiritFestival.toe",
       "bytes": 181350984,
       "sha256": "c17b6540fd492fddb08170fbf0a8f68962b2a889a4e9315930aea5b9c955b12d"
+    },
+    {
+      "path": "assets/dragon_bell/dragon.png",
+      "bytes": 2858917,
+      "sha256": "aa65d46e98226b1870310d829a219695e1b613ba513fd6c9cf1029c91f921742"
+    },
+    {
+      "path": "assets/dragon_bell/map_type.png",
+      "bytes": 586443,
+      "sha256": "31ab96086efcd8902992f988d0bbb0b6f5d625bd13a65d6594fca59a8713f27e"
+    },
+    {
+      "path": "assets/dragon_bell/scales.png",
+      "bytes": 2540022,
+      "sha256": "39dab8b7166f7ae71cf5d5aa89ebb278d9df89e3d5e24af8e68e7e9eff4bd006"
+    },
+    {
+      "path": "assets/dragon_bell/type.png",
+      "bytes": 61084,
+      "sha256": "e2fb1afcd746065228a79d9a459e78c5023bed398632e9bdd9ac9000c2ddfdf9"
+    },
+    {
+      "path": "assets/dragon_bell/unified_type.png",
+      "bytes": 605788,
+      "sha256": "9d01e3c3fed738e3bc05e8ec21538d9cbd096682e471fda1b55d0e63773f9173"
+    },
+    {
+      "path": "assets/dragon_bell/valley.png",
+      "bytes": 2548007,
+      "sha256": "fcf576ca95588f2ec7d24380890f511408d3eea2fb82e6f7eb96b9f6d81a3044"
     },
     {
       "path": "assets/level_art/stage1.png",

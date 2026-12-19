@@ -14,6 +14,12 @@ def main():
         'Lantern_LightPuzzle.toe',
         'Lantern_PaperTheatre_Campaign.toe',
         'Lantern_PaperTheatre_Hybrid.toe',
+        'Lantern_Dragon.toe',
+        'Lantern_CT5.toe',
+        'Lantern_Unified.toe',
+        'CT5/Windows/Orbit/Crossing.mp4',
+        'CT5/Windows/Orbit/Crossing.wav',
+        'CT5/Windows/Orbit/Credits.txt',
         'Lantern_LittleFolk.toe',
         'Lantern_SpiritFestival.toe',
     )

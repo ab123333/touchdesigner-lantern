@@ -1,28 +1,56 @@
 # 纸间游记 · Lantern
 
-**完整拉取 Git LFS 后，请打开 [Lantern_CT5.toe](Lantern_CT5.toe)**。从学堂走到风车和码头之间的「海湾车赛」。靠近黑色小车，等三盏灯亮绿，按 **E / □** 或张手后捏合即可发车。用 **M** 切换路线，按 **4** 或长按 **Options** 回岛。快捷键 **4 / L3 + R3** 也可直接入场。
+**主入口是 [Lantern_Unified.toe](Lantern_Unified.toe)**。完整拉取 Git LFS，保留工程旁的 `CT5/Windows` 目录，包括 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。用 TouchDesigner 打开工程，点击游戏窗口，从纸间岛出发。[下载与启动](#下载与启动) · [玩家攻略](PLAYER_LOG.md) · [合版重建](#重建合版工程)
 
-本版海湾车赛增加了两段近 800 米的城市直道。接好 USB DualSense，保持自然握姿，按住 **R3** 点 **十字键左** 开启陀螺仪方向盘，按 **L3** 回中。按住 **R3** 点 **十字键右** 切换灵敏度。查看[新赛道图](CT5/Windows/立交环道.png)。
+| 岛上快捷键 | 地点 | 玩法 |
+| --- | --- | --- |
+| **1** | 左侧书本 · 风铃学堂 | 跳箱、破封、冲过逆风、投月牙敲铃，最后拼好星纹桥板 |
+| **2** | 中央抽屉楼 · 借影出阁 | 拔销登楼、拼两块桥板、敲铃升降，再插楔用手影开闩 |
+| **3** | 右侧铜钟牌 · 一纸惊龙 | 抬扇送金纸，用龙的喷嚏鸣钟锁桥 |
+| **4** | 风车与码头之间 · 海湾车赛 | 从纸岛飞入市区，驾驶 CT5 挑战四条路线 |
 
-赛车运行包已放在 `CT5/Windows`，与 [纯赛车工程](CT5_Play.toe) 和 [可复用组件](CT5_Race.tox) 共用。无需安装虚幻编辑器。若只拿到小型指针文件，请在仓库目录执行 `git lfs install` 和 `git lfs pull`。详见 [接入与操作](docs/CT5.md)。
+用 **WASD / 左摇杆** 移动，**X / ○** 冲刺，**V / △** 切换全景。走近建筑后按 **E / □** 进入。三幕内按 **M / Options** 回岛。赛车里 **M** 切换路线，回岛按 **4** 或长按 **Options** 约 1.1 秒。
 
-**原版纸岛打开 `Lantern_PaperTheatre_Hybrid.toe`。** 一份主工程包含纸间岛、单关教学和两幕剧情。将这个文件单独复制到可写目录即可运行，首次启动会在旁边的 `assets` 目录释放缺少的素材。其他工程保留作历史对照。
+## 一纸惊龙
 
-![纸间岛实机全景](docs/festival-island.jpg)
+在合版岛上按 **3**，也可打开 [Lantern_Dragon.toe](Lantern_Dragon.toe) 直接从左岸的纸扇开始。[独立预览重建方法](#重建一纸惊龙预览)
 
-用 **WASD / 左摇杆** 自由移动，按 **E / □** 进入建筑或互动。**V / △** 切换全景，**X / ○** 冲刺。在原三幕内按 **M / Options** 翻回岛上。通关后建筑会升起红旗。**Q / L1** 打开十二印手账。通关、收藏、昼夜和音效保存在 `.runtime/album.json`。
+1. **抬扇。** 按住 **E + W**，或按住 **□** 并上推左摇杆。装帧猫会自己走到扇轮旁。也可以让摄像头看见手掌、拇指和食指，对准扇骨捏住，慢慢抬手。
+2. **稳住。** 听到两声上行音或看到「稳住」时，松开 **W** 或让摇杆回中，**继续按住 E / □**。用手势时停在原处，保持捏合。若金纸飞向鬃毛，按 **S**、下推摇杆或稍稍放低手。等龙吸气就可以松开了。
+3. **进门。** 喷嚏吹响铜钟，桥销落下。按住 **D** 或向右推左摇杆，走过整座桥，进入最右边亮起的门。
 
-| 入口 | 玩法 |
+**R** 重试，**N** 开关音效，**V / △** 切换提示。按 **O** 暂停观景，用 **A / D** 转动、**W / S** 缩放，再按 **O** 继续。合版在进门时记下通关印，按 **M / Options** 回岛。详见[三种操作与通关步骤](PLAYER_LOG.md#一纸惊龙怎么玩)。
+
+## 海湾车赛
+
+在岛上靠近黑车，等三盏灯亮绿，按 **E / □** 或张手后捏合。也可按主键区 **4** 或同时按下 **L3 + R3**。合版的镜头会从纸岛升到太空，再穿过海湾和市区，约 **24.5 秒** 后停在车尾。按一下 **空格 / ×** 可跳过，松开后等发车倒数。回岛后 **10 分钟内** 再进会直接加载赛道，手动跳过也算看过。每次离场重新计时。
+
+倒数时按住 **W / R2**，绿灯起跑。用 **A、D / 左摇杆** 转向，**S / L2** 制动。立交环道有两段近 800 米的城市直道。USB 连接标准版 DualSense 后，按住 **R3** 点 **十字键左** 开启陀螺仪方向盘，按 **L3** 回中，**R3 + 十字键右** 切换灵敏度。[赛道图](CT5/Windows/立交环道.png) · [驾驶、过场与接入](docs/CT5.md)
+
+## 纸岛灯会与手账
+
+![原版纸间岛全景](docs/festival-island.jpg)
+
+| 灯摊 | 玩法 |
 | --- | --- |
-| 风车右侧 · 海湾车赛 | 走到黑车旁按 E / □ 或捏合，进入四条计时赛道 |
 | 左上红棚 · 听风铃 | 看铃的摆动，依次重奏两段短旋律 |
 | 右上青棚 · 转花窗 | 一次转动相邻的花窗，让三枚花尖全部朝上 |
 | 码头右侧蓝棚 · 放河灯 | 手柄按住升灯或捏合上提，让灯心对齐金线后放开 |
-| 左侧书本 · 风铃学堂 | 跳箱、破封、冲过逆风、投月牙敲铃，再用星纹板架桥开门 |
-| 中央抽屉楼 · 借影出阁 | 拔销，跳到最上层抽屉，拼好菱形和圆形桥板，过桥敲铃升高，插楔并用手影开闩 |
-| 右侧狐面门 · 夜巡封街 | 推车过帘，拉铃引狐，收袖后绕绳，掀开锁罩并分两次拉闩 |
 
-三座灯摊都盖印后解锁夜游，在手账里按 **X / ○** 切换昼夜。用 **WASD / 左摇杆** 在手账中选地点，按 **E / □** 指路。按 **N** 开关音效。
+通关后建筑会升起红旗。用 **Q / L1** 打开十二印手账，按 **WASD / 左摇杆** 选地点，按 **E / □** 指路。三座灯摊都盖印后，在手账里按 **X / ○** 切换昼夜。按 **N** 开关音效。
+
+合版与同目录的《一纸惊龙》预览共用 `.runtime/album-dragon.json`。若首次打开合版时没有这份手账，合版会从 `.runtime/album.json` 继承除「夜巡封街」通关印以外的印记。《一纸惊龙》需要另行通关，旧档保持原样。
+
+## 其他入口
+
+| 工程 | 保留的玩法 |
+| --- | --- |
+| [Lantern_Dragon.toe](Lantern_Dragon.toe) | 独立预览，直接进入《一纸惊龙》，可回岛玩前两幕 |
+| [Lantern_CT5.toe](Lantern_CT5.toe) | 原 CT5 Sprint 版，从岛上进赛车时直接加载赛道，按 3 仍是「夜巡封街」 |
+| [Lantern_PaperTheatre_Hybrid.toe](Lantern_PaperTheatre_Hybrid.toe) | 原版纸岛，第三幕为「夜巡封街」。可单独复制到可写目录，首次启动在旁边的 `assets` 目录释放缺少的素材 |
+| [CT5_Play.toe](CT5_Play.toe) | 纯赛车，按 4 进入或返回。也可用 [CT5_Race.tox](CT5_Race.tox) 接到自己的工程 |
+
+在原版纸岛或原 CT5 Sprint 版，走到右侧狐面门进入「夜巡封街」。推车过帘，拉铃引狐，趁收袖绕绳，掀开锁罩并分两次拉闩。[夜巡通关步骤](PLAYER_LOG.md#夜巡封街)
 
 ## 借影出阁的纸板剧场
 
@@ -42,7 +70,7 @@
 
 ## 下载与启动
 
-开发与打包版本：Windows，TouchDesigner **2023.11600**。需要支持该版本的显卡和有效 TD 许可；TouchDesigner 本身不包含在仓库里。其他版本未验证。
+使用 Windows 64 位和有效的 TouchDesigner 许可。开发与打包使用 TouchDesigner **2023.11600**，其他版本未验证。赛车还需要支持 DirectX 12 SM6 的显卡和 VC++ 运行库，无需安装 Unreal 编辑器。
 
 1. 完整工程目录可直接使用。从 Git 检出时，在包含本篇的分支目录里取回 Git LFS 文件。
 
@@ -51,9 +79,9 @@
    git lfs pull
    ```
 
-2. 在 TouchDesigner 中打开仓库根目录的 `Lantern_PaperTheatre_Hybrid.toe`。允许 TD 执行工程内 Python 脚本。
-3. USB 连接 DualSense；需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
-4. 如要双指抓取或控制狐主，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指和食指入镜。
+2. 保留完整的 `CT5/Windows`，确认 `Orbit` 里的 `Crossing.mp4` 和 `Crossing.wav` 已下载。打开仓库根目录下的 `Lantern_Unified.toe`，允许 TD 执行工程内 Python 脚本。
+3. 用 USB 连接 DualSense，需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
+4. 如要双指抬扇、抓取桥板或控制狐主，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指和食指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
 
 不要直接使用 GitHub 的普通 “Download ZIP” 来获取大文件：它可能只含 Git LFS 指针。如果 Releases 中提供完整资源包，也可下载该 ZIP 并整体解压。
@@ -78,7 +106,11 @@
 ## 仓库内容
 
 ```text
-Lantern_PaperTheatre_Hybrid.toe    纸景与三维机关混合版，当前入口
+Lantern_Unified.toe                合版主入口，从岛上进入三幕与海湾车赛
+Lantern_Dragon.toe                 《一纸惊龙》独立预览入口
+Lantern_CT5.toe                    原 CT5 Sprint 与夜巡封街
+CT5/Windows/                       赛车运行包，含 Orbit 入城画面与音轨
+Lantern_PaperTheatre_Hybrid.toe    原版纸岛，纸景与三维机关混合版
 Lantern_PaperTheatre_Campaign.toe  全三维灯房对照版
 Lantern_LightPuzzle.toe  双关卡点灯与 Boss 震动版
 Lantern_AnimatedDoors.toe 双关卡动画门版
@@ -86,6 +118,8 @@ assets/storybook/        纸雕部件与中文页脚字样图集
 assets/tutorial_art/     教学封面、三页场景及标题贴图
 assets/little_folk/      「借影出阁」背景、拆分纸件与字幕
 assets/night_watch/      「夜巡封街」背景、活动纸件与机关提示
+assets/dragon_bell/      《一纸惊龙》龙身、山谷、鳞片与提示字样
+touchdesigner/storybook/dragon_bell/  纸扇、铜钟、桥梁、舞台与音效
 touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
 assets/vfx/              刀光、闪避的原始序列图集
@@ -106,6 +140,31 @@ python -m pip install -e ".[test]"
 python -m pytest -q
 python tools/verify_bundle.py
 ```
+
+## 重建合版工程
+
+完整拉取 Git LFS 后，在仓库根目录运行以下命令。输入工程须为仓库保留的原 CT5 Sprint 版 `Lantern_CT5.toe`。脚本会校验版本，并在新目录中构建副本。请使用尚不存在的输出路径。
+
+```powershell
+python tools/pack_unified.py Lantern_CT5.toe dist/unified
+```
+
+若 TouchDesigner 安装在其他位置，在命令末尾加 `--bin` 和实际的 `bin` 目录路径。脚本生成 `dist/unified/Lantern_Unified.toe`，赛车运行包需另行配套。
+
+- **在仓库内试玩**　按示例路径构建后，新建 `dist/unified/CT5Sprint.path`，只写一行 `../../CT5/Windows` 即可共用仓库中的运行包。
+- **单独分发**　在新工程旁保留完整的 `CT5/Windows` 和其中的入城影音文件。若使用过 `CT5Sprint.path`，请确认分发包不会继续指向开发机的目录。[查看路径设置](docs/CT5.md#重建合版)
+
+## 重建一纸惊龙预览
+
+在仓库根目录运行 `python tools/pack_dragon.py Lantern_PaperTheatre_Hybrid.toe <全新空目录>`。将占位符换成尚不存在的目录路径，例如下面的 `dist/dragon`。脚本会创建目录，保留原工程。若 TouchDesigner 安装在其他位置，在命令末尾加 `--bin` 和实际的 `bin` 目录路径，默认使用 `F:/TouchDesigner/bin`。
+
+```powershell
+python tools/pack_dragon.py Lantern_PaperTheatre_Hybrid.toe dist/dragon
+```
+
+打开输出目录里的 `Lantern_Dragon.toe`。关卡判定在 [dragon_game.py](src/tdmotion/dragon_game.py)，舞台和输入接入在 [stage.py](touchdesigner/storybook/dragon_bell/stage.py)，音效与震动映射在 [sound.py](touchdesigner/storybook/dragon_bell/sound.py)。预览用分层纸景表现龙的呼吸和喷嚏，纸扇、钟舌和两段桥面由三维机关驱动。
+
+已在 TouchDesigner 2023.11600 中用模拟按键和模拟指尖坐标分别跑通关卡，核对回岛存档和重新进关。启动后能收到 MediaPipe 数据，真人捏合和实体手柄震动仍待试玩。
 
 ## 机关与灯会版源码打包
 
@@ -131,7 +190,7 @@ python tools/pack_festival.py Lantern_PaperTheatre_Hybrid.toe dist/festival
 
 造型研究参考了 iam小韩展示的《The Folded Atlas》翻页，以及太阳系睡眠展示的插接式树冠、折屋和纸树立起的过程。本篇的纸景图集由仓库内的绘制程序生成。[翻页示例](https://www.douyin.com/video/7711158561259485923) · [纸艺风制作示例](https://www.douyin.com/video/7712495094833679865)
 
-历史源码映射见 `docs/embedded_sources.json`。本版剧情工程以 `tools/pack_festival.py` 中的嵌入清单为准。只修改外部文件不会更新已内嵌的 DAT，需重新打包或在 TD 内修改对应节点后另存。
+历史源码映射见 `docs/embedded_sources.json`。合版打包入口为 `tools/pack_unified.py`，原版纸岛使用 `tools/pack_festival.py`，《一纸惊龙》独立预览使用 `tools/pack_dragon.py`。只修改外部文件不会更新已内嵌的 DAT，需重新打包或在 TD 内修改对应节点后另存。
 
 启动后可在 `.runtime/release_check.json` 查看资源位置、贴图尺寸及 Shader、脚本错误。立体贺卡的 `.runtime/gesture_health.json` 每两秒更新一次，记录最近手部数据的时间、指尖可见性及抓取的纸件。旧版战斗工程的诊断文件为 `game_health.json` 和 `retarget_health.json`。
 

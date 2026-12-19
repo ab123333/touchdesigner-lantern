@@ -1,16 +1,36 @@
-# CT5 Sprint 立交环道 · TouchDesigner 使用说明
+# 纸间游记 · 海湾车赛与 CT5 Sprint
 
 ## 从岛上进入海湾车赛
 
-1. 用 Git LFS 拉取本分支。如果 `Lantern_CT5.toe` 只有几百字节，请执行 `git lfs install`、`git lfs pull`。请保留 `CT5/Windows` 整个目录。它是可运行的游戏，UE 可编辑源工程单独保管。
-2. 打开 `Lantern_CT5.toe` 并点一下 TD 窗口。用 WASD 或左摇杆走到风车和码头之间的「海湾车赛」。走到方格旗门前，三盏灯亮绿时按 **E / □**，也可以让摄像头看见拇指、食指和手掌，先张手再捏合。原有数字键 **4** 和同时按下 **L3 + R3** 仍是快捷方式。
-3. 倒数时可以预踩 **R2 / W**，绿灯起跑。按 **4** 或长按 **Options** 约 1.1 秒回到原位置。先松开各按键，让摇杆回中，岛上交互随即恢复。
+1. 完整拉取 Git LFS，保留工程旁的整个 `CT5/Windows` 运行包，尤其是 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。若大文件只有几百字节，请在仓库根目录执行 `git lfs install` 和 `git lfs pull`。
+2. 打开 [Lantern_Unified.toe](../Lantern_Unified.toe)，点一下 TouchDesigner 窗口。若看到节点，按 **F1** 进入演出模式。保持时间轴播放。合版从岛上出发，主键区 **1、2、3** 分别进入风铃学堂、借影出阁和一纸惊龙。
+3. 用 **WASD / 左摇杆** 走到风车和码头之间的方格旗门。靠近黑车，三盏灯亮绿时按 **E / □**，或让镜头看见手掌、拇指和食指，先张手再捏合。也可在岛上按 **4** 或同时按下 **L3 + R3** 进入赛车。
 
 ![海湾车赛的进场提示](ct5-gate.jpg)
 
-只玩赛车可打开 `CT5_Play.toe`，按 **4** 发车。若看到节点，按 **F1** 进入演出模式。也可完整解压单独的赛车便携包后运行。组件会查找 .toe 旁的 `CT5/Windows` 或 `Windows`，请保留 `CT5-Sprint.v1` 和 `CT5-TD.v1` 两个标记。新版会检查 `CT5-Sprint.v1`，以免加载老赛道。
+## 入城片与发车
 
-使用 Windows 64 位、支持 DirectX 12 SM6 的显卡和 TouchDesigner。本机验证版本为 2023.11600。无需打开或安装 Unreal 编辑器，无需额外安装视频传输插件。赛车由本机 UE 进程实时渲染，使用本机共享内存，不需要网络。仅进入赛车才启动，退出后通常再用一两秒释放资源。请让 TD 时间轴持续播放。
+- **首次入场**　镜头从纸岛升向太空，绕过地球再穿过海湾与市区，约 **24.5 秒** 后来到 CT5 车尾。按一下 **空格 / ×** 可跳过，松开后等待赛道加载。开车时空格是手刹，× 切换视角。
+- **起跑**　倒数时可以踩下 **W / R2**，绿灯发车。第一段直道尽头是大右弯，看到 BRAKE 就收油制动。
+- **返回**　按主键区 **4** 或长按 **Options** 约 1.1 秒回到入场位置。松开按键、让摇杆回中后继续玩纸岛。赛车内 **M** 用来切换路线，短按 **Options** 暂停。
+- **再次入场**　回岛后 **10 分钟内** 再进会直接加载赛道。按键跳过也算看过，每次离场重新计时。`.runtime/ct5_crossing.json` 单独记录时间，重新打开同目录的工程也会沿用。想立即重看，可先关闭工程，把该文件改名留作备份，再打开合版进场。
+
+## 运行包和其他入口
+
+使用 Windows 64 位、支持 DirectX 12 SM6 的显卡和 VC++ 运行库。TD 工程建议使用 TouchDesigner 2023.11600。赛车由本机 UE 进程实时渲染，画面通过共享内存回传。无需安装 Unreal 编辑器或额外的视频传输插件，无需联网。仅进场时启动赛车，退出后通常再用一两秒释放资源。
+
+保留 `CT5/Windows` 下的 `CT5-Sprint.v1`、`CT5-TD.v1` 标记和 `Orbit` 目录。入城片的画面和音轨分开存放，单独打开 MP4 没有声音。UE 可编辑源工程单独保管。[车辆与场景署名](../CT5/Windows/CREDITS.txt) · [入城片素材署名](../CT5/Windows/Orbit/Credits.txt)
+
+| 入口 | 启动方式 |
+| --- | --- |
+| [Lantern_Unified.toe](../Lantern_Unified.toe) | 主入口。岛上按 3 进入一纸惊龙，按 4 进入含入城片的海湾车赛 |
+| [Lantern_CT5.toe](../Lantern_CT5.toe) | 原 CT5 Sprint 版。岛上按 3 进入夜巡封街，按 4 直接加载赛道 |
+| [CT5_Play.toe](../CT5_Play.toe) | 纯赛车。点一下 TD 窗口，按 4 进入或返回 |
+| [DowntownCT5.exe](../CT5/Windows/DowntownCT5.exe) | 独立试车，按 Alt + F4 退出 |
+
+还可打开 [Lantern_Dragon.toe](../Lantern_Dragon.toe) 直接试玩第三幕，一纸惊龙独立预览不含赛车。[查看各入口玩法](../PLAYER_LOG.md)
+
+## 驾驶
 
 | 操作 | 键盘 | USB DualSense |
 | --- | --- | --- |
@@ -37,11 +57,26 @@
 
 ## 纸岛联动
 
-进入赛车时，纸岛剧情、原有手柄反馈和摄像头手势识别暂停，返回后恢复。赛车独立于三幕和十二印进度。轻量版只带游戏使用的手部关键点和手势识别模型。需要其他 MediaPipe 识别功能或只玩原版纸岛可以打开 `Lantern_PaperTheatre_Hybrid.toe`。
+进入赛车时，纸岛剧情、原有手柄反馈和摄像头手势识别暂停，返回后恢复。赛车独立于三幕和十二印进度。合版与同目录的《一纸惊龙》预览共用 `.runtime/album-dragon.json`。首次打开合版时若没有这份手账，合版会从 `.runtime/album.json` 继承除「夜巡封街」通关印以外的印记。《一纸惊龙》需另行通关，旧档保持原样。
+
+轻量版只带游戏使用的手部关键点和手势识别模型。需要其他 MediaPipe 识别功能或只玩原版纸岛可以打开 `Lantern_PaperTheatre_Hybrid.toe`。
+
+## 重建合版
+
+完整拉取 Git LFS 后，在仓库根目录以原 CT5 Sprint 工程为输入。将输出路径换成未创建的新目录。
+
+```powershell
+python tools/pack_unified.py Lantern_CT5.toe dist/unified
+```
+
+可在命令末尾加 `--bin` 和 TouchDesigner 的 `bin` 目录路径。输出为 `dist/unified/Lantern_Unified.toe`。脚本不会复制赛车运行包，可任选一种方式接入。
+
+- 按上面的示例构建后，新建 `dist/unified/CT5Sprint.path`，文件中只写一行 `../../CT5/Windows`。这样就能共用仓库内的运行包。
+- 单独分发时，保留新工程旁的完整 `CT5/Windows`，包括其中的 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。若存在 `CT5Sprint.path`，请确保它指向随包附带的 `CT5/Windows`。
 
 ## 任意已有 TD 工程
 
-1. 将 `CT5_Race.tox` 拖入网络，确认工程时间轴在播放。默认关闭时只输出一张 1 × 1 透明图和全零状态。
+1. 将 `CT5_Race.tox` 拖入网络，确认工程时间轴在播放。此组件直接加载赛道，不播放纸岛入城片。默认关闭时只输出一张 1 × 1 透明图和全零状态。
 2. 将引擎包的 `Windows` 目录放在当前 `.toe` 旁边。已有安装只需在当前 `.toe` 旁边放一个 `CT5Sprint.path` 文本文件，内容为 `Windows` 文件夹的绝对路径或相对于工程的路径。例如可填 `CT5/Windows`。多个工程可共用一份引擎包。
 3. 在组件 **Racing** 页打开 **Enter race**，或用 Python 设为 `op('CT5_Race').par.Raceactive = True`。若主动关闭，改为 `False`。若由其他节点驱动开关，在赛道内退出后先给一次低电平，再重新拉高。
 4. 从组件的 TOP 输出取得 1280 × 720 画面，从 CHOP 输出取得状态。用 `active` 驱动自己的 Switch TOP，就能在菜单和赛道间切换。TD 窗口须在前台才能接收驾驶输入。
@@ -68,5 +103,7 @@ Python 读取快照可用 `op('CT5_Race/ct5_router').module.status()`，空闲�
 ## 排查
 
 - 若未能启动，先确认时间轴播放，再核对运行包路径和标记文件。解压到可写目录，避免直接在压缩软件里运行。
+- 若没看到入城片，确认使用 `Lantern_Unified.toe`、上次离场已满 10 分钟，且 `CT5/Windows/Orbit` 里的 `Crossing.mp4` 和 `Crossing.wav` 都是完整文件。使用 `CT5Sprint.path` 时，核对它指向的运行包也包含这两份文件。
+- 入城片有画面却听不到音乐时，先检查 `Crossing.wav`。片头音乐跟随纸岛音效开关，在岛上按 **N** 开启音效后再进场。
 - 切回窗口后若车辆不动，松开按键，按 **P**。若 TD 时间轴停下约 10 秒，UE 会收不到心跳而自行退出，重新进入赛道即可。
 - 需要 1080p 独立游玩时，使用 `CT5/Windows/DowntownCT5.exe`。TD 内固定回传 1280 × 720，渲染上限为 60 fps，实际接收率受显卡和其余 TD 节点的负载影响。
