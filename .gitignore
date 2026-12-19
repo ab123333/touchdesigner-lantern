@@ -33,6 +33,7 @@ dist/
 
 # Machine-specific race settings and packages
 /CT5.path
+/CT5Sprint.path
 /Windows/
 /CT5/Windows/Manifest_*.txt
 /CT5/Windows/DowntownCT5/Saved/
