@@ -17,6 +17,8 @@ def main():
         'Lantern_Dragon.toe',
         'Lantern_CT5.toe',
         'Lantern_Unified.toe',
+        'Lantern_Sump.toe',
+        'Lantern_Sump_Traversal.toe',
         'CT5/Windows/Orbit/Crossing.mp4',
         'CT5/Windows/Orbit/Crossing.wav',
         'CT5/Windows/Orbit/Credits.txt',
@@ -26,7 +28,8 @@ def main():
     files = [base / name for name in entries_to_check] + sorted((base / 'assets').rglob('*'))
     entries = []
     for path in files:
-        if path.is_dir():
+        # The CT5 gate textures are extracted by TouchDesigner and ignored by Git.
+        if path.is_dir() or path.match("assets/storybook/pit_*.png"):
             continue
         digest = hashlib.sha256()
         with path.open('rb') as handle:

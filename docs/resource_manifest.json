@@ -52,6 +52,16 @@
       "sha256": "c8ec847e4d1afb015dcc6d74291ffb59378fef83c46191bcfaed51fd26239c81"
     },
     {
+      "path": "Lantern_Sump.toe",
+      "bytes": 68042060,
+      "sha256": "5d0e4fd5d9fcf62dec7becb574cc6eee8d32bec2757833c7563670fa82613d15"
+    },
+    {
+      "path": "Lantern_Sump_Traversal.toe",
+      "bytes": 67963234,
+      "sha256": "dcadc3c9cbcb64bd56fc3280e34ebd7764bb7ce2debb984f2c0e59cccaa6eb2c"
+    },
+    {
       "path": "CT5/Windows/Orbit/Crossing.mp4",
       "bytes": 29041415,
       "sha256": "b3d7eb1e406ce7492425229a96cb026818c8a1264eed5e4620123e9213d1c66e"
@@ -325,6 +335,21 @@
       "path": "assets/storybook/workshop_type.png",
       "bytes": 585741,
       "sha256": "f8e61ee9ac38fa723790646d5bd043c72bc6260706966b20f28101b1b5f6d9ee"
+    },
+    {
+      "path": "assets/sump/island.png",
+      "bytes": 607821,
+      "sha256": "cd8ecb225e482af2735242cddb2ae75cf1d68a3ab9d04a576033243d593db58f"
+    },
+    {
+      "path": "assets/sump/night_type.png",
+      "bytes": 193698,
+      "sha256": "726144ba79fa1b66806ace906202d7865e4bce3b5c91d5d17a5d28f90a2775a7"
+    },
+    {
+      "path": "assets/sump/type.png",
+      "bytes": 140003,
+      "sha256": "16b08397cbc838a404e7fe8531381993603d85c12033037eb7d53bdd20313695"
     },
     {
       "path": "assets/tutorial_art/00_Storybook_Cover.png",
