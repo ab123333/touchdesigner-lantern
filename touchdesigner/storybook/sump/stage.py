@@ -70,6 +70,9 @@ class SumpCampaign(UnifiedCampaign):
         self.site=SumpRenderer(game)
         self.mouse=SumpMouse(game)
         self.snap=SnapDetector()
+        self.music=game.op('sump_bgm')
+        self.music_out=game.op('sump_bgm_out')
+        self.music.par.reloadpulse.pulse()
         self.level=None
         self.enter_sump()
         self.last=time.monotonic()
@@ -87,11 +90,19 @@ class SumpCampaign(UnifiedCampaign):
         self.held=set()
         self.site.draw(self.level)
         self.game.op('ct5_switch').par.index=3
+        self.music.par.play=True
+        self.music.par.cuepulse.pulse()
+        self.music_out.par.active=True
+
+    def stop_music(self):
+        self.music_out.par.active=False
+        self.music.par.play=False
 
     def leave_sump(self):
         self.mouse.release()
         self.snap.reset()
         self.in_sump=False
+        self.stop_music()
         _feedback.stop()
         self.game.op('ct5_switch').par.index=0
         self.island.fair.hand(None)
@@ -217,6 +228,7 @@ _unified_exit=onExit
 def onExit():
     try:
         if _campaign is not None and hasattr(_campaign,'mouse'):
+            _campaign.stop_music()
             _campaign.mouse.release()
     finally:
         _unified_exit()

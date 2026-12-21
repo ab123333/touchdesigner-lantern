@@ -53,8 +53,8 @@
     },
     {
       "path": "Lantern_Sump.toe",
-      "bytes": 68042060,
-      "sha256": "5d0e4fd5d9fcf62dec7becb574cc6eee8d32bec2757833c7563670fa82613d15"
+      "bytes": 79825262,
+      "sha256": "c80a32c2c2c9cd32e1cc4b4299136cacaa195e43f2fa94f41f7756f08cb8dda7"
     },
     {
       "path": "Lantern_Sump_Traversal.toe",
@@ -335,6 +335,11 @@
       "path": "assets/storybook/workshop_type.png",
       "bytes": 585741,
       "sha256": "f8e61ee9ac38fa723790646d5bd043c72bc6260706966b20f28101b1b5f6d9ee"
+    },
+    {
+      "path": "assets/sump/bgm.mp3",
+      "bytes": 11718490,
+      "sha256": "35cbf5abc5c251b34855e5c57bb58d1f3a13ff60de16ebf57834769f805044e0"
     },
     {
       "path": "assets/sump/island.png",

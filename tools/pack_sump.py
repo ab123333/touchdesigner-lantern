@@ -15,6 +15,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SUMP = ROOT / 'touchdesigner/storybook/sump'
 NAME = 'Lantern_Sump.toe'
+MUSIC = 'assets/sump/bgm.mp3'
 
 
 def source(path):
@@ -122,17 +123,28 @@ def assemble(folder, name):
     dat('sump_pixel', pixel, 2900, 1720)
 
     index = dict(line.split() for line in read('art_index').splitlines())
-    node('sump_type', 'TOP:moviefilein', 2900, 1550)
-    for i, (key, asset) in enumerate((('island_type', 'island'), ('sump_type', 'night_type'))):
-        path = 'assets/sump/' + asset + '.png'
+
+    def embed_asset(path, x):
         raw = (ROOT / path).read_bytes()
-        if not raw.startswith(b'\x89PNG\r\n\x1a\n'):
+        if path.endswith('.png') and not raw.startswith(b'\x89PNG\r\n\x1a\n'):
             raise ValueError(f'Expected a PNG mask at {path}')
         digest = hashlib.sha256(raw).hexdigest()
         index[path] = digest
-        dat('art_' + digest[:12], base64.b64encode(raw).decode('ascii'), -1600+i*150, 1030)
+        dat('art_' + digest[:12], base64.b64encode(raw).decode('ascii'), x, 1030)
+
+    node('sump_type', 'TOP:moviefilein', 2900, 1550)
+    for i, (key, asset) in enumerate((('island_type', 'island'), ('sump_type', 'night_type'))):
+        path = 'assets/sump/' + asset + '.png'
+        embed_asset(path, -1600 + i * 150)
         write(key + '.parm', f'?\nfile 67108864 {path}\n?\n')
+    embed_asset(MUSIC, -1300)
     dat('art_index', '\n'.join(path + ' ' + digest for path, digest in index.items()))
+
+    node('sump_bgm', 'CHOP:audiofilein', 2900, 1390)
+    write('sump_bgm.parm', f'?\nfile 67108864 {MUSIC}\nplay 67108864 off\n'
+          'playmode 67108864 sequential\nrepeat 67108864 on\nvolume 67108864 0.4\n?\n')
+    node('sump_bgm_out', 'CHOP:audiodeviceout', 3090, 1390, ('sump_bgm',))
+    write('sump_bgm_out.parm', '?\nactive 67108864 off\n?\n')
 
     # Keep slots 2 and 3 free for the live render and data texture via par.tops.
     node('sump_scene', 'TOP:glsl', 3090, 1550, ('island_art', 'sump_type'))
