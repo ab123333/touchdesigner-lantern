@@ -48,8 +48,8 @@
     },
     {
       "path": "Lantern_Unified.toe",
-      "bytes": 67200410,
-      "sha256": "c8ec847e4d1afb015dcc6d74291ffb59378fef83c46191bcfaed51fd26239c81"
+      "bytes": 80017972,
+      "sha256": "da9f7add47acadb1447d3f75d4b5a521dd33108a8171dbddd07c73a809f77827"
     },
     {
       "path": "Lantern_Sump.toe",
@@ -85,6 +85,16 @@
       "path": "Lantern_SpiritFestival.toe",
       "bytes": 181350984,
       "sha256": "c17b6540fd492fddb08170fbf0a8f68962b2a889a4e9315930aea5b9c955b12d"
+    },
+    {
+      "path": "assets/bike/island.png",
+      "bytes": 610513,
+      "sha256": "f73c504caed68bf44399c03e961ec7b69e67e167858a40898e8a91c4b669e3aa"
+    },
+    {
+      "path": "assets/bike/ticket.png",
+      "bytes": 192024,
+      "sha256": "5f3baba2309ecacaf40f1a8aa3f7bf500780b6df67720a3ecd155c1690492fb1"
     },
     {
       "path": "assets/dragon_bell/dragon.png",

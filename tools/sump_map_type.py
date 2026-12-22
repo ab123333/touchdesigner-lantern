@@ -3,7 +3,7 @@ from pathlib import Path
 from runpy import run_path
 
 
-def render(destination):
+def render(destination, *, bike=False):
     atlas = run_path(str(Path(__file__).with_name("island_type.py")))
     rows, labels = atlas["rows"], atlas["labels"]
     assert len(rows) == 77 and len(labels) == 66
@@ -18,6 +18,10 @@ def render(destination):
     assert rows[49][0] == "巡夜结束" and len(labels) == 78
     rows[49] = "5 / E / □", "进入沉井　·　沿检修梯下井"
     labels.append("沉井")
+    if bike:
+        labels[0] = labels[40] = "纽约骑行"
+        labels[9] = "联网骑行"
+        rows[1] = "1 / E / □", "纽约骑行　·　联网进入，M 回岛"
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     atlas["render"](destination)

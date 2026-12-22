@@ -1,6 +1,6 @@
 """Add the Sump excursion to Lantern_Unified.toe, leaving the original intact.
 
-    python tools/pack_sump.py Lantern_Unified.toe <new-folder> [--bin F:/TouchDesigner/bin]
+    python tools/pack_sump.py dist/base/Lantern_Unified.toe <new-folder> [--bin F:/TouchDesigner/bin]
 """
 import argparse
 import base64
@@ -154,19 +154,19 @@ def assemble(folder, name):
     toc.write_bytes(('\n'.join(items) + '\n').encode('utf-8'))
 
 
-def build(base, folder, bindir):
+def build(base, folder, bindir, *, name=NAME, transform=assemble):
     if not base.is_file():
         raise FileNotFoundError(base)
     folder.mkdir(parents=True, exist_ok=False)
-    dest = folder / NAME
+    dest = folder / name
     shutil.copyfile(base, dest)
-    result = subprocess.run([str(bindir / 'toeexpand.exe'), NAME], cwd=folder)
-    if result.returncode not in (0, 1) or not (folder / (NAME + '.toc')).is_file():
-        raise RuntimeError('Could not expand Lantern Unified')
-    assemble(folder, NAME)
-    subprocess.run([str(bindir / 'toecollapse.exe'), NAME + '.toc'], cwd=folder, check=True)
+    result = subprocess.run([str(bindir / 'toeexpand.exe'), name], cwd=folder)
+    if result.returncode not in (0, 1) or not (folder / (name + '.toc')).is_file():
+        raise RuntimeError(f'Could not expand {base}')
+    transform(folder, name)
+    subprocess.run([str(bindir / 'toecollapse.exe'), name + '.toc'], cwd=folder, check=True)
     if not dest.stat().st_size or filecmp.cmp(dest, base, shallow=False):
-        raise ValueError('Incomplete or unchanged Sump archive')
+        raise ValueError(f'Incomplete or unchanged {name}')
     print(dest)
 
 

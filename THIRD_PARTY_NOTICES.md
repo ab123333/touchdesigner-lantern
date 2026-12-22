@@ -1,5 +1,6 @@
 # 第三方来源与权利说明
 
+- **纽约骑行** 在 `Lantern_Unified.toe` 中通过 TouchDesigner Web Render TOP 联网打开 Anmol Tukrel 的 [Bike NYC](https://bikenyc.netlify.app/?gl=1)。本仓库提供纸岛入口、中文操作提示和输入适配代码。骑行游戏、街区和地图数据由原站提供，未打包到仓库。站点内容和可用性可能变化。相关权利归各自权利人，复用或离线分发前请查阅[原站署名](https://bikenyc.netlify.app/files/credits__index-b68c093139.html)及[依赖许可](https://bikenyc.netlify.app/files/notices-ba4b257550.txt)，另行确认授权。
 - **MediaPipe TouchDesigner**：原工程内嵌 [torinmb/mediapipe-touchdesigner](https://github.com/torinmb/mediapipe-touchdesigner) 的组件／浏览器程序，Torin Blankensmith、Dom Scott 及贡献者。上游使用 MIT License，原始许可随本仓库 `third_party/mediapipe-touchdesigner.LICENSE` 提供。内嵌版本保留原工程内容；不声称对应上游最新提交。
 - **Google MediaPipe**：姿态、手部模型及运行时来自 Google MediaPipe；[上游仓库](https://github.com/google-ai-edge/mediapipe)，Apache License 2.0 文本见 `third_party/mediapipe.LICENSE`。打包组件内其他依赖保留其原有许可；模型／WASM 文件名见 `docs/embedded_resources.json`。
 - **CT5 Sprint** 在 `Lantern_CT5.toe` 与 `Lantern_Unified.toe` 中调整了 MediaPipe 的浏览器启动脚本，随包只提供手部关键点与手势识别模型。其他纸岛工程保留原组件。赛车街区使用 Downtown West Modular Pack，车辆基于 David_Holiday 的 Cadillac CT5 (2020)，模型来源、修改记录和 CC BY 4.0 许可见 [车辆署名](CT5/Windows/CREDITS.txt)。

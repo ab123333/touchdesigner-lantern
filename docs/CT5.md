@@ -3,7 +3,7 @@
 ## 从岛上进入海湾车赛
 
 1. 完整拉取 Git LFS，保留工程旁的整个 `CT5/Windows` 运行包，尤其是 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。若大文件只有几百字节，请在仓库根目录执行 `git lfs install` 和 `git lfs pull`。
-2. 打开 [Lantern_Unified.toe](../Lantern_Unified.toe)，点一下 TouchDesigner 窗口。若看到节点，按 **F1** 进入演出模式。保持时间轴播放。合版从岛上出发，主键区 **1、2、3** 分别进入风铃学堂、借影出阁和一纸惊龙。
+2. 打开 [Lantern_Unified.toe](../Lantern_Unified.toe)，点一下 TouchDesigner 窗口。若看到节点，按 **F1** 进入演出模式。保持时间轴播放。合版从岛上出发，按 **4** 可直接进入海湾车赛。其他入口为 **1** [纽约骑行](../PLAYER_LOG.md#纽约骑行)、**2** 借影出阁、**3** 一纸惊龙、**5** 沉井。
 3. 用 **WASD / 左摇杆** 走到风车和码头之间的方格旗门。靠近黑车，三盏灯亮绿时按 **E / □**，或让镜头看见手掌、拇指和食指，先张手再捏合。也可在岛上按 **4** 或同时按下 **L3 + R3** 进入赛车。
 
 ![海湾车赛的进场提示](ct5-gate.jpg)
@@ -17,7 +17,7 @@
 
 ## 运行包和其他入口
 
-使用 Windows 64 位、支持 DirectX 12 SM6 的显卡和 VC++ 运行库。TD 工程建议使用 TouchDesigner 2023.11600。赛车由本机 UE 进程实时渲染，画面通过共享内存回传。无需安装 Unreal 编辑器或额外的视频传输插件，无需联网。仅进场时启动赛车，退出后通常再用一两秒释放资源。
+使用 Windows 64 位、支持 DirectX 12 SM6 的显卡和 VC++ 运行库。TD 工程建议使用 TouchDesigner 2023.11600。赛车由本机 UE 进程实时渲染，画面通过共享内存回传。无需安装 Unreal 编辑器或额外的视频传输插件。海湾车赛可离线游玩，纽约骑行需要联网。仅进场时启动赛车，退出后通常再用一两秒释放资源。
 
 保留 `CT5/Windows` 下的 `CT5-Sprint.v1`、`CT5-TD.v1` 标记和 `Orbit` 目录。入城片的画面和音轨分开存放，单独打开 MP4 没有声音。UE 可编辑源工程单独保管。[车辆与场景署名](../CT5/Windows/CREDITS.txt) · [入城片素材署名](../CT5/Windows/Orbit/Credits.txt)
 
@@ -63,13 +63,15 @@
 
 ## 重建合版
 
-完整拉取 Git LFS 后，在仓库根目录以原 CT5 Sprint 工程为输入。将输出路径换成未创建的新目录。
+完整拉取 Git LFS 后，在仓库根目录从原 CT5 Sprint 工程依次构建基础合版、沉井和带纽约骑行的正式合版。各输出路径都要使用尚未创建的新目录。
 
 ```powershell
-python tools/pack_unified.py Lantern_CT5.toe dist/unified
+python tools/pack_unified.py Lantern_CT5.toe dist/base
+python tools/pack_sump.py dist/base/Lantern_Unified.toe dist/sump
+python tools/pack_bike.py dist/sump/Lantern_Sump.toe dist/unified
 ```
 
-可在命令末尾加 `--bin` 和 TouchDesigner 的 `bin` 目录路径。输出为 `dist/unified/Lantern_Unified.toe`。脚本不会复制赛车运行包，可任选一种方式接入。
+已有仓库根目录的 `Lantern_Sump.toe` 时，可直接[执行最后一步](../README.md#重建合版工程)。可在打包命令末尾加 `--bin` 和 TouchDesigner 的 `bin` 目录路径。输出为 `dist/unified/Lantern_Unified.toe`。脚本不会复制赛车运行包，可任选一种方式接入。
 
 - 按上面的示例构建后，新建 `dist/unified/CT5Sprint.path`，文件中只写一行 `../../CT5/Windows`。这样就能共用仓库内的运行包。
 - 单独分发时，保留新工程旁的完整 `CT5/Windows`，包括其中的 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。若存在 `CT5Sprint.path`，请确保它指向随包附带的 `CT5/Windows`。

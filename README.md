@@ -1,19 +1,28 @@
 # 纸间游记 · Lantern
 
-**试玩《沉井》暗井战斗版请打开 `Lantern_Sump.toe`**。启动后直接进入井内，火把初始熄灭，只有身边约两米有微光。跟随屏幕提示打响指点燃火把，也可按 **G** 点火。无战斗的灰盒探索版保留在 `Lantern_Sump_Traversal.toe`。原合版仍从纸岛出发。[沉井操作与路线](PLAYER_LOG.md#沉井怎么玩) · [重建沉井工程](#重建沉井工程)
-
 **主入口是 [Lantern_Unified.toe](Lantern_Unified.toe)**。完整拉取 Git LFS，保留工程旁的 `CT5/Windows` 目录，包括 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。用 TouchDesigner 打开工程，点击游戏窗口，从纸间岛出发。[下载与启动](#下载与启动) · [玩家攻略](PLAYER_LOG.md) · [合版重建](#重建合版工程)
 
 | 岛上快捷键 | 地点 | 玩法 |
 | --- | --- | --- |
-| **1** | 左侧书本 · 风铃学堂 | 跳箱、破封、冲过逆风、投月牙敲铃，最后拼好星纹桥板 |
+| **1** | 左侧书本 · [纽约骑行](#纽约骑行) | 联网进入街区，骑到 5 mph 盖印，之后可自由探索 |
 | **2** | 中央抽屉楼 · 借影出阁 | 拔销登楼、拼两块桥板、敲铃升降，再插楔用手影开闩 |
 | **3** | 右侧铜钟牌 · 一纸惊龙 | 抬扇送金纸，用龙的喷嚏鸣钟锁桥 |
 | **4** | 风车与码头之间 · 海湾车赛 | 从纸岛飞入市区，驾驶 CT5 挑战四条路线 |
+| **5** | 井盖 · 沉井 | 响指点燃火把，打开西阀和东阀，从井底闸门离开 |
 
-用 **WASD / 左摇杆** 移动，**X / ○** 冲刺，**V / △** 切换全景。走近建筑后按 **E / □** 进入。三幕内按 **M / Options** 回岛。赛车里 **M** 切换路线，回岛按 **4** 或长按 **Options** 约 1.1 秒。
+用 **WASD / 左摇杆** 移动，**X / ○** 冲刺，**V / △** 切换全景。走近建筑后按 **E / □** 进入。三幕和沉井内按 **M / Options** 回岛。赛车里 **M** 切换路线，回岛按 **4** 或长按 **Options** 约 1.1 秒。
+
+## 纽约骑行
+
+岛上按 **1**，或在左侧书本前按 **E / □**。首次进入通常需要 **1–2 分钟**。看到街道和车速表后，按住 **W / R2 / RT** 踩踏，用 **A、D / 左摇杆** 转向，**S / L2 / LT** 刹车。车速达到 **5 mph** 自动获得第一枚通关印，可以继续骑行。
+
+按住 **Q / L1 / LB** 查看操作。加载期间也能按 **M / Options / Menu** 回岛。若加载失败，按 **R** 或同时按住双肩键 **1 秒** 重载。[完整键位和存档说明](PLAYER_LOG.md#纽约骑行)
+
+本关通过 TouchDesigner 的 Web Render TOP 联网打开 Anmol Tukrel 的 [Bike NYC](https://bikenyc.netlify.app/?gl=1)。加载时间和帧率受网络、站点更新和本机负载影响，无法保证稳定 30 FPS。站点不可用时仍可回岛进入其他关卡。[第三方来源说明](THIRD_PARTY_NOTICES.md)
 
 ## 沉井
+
+在合版岛上按 **5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达暗井战斗版。无战斗的灰盒探索版保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。[重建沉井工程](#重建沉井工程)
 
 **打响指点燃火把。** 火把熄灭时，画面会逐步提示动作。对着摄像头张开手掌，用拇指尖抵住中指尖，停一瞬，再让中指快速弹向掌心。食指与拇指保持分开，无需发声。再次响指会保持点亮，也可按 **G** 开关火把。
 
@@ -74,13 +83,13 @@
 
 通关后建筑会升起红旗。用 **Q / L1** 打开十二印手账，按 **WASD / 左摇杆** 选地点，按 **E / □** 指路。三座灯摊都盖印后，在手账里按 **X / ○** 切换昼夜。按 **N** 开关音效。
 
-合版与同目录的《一纸惊龙》预览共用 `.runtime/album-dragon.json`。若首次打开合版时没有这份手账，合版会从 `.runtime/album.json` 继承除「夜巡封街」通关印以外的印记。《一纸惊龙》需要另行通关，旧档保持原样。
+合版与同目录的《一纸惊龙》预览共用 `.runtime/album-dragon.json`。旧版风铃学堂的第一枚通关印保留，纽约骑行沿用同一格。若首次打开合版时没有这份手账，合版会从 `.runtime/album.json` 继承除「夜巡封街」通关印以外的印记。《一纸惊龙》需要另行通关，旧档保持原样。
 
 ## 其他入口
 
 | 工程 | 保留的玩法 |
 | --- | --- |
-| [Lantern_Dragon.toe](Lantern_Dragon.toe) | 独立预览，直接进入《一纸惊龙》，可回岛玩前两幕 |
+| [Lantern_Dragon.toe](Lantern_Dragon.toe) | 独立预览，直接进入《一纸惊龙》，回岛后按 1 可玩原风铃学堂 |
 | [Lantern_CT5.toe](Lantern_CT5.toe) | 原 CT5 Sprint 版，从岛上进赛车时直接加载赛道，按 3 仍是「夜巡封街」 |
 | [Lantern_PaperTheatre_Hybrid.toe](Lantern_PaperTheatre_Hybrid.toe) | 原版纸岛，第三幕为「夜巡封街」。可单独复制到可写目录，首次启动在旁边的 `assets` 目录释放缺少的素材 |
 | [CT5_Play.toe](CT5_Play.toe) | 纯赛车，按 4 进入或返回。也可用 [CT5_Race.tox](CT5_Race.tox) 接到自己的工程 |
@@ -123,6 +132,8 @@
 
 ## 风铃学堂操作
 
+以下键位适用于 `Lantern_Dragon.toe` 等保留风铃学堂的旧版工程。合版第一关请看[纽约骑行](#纽约骑行)。
+
 | 动作 | DualSense 默认映射 | 键盘 |
 | --- | --- | --- |
 | 开门或操作机关 | □ | E |
@@ -141,7 +152,7 @@
 ## 仓库内容
 
 ```text
-Lantern_Unified.toe                合版主入口，从岛上进入三幕与海湾车赛
+Lantern_Unified.toe                合版主入口，从岛上进入纽约骑行、借影出阁、一纸惊龙、海湾车赛和沉井
 Lantern_Sump.toe                  《沉井》暗井战斗版，打开直达井内
 Lantern_Sump_Traversal.toe        《沉井》无战斗灰盒探索版
 Lantern_Dragon.toe                 《一纸惊龙》独立预览入口
@@ -156,6 +167,8 @@ assets/tutorial_art/     教学封面、三页场景及标题贴图
 assets/little_folk/      「借影出阁」背景、拆分纸件与字幕
 assets/night_watch/      「夜巡封街」背景、活动纸件与机关提示
 assets/dragon_bell/      《一纸惊龙》龙身、山谷、鳞片与提示字样
+assets/bike/              纽约骑行入口和操作提示图集
+touchdesigner/storybook/bike/  纽约骑行的 TD 接入、手柄映射和提示界面
 touchdesigner/storybook/dragon_bell/  纸扇、铜钟、桥梁、舞台与音效
 touchdesigner/storybook/ 贺卡输入、角色渲染、纸件折叠和页脚的源码
 assets/models/           小骑士和 Boss 的 FBX 原始模型
@@ -180,23 +193,26 @@ python tools/verify_bundle.py
 
 ## 重建沉井工程
 
-在仓库根目录运行以下命令。输出目录需使用尚不存在的新路径。脚本以原合版为基础，生成独立的 `dist/sump/Lantern_Sump.toe`。
+在仓库根目录运行以下命令。从原 CT5 Sprint 版生成基础合版，再加入沉井。每个输出目录都需使用尚不存在的新路径。仓库根目录的新版 `Lantern_Unified.toe` 已包含沉井，不能重复添加。
 
 ```powershell
-python tools/pack_sump.py Lantern_Unified.toe dist/sump
+python tools/pack_unified.py Lantern_CT5.toe dist/base
+python tools/pack_sump.py dist/base/Lantern_Unified.toe dist/sump
 ```
 
 可在命令末尾加 `--bin` 和 TouchDesigner 的 `bin` 目录路径。关卡与战斗逻辑见 [sump.py](src/tdmotion/sump.py)，响指识别见 [sump_snap.py](src/tdmotion/sump_snap.py)，探索路线回放见 [sump_walk.py](tools/sump_walk.py)。
 
 ## 重建合版工程
 
-完整拉取 Git LFS 后，在仓库根目录运行以下命令。输入工程须为仓库保留的原 CT5 Sprint 版 `Lantern_CT5.toe`。脚本会校验版本，并在新目录中构建副本。请使用尚不存在的输出路径。
+完整拉取 Git LFS 后，在仓库根目录使用已打包的沉井工程，生成带纽约骑行的合版。请使用尚不存在的输出目录。
 
 ```powershell
-python tools/pack_unified.py Lantern_CT5.toe dist/unified
+python tools/pack_bike.py Lantern_Sump.toe dist/unified
 ```
 
-若 TouchDesigner 安装在其他位置，在命令末尾加 `--bin` 和实际的 `bin` 目录路径。脚本生成 `dist/unified/Lantern_Unified.toe`，赛车运行包需另行配套。
+若从 CT5 Sprint 开始构建，先按[重建沉井工程](#重建沉井工程)生成 `dist/sump/Lantern_Sump.toe`，再将上面命令的输入改为这份文件。若修改了骑行提示图集，打包前运行 `python tools/bike_type.py` 重新生成 `assets/bike/island.png` 和 `assets/bike/ticket.png`。
+
+若 TouchDesigner 安装在其他位置，在打包命令末尾加 `--bin` 和实际的 `bin` 目录路径。脚本生成 `dist/unified/Lantern_Unified.toe`，赛车运行包需另行配套。
 
 - **在仓库内试玩**　按示例路径构建后，新建 `dist/unified/CT5Sprint.path`，只写一行 `../../CT5/Windows` 即可共用仓库中的运行包。
 - **单独分发**　在新工程旁保留完整的 `CT5/Windows` 和其中的入城影音文件。若使用过 `CT5Sprint.path`，请确认分发包不会继续指向开发机的目录。[查看路径设置](docs/CT5.md#重建合版)
@@ -237,7 +253,7 @@ python tools/pack_festival.py Lantern_PaperTheatre_Hybrid.toe dist/festival
 
 造型研究参考了 iam小韩展示的《The Folded Atlas》翻页，以及太阳系睡眠展示的插接式树冠、折屋和纸树立起的过程。本篇的纸景图集由仓库内的绘制程序生成。[翻页示例](https://www.douyin.com/video/7711158561259485923) · [纸艺风制作示例](https://www.douyin.com/video/7712495094833679865)
 
-历史源码映射见 `docs/embedded_sources.json`。合版打包入口为 `tools/pack_unified.py`，原版纸岛使用 `tools/pack_festival.py`，《一纸惊龙》独立预览使用 `tools/pack_dragon.py`。只修改外部文件不会更新已内嵌的 DAT，需重新打包或在 TD 内修改对应节点后另存。
+历史源码映射见 `docs/embedded_sources.json`。当前合版的最后一步使用 `tools/pack_bike.py`，原版纸岛使用 `tools/pack_festival.py`，《一纸惊龙》独立预览使用 `tools/pack_dragon.py`。只修改外部文件不会更新已内嵌的 DAT，需重新打包或在 TD 内修改对应节点后另存。
 
 启动后可在 `.runtime/release_check.json` 查看资源位置、贴图尺寸及 Shader、脚本错误。立体贺卡的 `.runtime/gesture_health.json` 每两秒更新一次，记录最近手部数据的时间、指尖可见性及抓取的纸件。旧版战斗工程的诊断文件为 `game_health.json` 和 `retarget_health.json`。
 
