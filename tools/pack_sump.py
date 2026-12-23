@@ -56,7 +56,17 @@ def lifecycle(life):
                 self.enter_sump()
                 return
 """ + entry)
-    return '\n'.join([life, source(SUMP / 'mouse.py'),
+    # The race takes over the regular campaign frame. Keep the music ticking
+    # through its arrival film, the drive, and the handoff back to the island.
+    life = change(life, '''    if _campaign is not None and not _campaign.race.consume_frame(frame):
+        _campaign.frame()''', '''    if _campaign is not None:
+        modal = _campaign.music_menu.poll(_campaign)
+        if _campaign.race.running and _campaign.race.router.host is not None:
+            _campaign.race.router.host.music_menu = modal
+        if not _campaign.race.consume_frame(frame) and not modal:
+            _campaign.frame()
+        _campaign.update_music()''')
+    return '\n'.join([life, source(SUMP / 'mouse.py'), source(SUMP / 'music.py'),
                       source(ROOT / 'src/tdmotion/sump_snap.py'), source(SUMP / 'stage.py')])
 
 
@@ -93,7 +103,13 @@ def assemble(folder, name):
         write(key + '.text', header + struct.pack('>I', len(body)) + body)
 
     life = lifecycle(read('book_lifecycle'))
-    keys = change(read('chapter_keys'), "'3', '4', 'o'", "'3', '4', '5', 'o'")
+    keys = change(read('chapter_keys'), "'3', '4', 'o'",
+                  "'3', '4', '5', 'f2', 'left', 'right', '0', 'o'")
+    host = change(read('ct5_host'), '        if not focused:return False,0,False',
+                  "        if not focused:return False,0,False\n"
+                  "        if getattr(self,'music_menu',False):return True,0,False")
+    compile(host, 'ct5_host', 'exec')
+    dat('ct5_host', host)
     mesh = '\n'.join(source(p) for p in
                      (ROOT / 'src/tdmotion/sump.py', SUMP / 'props.py', SUMP / 'wardens.py',
                       SUMP / 'night.py', SUMP / 'mesh.py'))
@@ -138,13 +154,30 @@ def assemble(folder, name):
         embed_asset(path, -1600 + i * 150)
         write(key + '.parm', f'?\nfile 67108864 {path}\n?\n')
     embed_asset(MUSIC, -1300)
+    embed_asset('assets/sump/music_panel.png', -1150)
     dat('art_index', '\n'.join(path + ' ' + digest for path, digest in index.items()))
 
     node('sump_bgm', 'CHOP:audiofilein', 2900, 1390)
     write('sump_bgm.parm', f'?\nfile 67108864 {MUSIC}\nplay 67108864 off\n'
-          'playmode 67108864 sequential\nrepeat 67108864 on\nvolume 67108864 0.4\n?\n')
-    node('sump_bgm_out', 'CHOP:audiodeviceout', 3090, 1390, ('sump_bgm',))
-    write('sump_bgm_out.parm', '?\nactive 67108864 off\n?\n')
+          'playmode 67108864 sequential\nrepeat 67108864 on\nvolume 67108864 1\n?\n')
+    node('sump_bgm_info', 'CHOP:info', 2900, 1230)
+    write('sump_bgm_info.parm', '?\nop 67108864 sump_bgm\n?\n')
+    node('sump_bgm_mix', 'CHOP:math', 3090, 1390, ('sump_bgm',))
+    write('sump_bgm_mix.parm', '?\ngain 67108864 0.4\n?\n')
+    node('sump_bgm_out', 'CHOP:audiodeviceout', 3280, 1390, ('sump_bgm_mix',))
+    write('sump_bgm_out.parm', '?\nactive 67108864 off\ncookalways 67108864 on\n?\n')
+
+    # Route all views through a bypass so a closed menu costs no GLSL pass.
+    dat('music_pixel', source(SUMP / 'music.frag'), 2140, 80)
+    node('music_type', 'TOP:moviefilein', 2140, 230)
+    write('music_type.parm', '?\nfile 67108864 assets/sump/music_panel.png\n?\n')
+    node('music_panel', 'TOP:glsl', 2340, 230, ('ct5_switch', 'music_type'))
+    write('music_panel.parm', '?\npixeldat 67108864 music_pixel\noutputresolution 67108864 custom\n'
+          'resolutionw 67108864 1280\nresolutionh 67108864 720\nresmult 67108864 off\n'
+          'vec0name 67108864 uMusic\nvec1name 67108864 uSelection\n?\n')
+    node('music_switch', 'TOP:switch', 2540, 400, ('ct5_switch', 'music_panel'))
+    write('music_switch.parm', '?\nindex 67108864 0\n?\n')
+    write('OUT_GAME.n', change(source(g/'OUT_GAME.n'), '0 \tct5_switch\n', '0 \tmusic_switch\n'))
 
     # Keep slots 2 and 3 free for the live render and data texture via par.tops.
     node('sump_scene', 'TOP:glsl', 3090, 1550, ('island_art', 'sump_type'))

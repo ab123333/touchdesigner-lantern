@@ -66,6 +66,20 @@ class BikeCampaign(SumpCampaign):
         uniform(self.bike_screen, 0, 1, 0, 0, int(self.island.clears & 1))
         uniform(self.bike_screen, 1, 0, 0)
 
+    def release_bike_controls(self):
+        if self.bike is None:
+            return
+        try:
+            if self.bike_keys:
+                self.bike.executeJavaScript(bike_events(self.bike_keys, set()))
+            if self.bike_mouse:
+                panel = self.game.op('PLAY').panel
+                self.bike.interactMouse(panel.u.val, panel.v.val, left=False)
+        except _bike_td.tdError:
+            pass
+        self.bike_keys.clear()
+        self.bike_mouse = False
+
     def stop_ride(self):
         self.bike.par.active = False
         self.bike = None

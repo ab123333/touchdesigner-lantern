@@ -70,12 +70,39 @@ class SumpCampaign(UnifiedCampaign):
         self.site=SumpRenderer(game)
         self.mouse=SumpMouse(game)
         self.snap=SnapDetector()
-        self.music=game.op('sump_bgm')
-        self.music_out=game.op('sump_bgm_out')
-        self.music.par.reloadpulse.pulse()
         self.level=None
         self.enter_sump()
         self.last=time.monotonic()
+        self.score=IslandMusic()
+        self.music=game.op('sump_bgm')
+        self.music_out=game.op('sump_bgm_out')
+        self.music_mix=game.op('sump_bgm_mix')
+        self.music_info=game.op('sump_bgm_info')
+        self.music_time=self.last
+        self.music_menu=MusicMenu(project.folder,self.music.par.volume.eval())
+        self.music.par.volume=self.music_menu.volume
+        game.op('music_switch').par.index=0
+        self.music.par.reloadpulse.pulse()
+        self.update_music()
+        self.music.par.play=True
+        self.music.par.cuepulse.pulse()
+        self.music_out.par.active=True
+
+    def update_music(self):
+        now=time.monotonic()
+        distance=None
+        race=getattr(self,'race',None)
+        if self.current==MAP and not self.in_sump and not (race and race.running):
+            x,y=STOPS[13]
+            distance=math.hypot(self.island.x-x,self.island.y-y)
+        sample=self.music_info['true_sample']
+        length=self.music_info['true_file_length']
+        gain=self.score.advance(sample[0] if sample is not None else -1,
+                                length[0] if length is not None else 0,
+                                distance,now-self.music_time)
+        self.music_time=now
+        if abs(self.music_mix.par.gain.eval()-gain)>1e-7:
+            self.music_mix.par.gain=gain
 
     def enter_sump(self):
         self.mouse.release()
@@ -90,19 +117,16 @@ class SumpCampaign(UnifiedCampaign):
         self.held=set()
         self.site.draw(self.level)
         self.game.op('ct5_switch').par.index=3
-        self.music.par.play=True
-        self.music.par.cuepulse.pulse()
-        self.music_out.par.active=True
 
     def stop_music(self):
         self.music_out.par.active=False
         self.music.par.play=False
+        self.music_menu.save()
 
     def leave_sump(self):
         self.mouse.release()
         self.snap.reset()
         self.in_sump=False
-        self.stop_music()
         _feedback.stop()
         self.game.op('ct5_switch').par.index=0
         self.island.fair.hand(None)

@@ -48,13 +48,13 @@
     },
     {
       "path": "Lantern_Unified.toe",
-      "bytes": 80017972,
-      "sha256": "da9f7add47acadb1447d3f75d4b5a521dd33108a8171dbddd07c73a809f77827"
+      "bytes": 80113212,
+      "sha256": "68c7863fb3e54671790d6ac374792433e200867e93a1b942fc2c04fff6747425"
     },
     {
       "path": "Lantern_Sump.toe",
-      "bytes": 79825262,
-      "sha256": "c80a32c2c2c9cd32e1cc4b4299136cacaa195e43f2fa94f41f7756f08cb8dda7"
+      "bytes": 79920454,
+      "sha256": "e7defb34f8afd1fd1f9db412c3993ec6c5f09c201524f57a810e2bd760a89a05"
     },
     {
       "path": "Lantern_Sump_Traversal.toe",
@@ -355,6 +355,11 @@
       "path": "assets/sump/island.png",
       "bytes": 607821,
       "sha256": "cd8ecb225e482af2735242cddb2ae75cf1d68a3ab9d04a576033243d593db58f"
+    },
+    {
+      "path": "assets/sump/music_panel.png",
+      "bytes": 90891,
+      "sha256": "028a7117362629ad57e7d5b77f406ef0014d652865bf2fffe451387a97756c84"
     },
     {
       "path": "assets/sump/night_type.png",
