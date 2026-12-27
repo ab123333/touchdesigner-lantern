@@ -603,8 +603,8 @@
     },
     {
       "path": "Court/Windows/Cairn/Binaries/Win64/Cairn-Win64-Shipping.exe",
-      "bytes": 149991424,
-      "sha256": "691f69d260ad68d7d5ac498b9c63dfa734de0cf3520ff2ee4e98c0b2ac587c1b"
+      "bytes": 149995520,
+      "sha256": "9ff3e2c81f48c058a61a7a2467f78620be1d9cf55fdbd871434711defc8e7603"
     },
     {
       "path": "Court/Windows/Cairn/Binaries/Win64/D3D12/x64/D3D12Core.dll",

@@ -55,6 +55,7 @@ namespace
     }
     #include "Train.inl"
     #include "Coat.inl"
+    #include "Strikes.inl"
     struct FDraw
     {
         UProceduralMeshComponent* Mesh=nullptr;
@@ -100,6 +101,7 @@ struct FCrypt
     TArray<FDraw> Chunks;
     TArray<FTrain> Trains;
     FCoat Mare;
+    FSteelScatter Strikes;
     FGrassField Turf;
     UMaterialInterface* Reed=nullptr;
     bool Coast=false;
@@ -213,6 +215,7 @@ struct FCrypt
             if(Texture==100)Mesh->SetBoundsScale(1.1f);
             Mesh->SetVisibility(false);
             Mesh->RegisterComponent();
+            if(Coast&&ZoneId==2&&Joint==502&&Texture==3)Strikes.Attach(Mesh,Section);
             FDraw Part{Mesh,ZoneId,Joint,false,INDEX_NONE};
             if(Texture==109){
                 if(Joint<=0||Joint+3>=Palettes)return false;
@@ -489,7 +492,9 @@ struct FCrypt
         if(Cut){
             if(APlayerCameraManager* Manager=Camera->GetWorld()->GetFirstPlayerController()->PlayerCameraManager)Manager->SetGameCameraCutThisFrame();
         }
+        if(Coast)Strikes.Tick(Rows,Outside,Subject);
         for(auto& C:Chunks){
+            if(C.Mesh==Strikes.Mesh)continue;
             bool Show=C.Zone==Outside||C.Zone==2||(Outside&&C.Zone==3)||C.Zone==4;
             if(C.Joint>0&&Show){
                 const auto& Joint=Rows[C.Joint];
