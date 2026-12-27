@@ -98,19 +98,45 @@
     selected[i] = sheets.findIndex(p => p.section === i);
     nav.append(button(ch.name, () => show(selected[i])));
   });
-  for (const [start,name] of book.cues) {
-    const b = button(name,() => {
-      video.currentTime = start;
-      video.play().catch(() => {});
-    });
-    const t = document.createElement('time');
-    t.textContent = two(Math.floor(start/60))+':'+two(Math.floor(start%60));
-    b.prepend(t);
-    $('cues').append(b);
+  const films = [
+    {button: $('filmTour'), src: 'tidehall.mp4', title: '逐帧取景 · 悬潮圣堂和三场首领战', cues: book.cues},
+    {button: $('filmPlay'), src: 'playtime.mp4', title: '原速游玩 · 骑行、机关、响指点火和三场首领战',
+     cues: [[0,'召马下坡'],[9,'转桥松索'],[18,'食星者'],[34,'摄政王'],[50,'响指点火'],[56,'铸钟人']]}
+  ];
+  let film = 0, activeCue = -1;
+  function populateCues() {
+    const bar = $('cues');
+    bar.replaceChildren();
+    bar.scrollLeft = 0;
+    activeCue = -1;
+    for (const [start,name] of films[film].cues) {
+      const b = button(name,() => {
+        video.currentTime = start;
+        video.play().catch(() => {});
+      });
+      const t = document.createElement('time');
+      t.textContent = two(Math.floor(start/60))+':'+two(Math.floor(start%60));
+      b.prepend(t);
+      bar.append(b);
+    }
   }
-  let activeCue = -1;
+  populateCues();
+  films.forEach((movie,i) => {
+    movie.button.onclick = () => {
+      if (film === i && !video.error) return;
+      film = i;
+      video.pause();
+      $('movieProblem').hidden = true;
+      for (const entry of films) entry.button.setAttribute('aria-pressed',String(movie === entry));
+      video.setAttribute('aria-label', movie.title);
+      video.src = movie.src;
+      populateCues();
+      video.play().catch(() => {});
+    };
+  });
+  video.addEventListener('error',() => { $('movieProblem').hidden = false; });
   video.addEventListener('timeupdate',() => {
-    const i = book.cues.findLastIndex(cue => cue[0] <= video.currentTime+.02);
+    const i = films[film].cues.findLastIndex(cue => cue[0] <= video.currentTime+.02);
     if (activeCue === i) return;
     activeCue = i;
     const bar = $('cues');

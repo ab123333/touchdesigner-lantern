@@ -74,13 +74,19 @@
   <a href="gallery.html">前版人物与场景图册 ↗</a>
 </footer>
 <dialog id="theatre" aria-labelledby="movieTitle">
-  <form method="dialog"><h2 id="movieTitle">暮雨海岸<span>游戏实录 · 逐帧采集 · 无声</span></h2>
-    <button aria-label="关闭视频" autofocus><svg><use href="#close"/></svg></button>
+  <form method="dialog">
+    <h2 id="movieTitle">暮雨海岸<span>模拟操作 · 无声</span></h2>
+    <div id="editions" role="group" aria-label="选择短片">
+      <button type="button" id="filmTour" aria-pressed="true" aria-controls="video">逐帧取景</button>
+      <button type="button" id="filmPlay" aria-pressed="false" aria-controls="video">原速游玩</button>
+    </div>
+    <button id="closeFilm" aria-label="关闭视频" autofocus><svg><use href="#close"/></svg></button>
   </form>
   <video id="video" src="tidehall.mp4" controls playsinline preload="none" aria-label="悬潮圣堂机关和三场首领战"></video>
+  <p id="movieProblem" role="alert" hidden>短片无法播放。请检查工程内的 MP4 文件，或用 Git LFS 下载完整短片。</p>
   <div id="cues" aria-label="跳到片段"></div>
 </dialog>
-<noscript>启用 JavaScript 后可打开画册，或直接查看<a href="tidehall.mp4">游戏实录</a>。</noscript>
+<noscript>启用 JavaScript 后可打开画册，或直接查看<a href="tidehall.mp4">逐帧取景</a>和<a href="playtime.mp4">原速游玩</a>。</noscript>
 <script src="tidehall-plates.js"></script>
 <script src="tidehall.js"></script>
 </body>

@@ -1,6 +1,6 @@
 # 暮雨海岸的场景与人物
 
-[新旧材质同机位对照](court/tidehall.html) · [悬潮圣堂与三场首领战](court/tidehall.mp4) · [前版人物与场景图册](court/gallery.html) · [前版实录](court/rain-coast.mp4) · [身形前后对照](court/figure-scale.png) · [操作与路线](../PLAYER_LOG.md#暮雨海岸怎么玩) · [验证记录](VERIFICATION.md)
+[新旧材质同机位对照](court/tidehall.html) · [逐帧取景](court/tidehall.mp4) · [原速游玩与三场首领战](court/playtime.mp4) · [前版人物与场景图册](court/gallery.html) · [前版实录](court/rain-coast.mp4) · [身形前后对照](court/figure-scale.png) · [操作与路线](../PLAYER_LOG.md#暮雨海岸怎么玩) · [验证记录](VERIFICATION.md)
 
 打开 [海岸直达版](../Lantern_Sump.toe)，或在[合版](../Lantern_Unified.toe)岛上按 **5**。Windows 运行包、四份世界数据和工程需要放在同一个仓库里。玩家端无需安装建模工具。改动渲染程序、材质或模型后，再按文末对应步骤重建。
 

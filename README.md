@@ -51,7 +51,9 @@
 - **近看人物和景物**　按 **O** 或按住 **L1 再按触摸板** 暂停观景。**W / S** 推拉，鼠标环绕，**空格 / C** 升降，**Q** 换人物或景物，**E** 隐藏提示。再按 **O** 继续。要看面前的机关，先用 **V** 切到第一人称。
 - **继续旅途**　**R** 回检查点，**M / Options** 回岛。两份工程共用 `.runtime/rain_coast.json`。**长按 T 约 1.6 秒**会覆盖第五关的旅途存档，纸岛收集进度保留。
 
-[悬潮圣堂与三场首领战（实机无声）](docs/court/tidehall.mp4) · [新场景与首领近览](docs/court/tidehall.html) · [圣堂机关图](docs/court/tidehall/chart.png)
+[73 秒原速游玩](docs/court/playtime.mp4) · [54 秒逐帧取景](docs/court/tidehall.mp4) · [新场景与首领近览](docs/court/tidehall.html) · [圣堂机关图](docs/court/tidehall/chart.png)
+
+图册中点 **实机短片**，可在「逐帧取景」和「原速游玩」之间切换。点下方的地点或首领名跳至相应片段。两段均为模拟操作的无声实录。
 
 [逐段攻略与响指动作](PLAYER_LOG.md#暮雨海岸怎么玩) · [地图](docs/court/map.png) · [前版人物与场景图册](docs/court/gallery.html) · [前版实录（无声）](docs/court/rain-coast.mp4) · [人物同机位对照](docs/court/figure-scale.png) · [盔甲近景](docs/court/helm.png) · [建模、材质与重建](docs/GRAPE_COURT.md) · [验证记录](docs/VERIFICATION.md)
 
