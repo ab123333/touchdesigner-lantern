@@ -285,12 +285,13 @@ def pose_equipment(data,g,bones):
     data[39,0]=g.defending,g.parry,g.heal_flash,g.charges
     data[39,1]=len(g.vials)+1,0 in g.vials,1 in g.vials,drinking
     for i,e in enumerate(g.foes):
-        data[33+i,0]=e.x,e.y,e.z,e.hp/e.max_hp
-        data[33+i,1]=e.flash,e.phase01,e.action=='windup',e.action=='attack'
-        data[33+i,2]=e.alive,e.action in ('chase','attack','windup','recover','hurt'),0.,0.
+        slot=33+i if i<4 else 119
+        data[slot,0]=e.x,e.y,e.z,e.hp/e.max_hp
+        data[slot,1]=e.flash,e.phase01,e.action=='windup',e.action=='attack'
+        data[slot,2]=e.alive,e.action in ('chase','attack','windup','recover','hurt'),0.,0.
     # Cull distant occluders before sending the nearest wall slabs to the GPU.
     walls=[]
-    for l,r,b,d,low,high in WALLS+list(g.solids()):
+    for l,r,b,d,low,high in g.walls+list(g.solids()):
         if not low-.5<foot[1]<high+.5:continue
         distance=max(l-foot[0],0.,foot[0]-r)**2+max(b-foot[2],0.,foot[2]-d)**2
         if .01<distance<64.:walls.append((distance,(l,low,b),(r,high,d)))

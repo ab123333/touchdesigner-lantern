@@ -1,0 +1,326 @@
+{
+  "arcade0": {
+    "vertices": 100,
+    "triangles": 196,
+    "bounds": [
+      [
+        -6.05,
+        0.0,
+        -2.36
+      ],
+      [
+        6.05,
+        11.58,
+        0.0
+      ]
+    ]
+  },
+  "arcade1": {
+    "vertices": 100,
+    "triangles": 196,
+    "bounds": [
+      [
+        -3.59,
+        0.0,
+        -1.16
+      ],
+      [
+        3.59,
+        6.44,
+        0.0
+      ]
+    ]
+  },
+  "arcade2": {
+    "vertices": 100,
+    "triangles": 196,
+    "bounds": [
+      [
+        -1.85,
+        0.0,
+        -0.66
+      ],
+      [
+        1.85,
+        3.5,
+        0.0
+      ]
+    ]
+  },
+  "tor0": {
+    "vertices": 1026,
+    "triangles": 2048,
+    "bounds": [
+      [
+        -1.269,
+        -0.796,
+        -0.873
+      ],
+      [
+        1.266,
+        0.796,
+        0.882
+      ]
+    ]
+  },
+  "tor1": {
+    "vertices": 1026,
+    "triangles": 2048,
+    "bounds": [
+      [
+        -1.244,
+        -0.523,
+        -0.98
+      ],
+      [
+        1.25,
+        0.533,
+        0.971
+      ]
+    ]
+  },
+  "tor2": {
+    "vertices": 1026,
+    "triangles": 2048,
+    "bounds": [
+      [
+        -1.245,
+        -0.65,
+        -1.0
+      ],
+      [
+        1.242,
+        0.636,
+        1.004
+      ]
+    ]
+  },
+  "tor3": {
+    "vertices": 1026,
+    "triangles": 2048,
+    "bounds": [
+      [
+        -1.246,
+        -0.728,
+        -0.878
+      ],
+      [
+        1.269,
+        0.717,
+        0.888
+      ]
+    ]
+  },
+  "tor4": {
+    "vertices": 2306,
+    "triangles": 4608,
+    "bounds": [
+      [
+        -1.243,
+        -0.483,
+        -0.734
+      ],
+      [
+        1.243,
+        0.487,
+        0.734
+      ]
+    ]
+  },
+  "tor5": {
+    "vertices": 2562,
+    "triangles": 5120,
+    "bounds": [
+      [
+        -1.247,
+        -0.76,
+        -0.709
+      ],
+      [
+        1.253,
+        0.758,
+        0.713
+      ]
+    ]
+  },
+  "tor6": {
+    "vertices": 2434,
+    "triangles": 4864,
+    "bounds": [
+      [
+        -1.251,
+        -0.58,
+        -0.808
+      ],
+      [
+        1.247,
+        0.581,
+        0.807
+      ]
+    ]
+  },
+  "tor7": {
+    "vertices": 2434,
+    "triangles": 4864,
+    "bounds": [
+      [
+        -1.25,
+        -0.567,
+        -0.944
+      ],
+      [
+        1.246,
+        0.567,
+        0.94
+      ]
+    ]
+  },
+  "tor8": {
+    "vertices": 2562,
+    "triangles": 5120,
+    "bounds": [
+      [
+        -1.257,
+        -0.77,
+        -1.006
+      ],
+      [
+        1.258,
+        0.767,
+        1.009
+      ]
+    ]
+  },
+  "face0": {
+    "rock_face": {
+      "seed": 395,
+      "maximum_spur": 1.0,
+      "maximum_gully": 0.999911186397863
+    }
+  },
+  "face1": {
+    "rock_face": {
+      "seed": 396,
+      "maximum_spur": 1.0,
+      "maximum_gully": 0.9998611056120001
+    }
+  },
+  "tree0": {
+    "vertices": 14823,
+    "triangles": 28210,
+    "bounds": [
+      [
+        -2.687,
+        -0.625,
+        -2.714
+      ],
+      [
+        3.041,
+        8.785,
+        3.807
+      ]
+    ],
+    "attachment_sites": 566,
+    "stations": 2226
+  },
+  "tree1": {
+    "vertices": 14892,
+    "triangles": 28352,
+    "bounds": [
+      [
+        -3.521,
+        -0.551,
+        -2.626
+      ],
+      [
+        3.4,
+        8.818,
+        3.291
+      ]
+    ],
+    "attachment_sites": 564,
+    "stations": 2202
+  },
+  "tree2": {
+    "vertices": 14811,
+    "triangles": 28190,
+    "bounds": [
+      [
+        -3.506,
+        -0.605,
+        -3.722
+      ],
+      [
+        3.796,
+        8.769,
+        2.895
+      ]
+    ],
+    "attachment_sites": 564,
+    "stations": 2202
+  },
+  "tree3": {
+    "vertices": 6972,
+    "triangles": 13348,
+    "bounds": [
+      [
+        -3.478,
+        -0.607,
+        -3.112
+      ],
+      [
+        2.608,
+        7.876,
+        2.705
+      ]
+    ],
+    "attachment_sites": 214,
+    "stations": 1045
+  },
+  "tree4": {
+    "vertices": 6906,
+    "triangles": 13220,
+    "bounds": [
+      [
+        -2.511,
+        -0.583,
+        -2.261
+      ],
+      [
+        3.469,
+        7.965,
+        2.702
+      ]
+    ],
+    "attachment_sites": 212,
+    "stations": 1021
+  },
+  "tree5": {
+    "vertices": 6966,
+    "triangles": 13340,
+    "bounds": [
+      [
+        -3.314,
+        -0.643,
+        -2.255
+      ],
+      [
+        2.597,
+        7.982,
+        2.5
+      ]
+    ],
+    "attachment_sites": 212,
+    "stations": 1021
+  },
+  "ground": {
+    "eligible": 30413,
+    "habitat_area_m2": 4866.08,
+    "candidates": 19915,
+    "mothers": 4049,
+    "children": 15865,
+    "coverage": [
+      "CommunityCoverage(patch='pass', target_coverage=0.79, allowed_area_m2=33479.40519, covered_area_m2=2574.4304519999996, coverage_ratio=0.07689594356261022, largest_connected_fraction=0.023144286905754794, species_area_m2={'straw': 1877.8598549999997, 'sedge': 696.5705969999999}, species_largest_connected_fraction={'straw': 0.018484992853739876, 'sedge': 0.033393269971744154}, instance_count=19914, min_density_m2=0.0, density_area_m2=33600.0, suitable_area_m2=None)"
+    ]
+  }
+}

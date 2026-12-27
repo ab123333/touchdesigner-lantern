@@ -8,6 +8,10 @@
 *.tox filter=lfs diff=lfs merge=lfs -text
 *.fbx filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
+/docs/court/plates/*.webp filter=lfs diff=lfs merge=lfs -text
+/docs/court/*.js text eol=lf
+/docs/court/*.css text eol=lf
+/docs/court/*.html text eol=lf
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.task filter=lfs diff=lfs merge=lfs -text
 *.tflite filter=lfs diff=lfs merge=lfs -text
@@ -20,3 +24,25 @@ assets/night_watch/parts.json text eol=lf
 /CT5_Play.toe lockable
 /CT5_Race.tox lockable
 /CT5/Windows/** filter=lfs diff=lfs merge=lfs -text lockable
+
+# UE host and geometry data for the fifth chapter.
+/Court/Windows/** filter=lfs diff=lfs merge=lfs -text
+/Court/*.site filter=lfs diff=lfs merge=lfs -text
+/Court/*.clumps filter=lfs diff=lfs merge=lfs -text
+/Court/*.stands filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+/unreal/**/*.uasset filter=lfs diff=lfs merge=lfs -text
+/unreal/**/*.umap filter=lfs diff=lfs merge=lfs -text
+*.inl text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.cs text eol=lf
+*.uplugin text eol=lf
+*.uproject text eol=lf
+/unreal/**/*.ini text eol=lf
+/unreal/Maps/*.json text eol=lf
+/tools/court/data/*.json text eol=lf
+
+# Lossless first-run payloads for the open coast.
+/Court/Volumes/**/*.cairn filter=lfs diff=lfs merge=lfs -text
+/Court/Volumes/**/index.json text eol=lf

@@ -181,6 +181,9 @@ def _patrols():
 
 class SumpGame(_Fighter):
     MOUSE_RADIANS = .0032
+    # The release campaign continues past the original traversal test's door.
+    walls = WALLS
+    panels = PANELS
 
     def __init__(self, combat=False):
         self.x,self.y,self.z=self.spawn=(0.,0.,-10.)
@@ -391,7 +394,7 @@ class SumpGame(_Fighter):
 
     def floor(self,x,z,limit):
         h=-100.
-        for l,r,b,t,y in PANELS:
+        for l,r,b,t,y in self.panels:
             if l-.04<=x<=r+.04 and b-.04<=z<=t+.04 and h<y<=limit:h=y
         for i,(cx,cz,_,_) in SHAFTS.items():
             if max(abs(x-cx),abs(z-cz))<=2.25 and h<self.lifts[i]<=limit:h=self.lifts[i]
@@ -734,7 +737,7 @@ class SumpGame(_Fighter):
             self.move_machine(dt)
             return
         if 'accept' in edges and self.coyote>0. and self.action == 'idle':
-            self.vy=6.18
+            self.vy=7.33 if getattr(self,'mount',False) else 6.18
             self.coyote=0.
             self.grounded=False
             self.events.append('tick')
@@ -749,6 +752,8 @@ class SumpGame(_Fighter):
                 run = 0.
             elif self.action != 'idle':
                 run = .9
+            elif getattr(self,'mount',False):
+                run=self.horse_speed
             elif b.get('dash') and (right or forward):
                 if self.stamina > dt*11.:
                     self.stamina -= dt*11.
@@ -818,7 +823,7 @@ class SumpGame(_Fighter):
             self.look(buttons.get('look_x',0.)*self.MOUSE_RADIANS,
                       buttons.get('look_y',0.)*self.MOUSE_RADIANS)
         if dt>0.:
-            self._walls=WALLS+list(self.solids())
+            self._walls=self.walls+list(self.solids())
             n=max(1,math.ceil(dt*90))
             for j in range(n):self.step(dt/n,buttons,edges if not j else frozenset())
         self.refresh()

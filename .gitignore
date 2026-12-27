@@ -38,3 +38,22 @@ dist/
 /CT5/Windows/Manifest_*.txt
 /CT5/Windows/DowntownCT5/Saved/
 /assets/storybook/pit_*.png
+
+# Local UE editors, material inputs and intermediate cooks.
+/Court/Windows/Manifest_*.txt
+/Court/Windows/Cairn/Saved/
+/unreal/**/Binaries/
+/unreal/**/Intermediate/
+/unreal/**/Saved/
+/unreal/**/DerivedDataCache/
+/unreal/**/.vs/
+/unreal/Cairn/Content/Crypt/
+/unreal/Cairn/*.sln
+/unreal/haven/
+/unreal/Maps/T_*
+/unreal/Maps/Salt.json
+/unreal/Packaged/
+
+# Assembled locally from the verified, source-controlled volumes.
+/Court/Kingdom.site
+/Court/Windows/Cairn/Content/Paks/Cairn-Windows.ucas

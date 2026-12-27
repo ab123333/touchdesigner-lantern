@@ -55,6 +55,10 @@ def assemble(folder, name):
         write(key+'.text', header + struct.pack('>I',len(data)) + data)
 
     dat('book_lifecycle', lifecycle(read_dat('book_lifecycle')))
+    island = change(read_dat('island_pixel'), 'void main(){',
+                    source(BIKE/'stand.glsl')+'\nvoid main(){')
+    dat('island_pixel', change(island, '    traveller(w);',
+                              '    cycleStand(w);\n    traveller(w);'))
     index = dict(line.split() for line in read_dat('art_index').splitlines())
     old = 'art_' + index.pop('assets/sump/island.png')[:12]
     for suffix in ('.n','.parm','.text'):
@@ -77,7 +81,7 @@ def assemble(folder, name):
          'active 67108864 off\nurl 67108864 https://bikenyc.netlify.app/?gl=1\n'
          'outputresolution 67108864 custom\nresolutionw 67108864 960\nresolutionh 67108864 540\n'
          'resmult 67108864 off\nmaxrenderrate 67108864 60\nnumbuffers 67108864 3\n'
-         'alwayscook 67108864 on\nautorestart 67108864 on')
+         'alwayscook 67108864 off\nautorestart 67108864 off')
     node('bike_status', 'DAT:info', 1580, 100, 'op 67108864 bike_nyc')
     dat('bike_pixel', source(BIKE/'ticket.frag'), 1940, -50)
     node('bike_screen', 'TOP:glsl', 1940, 100,

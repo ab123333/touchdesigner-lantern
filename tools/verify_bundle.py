@@ -6,8 +6,18 @@ from pathlib import Path
 
 def main():
     base = Path(__file__).resolve().parents[1]
+    from runpy import run_path
+    restore = run_path(str(base / 'touchdesigner/storybook/sump/restore.py'))
+    restore['prepare_court'](base / 'Court', verify=True)
     manifest = json.loads((base / 'docs' / 'resource_manifest.json').read_text(encoding='utf-8'))
     failures = []
+    indexed = {entry['path'] for entry in manifest['files']}
+    for path in ('Court/Kingdom.site', 'Court/Region.npz', 'Court/World.stands', 'Court/World.clumps',
+                 'Court/Windows/Cairn/Binaries/Win64/Cairn-Win64-Shipping.exe',
+                 'CT5/Windows/DowntownCT5/Binaries/Win64/DowntownCT5-Win64-Shipping.exe',
+                 'tools/court/data/World.json', 'Lantern_Unified.toe', 'Lantern_Sump.toe'):
+        if path not in indexed:
+            failures.append(f'Unlisted runtime resource: {path}')
     for entry in manifest['files']:
         path = base / entry['path']
         if not path.is_file():

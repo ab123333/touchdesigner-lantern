@@ -1,0 +1,121 @@
+{
+  "fern": {
+    "material": 106,
+    "levels": [
+      {
+        "vertices": 12904,
+        "triangles": 16102
+      },
+      {
+        "vertices": 2200,
+        "triangles": 2310
+      },
+      {
+        "vertices": 36,
+        "triangles": 18
+      }
+    ]
+  },
+  "briar": {
+    "material": 108,
+    "levels": [
+      {
+        "vertices": 25868,
+        "triangles": 31248
+      },
+      {
+        "vertices": 2295,
+        "triangles": 2280
+      },
+      {
+        "vertices": 104,
+        "triangles": 52
+      }
+    ]
+  },
+  "sumac": {
+    "material": 108,
+    "levels": [
+      {
+        "vertices": 25868,
+        "triangles": 31248
+      },
+      {
+        "vertices": 2295,
+        "triangles": 2280
+      },
+      {
+        "vertices": 104,
+        "triangles": 52
+      }
+    ]
+  },
+  "asphodel": {
+    "material": 106,
+    "levels": [
+      {
+        "vertices": 12692,
+        "triangles": 21200
+      },
+      {
+        "vertices": 608,
+        "triangles": 624
+      },
+      {
+        "vertices": 92,
+        "triangles": 44
+      }
+    ]
+  },
+  "cress": {
+    "material": 106,
+    "levels": [
+      {
+        "vertices": 10872,
+        "triangles": 18320
+      },
+      {
+        "vertices": 608,
+        "triangles": 624
+      },
+      {
+        "vertices": 92,
+        "triangles": 44
+      }
+    ]
+  },
+  "agaric": {
+    "material": 106,
+    "levels": [
+      {
+        "vertices": 6732,
+        "triangles": 8658
+      },
+      {
+        "vertices": 798,
+        "triangles": 1190
+      },
+      {
+        "vertices": 32,
+        "triangles": 16
+      }
+    ]
+  },
+  "shingle": {
+    "material": 107,
+    "levels": [
+      {
+        "vertices": 1330,
+        "triangles": 1862
+      },
+      {
+        "vertices": 440,
+        "triangles": 540
+      },
+      {
+        "vertices": 115,
+        "triangles": 115
+      }
+    ]
+  }
+}

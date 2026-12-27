@@ -1,0 +1,12 @@
+{
+  "iterations": 13,
+  "converged": false,
+  "min_m": -1.25,
+  "max_m": 134.368,
+  "dry_m2": 960904,
+  "gentle_m2": 709868,
+  "area_m2": 1327104,
+  "road_m": 5950.975307171879,
+  "alignments": 13,
+  "pads": 15
+}

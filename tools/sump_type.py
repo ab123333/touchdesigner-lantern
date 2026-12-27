@@ -1,6 +1,7 @@
 """Draw the Sump labels and static floor plan into the HUD's red-channel atlas."""
 from functools import lru_cache
 from pathlib import Path
+from runpy import run_path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -8,9 +9,9 @@ from PIL import Image, ImageDraw, ImageFont
 OUTPUT = Path(__file__).resolve().parents[1] / 'assets/sump/night_type.png'
 FONTS = Path('C:/Windows/Fonts')
 S = 3
-ATLAS = (2048, 1280)
+ATLAS = (2048, 2048)
 AREAS = ('入口', '中枢', '西侧高管', '西侧检修梯', '西管', '西阀室', '中部升降机',
-         '东通道', '塌口', '东管', '东阀室', '沉池', '底部电梯', '出口')
+         '东通道', '塌口', '东管', '东阀室', '沉池', '底部电梯', '炉门')
 PROMPTS = ('', '休息并保存', '爬上检修梯', '沿检修梯下行', '转动阀门', '拉杆开启捷径',
            '需从另一侧打开', '搭乘升降机', '呼叫升降机', '拾取补给箱', '先开启西阀',
            '需开启两座阀门', '开启闸门', '走出沉井', '返回纸岛', '与听水师交谈')
@@ -54,7 +55,7 @@ def render(output=OUTPUT):
     text(165, 56, '井道图', 23, 210, left=True)
     line([(148, 70), (155, 39)], 180, 2)
     text(72, 88, 'SUMP   /   01 - 03', 14, 160, left=True, mono=True)
-    text(609, 60, '开启西阀和东阀，乘底部电梯前往出口', 19, 230)
+    text(609, 60, '双阀泄压后乘底部电梯，开闸进入倒悬钟炉', 19, 230)
     line([(52, 114), (1228, 114)], 128)
     line([(52, 570), (1228, 570)], 128)
     for px in (442, 838):
@@ -137,7 +138,7 @@ def render(output=OUTPUT):
             junction(18, 0, '东阀与东梯', 'valve', 0, 29)
             junction(0, 0, '沉池', 'hub', -42, 0)
             junction(0, -10, '底部电梯', 'lift', -59, 0)
-            junction(0, -18, '出口', 'door', -42, 0)
+            junction(0, -18, '钟炉', 'door', -42, 0)
             text(cx+163, 280, '东管', 15, 184)
             text(cx+76, 243, '外廊', 15, 184)
             text(cx+14, 264, '暗渠', 15, 184)
@@ -173,7 +174,7 @@ def render(output=OUTPUT):
     text(1600, 620, 'E  /  □', 18)
     text(1710, 620, 'M', 21, mono=True)
     text(1810, 620, '!', 25, mono=True)
-    text(1560, 688, '沉井   /   已脱离井底', 32, weight=800)
+    text(1560, 688, '归航钟响，灯火回岛', 30, weight=800)
     text(1920, 688, 'M 回岛', 19)
     # Each strip has two rows: labels and outlined keycaps. Measure the actual
     # font so the longer bindings fit in a single 1280-wide viewer.
@@ -215,14 +216,85 @@ def render(output=OUTPUT):
     text(1430,885,'失去意识',32,weight=800)
     text(1430,925,'正在返回休息点',17)
     text(1430,965,'听水师',21,weight=800)
-    for j,name in enumerate(('巡铃','测压','封流','清淤')):
+    for j,name in enumerate(('巡铃','测压','封流','清淤','铸钟人')):
         text(1430,1005+40*j,name,16)
     text(515,1110,'先往西走，跳过断管。顺梯而下，转开西阀。',20)
-    text(515,1150,'守卫抬刃时，看准红光再闪。',18)
+    text(515,1150,'纸船在等井底的钟声。看铜钉，莫贪绿光。',18)
     text(1710,765,'拾取恢复瓶',20)
     text(1710,805,'1   恢复',16)
     text(1710,845,'弹反',17)
     text(1710,885,'防御',17)
+    # Lower sheet. Draw the very same platforms as the live physics model,
+    # with north up. The top deck overlaps the chain lift's landing.
+    source=Path(__file__).resolve().parents[1]/'touchdesigner/storybook/sump/foundry.py'
+    forge=run_path(str(source),init_globals={'NightSump':object,'WALLS':[],'PANELS':[]})
+    def at(x,z):
+        return 376+x*22,1280+366-(z+30.5)*22
+
+    text(68,1335,'沉井',33,weight=800,left=True)
+    text(172,1336,'倒悬钟炉',23,210,left=True)
+    text(67,1370,'FOUNDRY   /   04',14,160,left=True,mono=True)
+    text(1200,1335,'北  ↑',18,203)
+    line([(54,1388),(280,1388)],140)
+    line([(470,1388),(1226,1388)],140)
+    for index,(l,r,b,t,y) in reversed(list(enumerate(forge['STEPS']))):
+        x,v=at((l+r)/2,(b+t)/2)
+        rect(x,v,(r-l)*22-1,(t-b)*22-1,185 if index!=12 else 133,52 if index!=12 else 21,2)
+    for l,r,b,t,y in forge['CRACKS']:
+        x,v=at((l+r)/2,(b+t)/2)
+        rect(x,v,(r-l)*22-1,(t-b)*22-1,156,32,2)
+        for j in range(3):
+            line([(x-12,v-14+j*11),(x+12,v-5+j*11)],204,2)
+    for (x,y,z) in forge['JET_SITES']:
+        a,b=at(x,z)
+        for j in range(3):
+            line([(a-25,b-9+j*7),(a-8,b-5+j*7),(a+9,b-11+j*7),(a+23,b-6+j*7)],175,2)
+    for x,z,u,v in ((2.4,-21.4,5.95,-21.4),(6.45,-22.,6.45,-25.),
+                    (7.54,-27.29,7.54,-31.63),(7.12,-32.16,7.12,-38.51),
+                    (6.87,-38.1,-6.85,-38.1),(-6.89,-38.,-6.89,-35.42),
+                    (-7.46,-33.44,-7.46,-29.52),(-7.31,-28.99,-7.31,-23.4),
+                    (-7.08,-23.32,-3.44,-23.32)):
+        a,b=at(x,z)
+        c,d=at(u,v)
+        line([(a,b),(c,d)],200,2)
+        dx,dz=(1 if c>a else -1) if a!=c else 0,(1 if d>b else -1) if b!=d else 0
+        line([(c-7*dx-6*dz,d-7*dz-6*dx),(c,d),(c-7*dx+6*dz,d-7*dz+6*dx)],240,2)
+    for x,z,label in ((0,-21.27,'井沿'),(0,-31.48,'铸钟场'),(0,-35.98,'归航钟'),
+                      (-4.95,-39.24,'西'),(2.89,-39.35,'炉灯'),(8.91,-29.28,'跳'),
+                      (-8.83,-31.64,'跳'),(2.33,-23.88,'绞盘')):
+        text(*at(x,z),label,16,247)
+    for i,(heading,info) in enumerate((
+        ('01    东岸落台','循铜钉走下，三道刻痕处起跳。'),
+        ('02    点亮炉灯','中段可休息，裂板内沿有石边。'),
+        ('03    西岸回廊','等两次蒸汽，越过断口折回井沿下方。'),
+        ('04    放下链梯','转动绞盘开门，击败铸钟人后去敲钟。'))):
+        text(730,1458+i*108,heading,23,255,left=True)
+        text(730,1495+i*108,info,18,205,left=True)
+    text(730,1901,'点亮的炉灯与已开的链梯会保留到重新挑战。',16,177,left=True)
+    text(640,1955,'Q    收起地图',19)
+    # Eight actions/notices occupy 1260..1540. Area names and combat cues
+    # start at 1580; using a shared row there prints the text twice.
+    for i,msg in enumerate(('取走备用药瓶','点亮炉灯并休息','开炉门，放下链梯','下到井底',
+                            '沿链梯回井沿','先击败铸钟人','敲钟或打响指','点灯并加固裂板')):
+        text(1416,1260+40*i,msg,20,limit=214)
+    for i,msg in enumerate(('坠井，已回到灯边','已记住井沿的位置','炉灯已亮，体力恢复',
+                            '炉门与链梯已开','恢复瓶上限增加','铸钟人还在守钟','蒸汽灼伤',
+                            '炉灯已亮，裂板已加固')):
+        text(1774,1260+i*40,msg,19,limit=284)
+    for i,msg in enumerate(('东岸落台','炉灯台','西岸回廊','铸钟场')):
+        text(1290,1580+i*40,msg,22,left=True)
+    text(1972,1300,'04',22,mono=True)
+    for i,msg in enumerate(('格挡后重击  /  Y 或 R2','重锤震地，跳过火圈','车铃骤响，踏板将塌',
+                            '蒸汽喷发中','计时轮  /  等第二道蒸汽','计时轮  /  蒸汽将至',
+                            '计时轮  /  可通过','铜钉指路，三刻痕处起跳','井底绞盘可放下链梯',
+                            '归航钟就在空场尽头','看准锤落，防御或翻滚')):
+        text(1753,1580+i*40,msg,18,limit=312)
+    text(1390,1750,'铸钟人',23,weight=800)
+    text(1390,1790,'破势',15)
+    text(1390,1830,'链梯已通',17)
+    text(1390,1870,'链梯未放',17)
+    text(1390,1910,'地面震波',17)
+    text(1390,1950,'风纸示警，留意补喷',17)
     output.parent.mkdir(exist_ok=True, parents=True)
     image.resize(ATLAS, Image.Resampling.LANCZOS).save(output)
 

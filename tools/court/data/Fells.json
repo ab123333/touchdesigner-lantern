@@ -1,0 +1,223 @@
+{
+  "ledge0": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 61062,
+        "triangles": 20353
+      },
+      {
+        "vertices": 1050,
+        "triangles": 2084
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "ledge1": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 51642,
+        "triangles": 17214
+      },
+      {
+        "vertices": 1092,
+        "triangles": 2167
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "ledge2": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 58968,
+        "triangles": 19655
+      },
+      {
+        "vertices": 1045,
+        "triangles": 2074
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "ledge3": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 53160,
+        "triangles": 17719
+      },
+      {
+        "vertices": 1075,
+        "triangles": 2134
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "ledge4": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 57498,
+        "triangles": 19160
+      },
+      {
+        "vertices": 1063,
+        "triangles": 2110
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "ledge5": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 60636,
+        "triangles": 20211
+      },
+      {
+        "vertices": 988,
+        "triangles": 1959
+      },
+      {
+        "vertices": 98,
+        "triangles": 192
+      }
+    ]
+  },
+  "rim0": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 36738,
+        "triangles": 12246
+      },
+      {
+        "vertices": 687,
+        "triangles": 1358
+      },
+      {
+        "vertices": 102,
+        "triangles": 192
+      }
+    ]
+  },
+  "rim1": {
+    "material": 113,
+    "levels": [
+      {
+        "vertices": 33468,
+        "triangles": 11156
+      },
+      {
+        "vertices": 696,
+        "triangles": 1375
+      },
+      {
+        "vertices": 102,
+        "triangles": 192
+      }
+    ]
+  },
+  "carpet0": {
+    "material": 111,
+    "levels": [
+      {
+        "vertices": 2645,
+        "triangles": 3864
+      },
+      {
+        "vertices": 234,
+        "triangles": 260
+      },
+      {
+        "vertices": 45,
+        "triangles": 40
+      }
+    ]
+  },
+  "carpet1": {
+    "material": 111,
+    "levels": [
+      {
+        "vertices": 2645,
+        "triangles": 3864
+      },
+      {
+        "vertices": 234,
+        "triangles": 260
+      },
+      {
+        "vertices": 45,
+        "triangles": 40
+      }
+    ]
+  },
+  "carpet2": {
+    "material": 111,
+    "levels": [
+      {
+        "vertices": 2645,
+        "triangles": 3864
+      },
+      {
+        "vertices": 234,
+        "triangles": 260
+      },
+      {
+        "vertices": 45,
+        "triangles": 40
+      }
+    ]
+  },
+  "vine0": {
+    "material": 108,
+    "levels": [
+      {
+        "vertices": 14678,
+        "triangles": 20544
+      },
+      {
+        "vertices": 2840,
+        "triangles": 3296
+      },
+      {
+        "vertices": 598,
+        "triangles": 596
+      }
+    ]
+  },
+  "vine1": {
+    "material": 108,
+    "levels": [
+      {
+        "vertices": 12751,
+        "triangles": 17818
+      },
+      {
+        "vertices": 2100,
+        "triangles": 2408
+      },
+      {
+        "vertices": 585,
+        "triangles": 582
+      }
+    ]
+  }
+}

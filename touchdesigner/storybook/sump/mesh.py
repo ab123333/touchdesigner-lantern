@@ -9,6 +9,7 @@ class BlockMesh:
     def __init__(self,sop):
         self.s=sop
         self.colors={}
+        self.kind=0.
     def part(self,g,vs,faces,color):
         if color not in self.colors:
             self.colors[color]=tuple(int(color[i:i+2],16)/255. for i in (0,2,4))+(1.,)
@@ -17,7 +18,7 @@ class BlockMesh:
             p=self.s.appendPoint()
             p.P=v
             p.Cd=self.colors[color]
-            p.uv=(float(g),0.,0.)
+            p.uv=(float(g),self.kind,0.)
             pts.append(p)
         for face in faces:
             poly=self.s.appendPoly(len(face),closed=True,addPoints=False)
@@ -41,30 +42,34 @@ class BlockMesh:
 
 
 def architecture(m):
-    grey='b3bec3'
-    steel='60717b'
-    dark='364955'
-    white='ebf2f1'
-    orange='ffad24'
+    grey='908376'
+    steel='665f53'
+    dark='364746'
+    white='b67a42'
+    orange='e2a654'
     def box(x,y,z,w,h,d,c=grey):
         m.box(0,(x,y,z),(w,h,d),c)
     def rod(a,b,r,c,n=10,caps=True):
         m.rod(0,a,b,r,c,n,caps)
     for l,r,b,t,y in PANELS:
         x,z=(l+r)/2,(t+b)/2
-        box(x,y-.225,z,r-l,.45,t-b,'bec8ca')
+        m.kind=1.
+        box(x,y-.225,z,r-l,.45,t-b,'989081')
+        m.kind=2.
         box(x,y-.53,z,r-l-.05,.17,t-b-.05,steel)
-    for l,r,b,t,y,h in WALLS:
+    for l,r,b,t,y,h in FOUNDRY_WALLS:
         x,z=(l+r)/2,(b+t)/2
-        box(x,(y+h)/2,z,r-l,h-y,t-b,'a2afb6')
+        m.kind=1.
+        box(x,(y+h)/2,z,r-l,h-y,t-b,'847b6d')
+        m.kind=2.
         box(x,y+.17,z,r-l+.06,.34,t-b+.06,steel)
-        box(x,y+1.24,z,r-l+.025,.11,t-b+.025,'e6ebea')
-    # Outer enclosure with repeating buttresses, cornices and roof lights.
+        box(x,y+.39,z,r-l+.085,.085,t-b+.085,'a77546')
+    # Outer enclosure with repeating buttresses and heavy corbels.
     for x in (-27,25):
         box(x,-3,0,.65,32,49)
         for z in range(-21,23,5):
             box(x-math.copysign(.6,x),-3,z,1,32,1,steel)
-    for z in (-25,23):
+    for z in (-43,23):
         box(0,-3,z,55,33,.5)
         for x in range(-24,24,6):
             box(x,-3,z-math.copysign(.6,z),1,32,1,steel)
@@ -110,14 +115,8 @@ def architecture(m):
             rod((x+a,low,z),(x+a,y+.92,z),.071,orange)
         for j in range(int((y-low)*3)+1):
             rod((x-.53,low+.14+j/3.,z),(x+.53,low+.14+j/3.,z),.048,steel)
-    # Overhead light bars and occasional beacon towers mark the valve bays.
-    for x,y,z in [(0,0,-4.6),(0,0,3.6),(-20,0,0),(-20,-5,16),(0,0,16),(18,-5,16),
-                  (18,-10,0),(0,-10,0),(0,-10,-10),(0,-15,-19)]:
-        box(x,y+4.07,z,3.3,.16,.63,dark)
-        box(x,y+3.95,z,3.12,.12,.47,white)
-        for side in (-1,1):
-            box(x+side*1.23,y+4.31,z,.056,.45,.056,steel)
-    for x,y,z in [(-21.45,-5,18.54),(20.82,-10,1.65),(-2.7,-15,-21.8),(2.7,-15,-21.8)]:
+    # Riveted valve markers.
+    for x,y,z in [(-21.45,-5,18.54),(20.82,-10,1.65)]:
         box(x,y+1.86,z,.28,3.72,.34,dark)
         box(x,y+2.45,z,.33,1.92,.38,orange)
     # Route chevrons are anchored to floors, including on the return level.
@@ -129,18 +128,19 @@ def architecture(m):
         for k in (-1,1):
             rod((x-.3*dx+.39*dz*k,y+.015,z-.3*dz-.39*dx*k),
                 (x+.28*dx,y+.015,z+.28*dz),.059,orange,5)
+    m.kind=4.
     # The catch pool and pressure chamber. Two valves release it in stages.
     m.box(19,(8,-9.34,0),(8,.18,7),'27788a')
     # Leave an open dry slot around the final lift and its below-grade tunnel.
     box(0,-12.15,8.5,54,.28,31,'285564')
     for side in (-1,1):
-        box(side*15.6,-12.15,-15.5,22.8,.28,17,'285564')
-        box(side*4.25,-13.8,-15.5,.37,4.5,17,steel)
+        box(side*15.6,-12.15,-13.1,22.8,.28,12.2,'285564')
+    m.kind=2.
+    for side in (-1,1):
+        box(side*4.25,-13.8,-13.1,.37,4.5,12.2,steel)
     for x,z in [(-20,2.25),(16,-3.58),(-13,7.2)]:
         for dx in (-.7,.7):
             box(x+dx,.045,z,.2,.09,1.37,orange)
-    for side in (-1,1):
-        box(side*2.12,-13.23,-19,.18,3.5,.25,orange)
     # Paired teal studs at the entrances to the maintenance loop,
     # amber duct and hoops around the outside of the east barrel.
     for x,y,z in [(-13,0,1.85),(-13,-5,14.2),(8,-10,2.2),(0,-10,4.5),
@@ -155,6 +155,10 @@ def architecture(m):
         rod((.2,-6.4,7.+i*.61),(9.27,-6.4,7.+i*.61),.245,steel,12)
         for x in (1.6,4.8,8.):
             rod((x,-6.4,7.+i*.61),(x+.17,-6.4,7.+i*.61),.28,orange,12)
+    build_galleries(m)
+    build_waterworks(m)
+    build_foundry(m)
+    m.kind=0.
     build_fittings(m,FIXTURES)
     build_equipment(m)
     build_wardens(m)
@@ -167,30 +171,103 @@ def onCook(s):
     architecture(BlockMesh(s))
 
 
+def landing_pitch(g):
+    """Lift the view slightly when a step behind the traveller hides the feet.
+
+    Only consider nearby shelves on the camera side. Turning back to inspect a
+    step or looking up removes the assist without changing the player's pitch.
+    """
+    if (not getattr(g,'in_foundry',False) or g.pitch<=0. or g.motion
+            or g.y<=-32.6 or g.locked>=0):
+        return 0.
+    direction=(-sin(g.yaw),-cos(g.yaw))
+    extra=0.
+    for l,r,b,t,y in STEPS:
+        rise=y-g.y
+        if not .55<rise<2.05:continue
+        near,far=0.,3.55
+        for p,d,a,h in ((g.x,direction[0],l,r),(g.z,direction[1],b,t)):
+            if abs(d)<1.e-6:
+                if p<a or p>h:far=-1.
+            else:
+                u,v=(a-p)/d,(h-p)/d
+                near=max(near,min(u,v))
+                far=min(far,max(u,v))
+        if far>near:
+            extra=max(extra,math.atan2(rise-.43,max(.83,near))-g.pitch)
+    return min(.34,extra)*min(1.,g.pitch/.28)
+
+
 def camera(g):
     # Retract the camera boom against real walls, lintels and floors.
     # Lift the camera during a duel to keep the target above the hero's ears.
     bias=0. if g.first else g.lock_mix
     tilt=g.pitch+.31*bias
+    if getattr(g,'coast_live',False) and not g.outside and g.locked==4:
+        # The forge floor is twelve metres across. Frame the hammer head
+        # and both vent rows even when the boom backs up to the entry rail.
+        tilt-=.352*bias
+    seated=getattr(g,'ride_mix',.0)
+    tall=getattr(g,'coast_live',False)
+    shoulder=(1.283+.721*seated if tall else 1.13+.887*seated)
+    target=np.array([g.x,g.y+shoulder,g.z])
+    dt=max(0.,g.clock-g.camera_clock)
+    g.camera_clock=g.clock
+    if g.first:
+        g.edge_tilt=0.
+        return target+np.array([0,.564 if tall else .32,0]),.0,g.yaw,tilt
+    last=getattr(g,'edge_tilt',0.)
+    assist=landing_pitch(g)
+    rate=15. if assist>last else 7.5
+    g.edge_tilt=last+(assist-last)*(1.-math.exp(-rate*dt))
+    tilt=min(tilt+g.edge_tilt,max(tilt,.98))
     f=np.array((sin(g.yaw)*cos(tilt),-sin(tilt),cos(g.yaw)*cos(tilt)))
-    target=np.array([g.x,g.y+1.13,g.z])
-    if g.first:return target+np.array([0,.32,0]),.0,g.yaw,tilt
     # Retract the shoulder with the boom instead of snapping sideways at walls.
     arm=-f+np.array([cos(g.yaw),0.,-sin(g.yaw)])*(.145+.14*bias)
-    walls=WALLS+list(g.solids())
-    dist=4.85
-    for a,b,c,d,base,top in walls:
+    dist=_clip_boom(g,target,arm,4.85+1.71*seated)
+    # Move in immediately for collision and ease back out as space opens up.
+    g.boom=min(dist,g.boom+(dist-g.boom)*(1.-math.exp(-10.*dt)))
+    return target+g.boom*arm,g.boom,g.yaw-.188*bias,tilt
+
+
+def _clip_boom(g,target,arm,dist,subject=None,ignore=None):
+    """Shorten a third-person or portrait camera against the same solids."""
+    portrait=subject is not None
+    if subject is None:subject=g
+    walls=g.walls+list(g.solids())
+    # The coastline has tilted, rough meshes around each collision hull.
+    # Reserve room for the near plane and the shoulder lift on the final ray.
+    coast=getattr(g,'outside',False) and getattr(g,'coast_live',False)
+    margin=.208 if coast else .08
+    retreat=(.217 if coast else .125) if portrait else (.428 if coast else .17)
+    solids=len(walls)
+    detail=getattr(g,'view_index',None) if coast else None
+    if detail is not None:walls.extend(detail.at(subject.x,subject.z))
+    if coast and tide_near(subject.x,subject.z):
+        walls.extend(g.chapel.occluders())
+    for i,bounds in enumerate(walls):
+        if ignore is not None and ignore(bounds):continue
+        a,b,c,d,base,top=bounds
+        pad=margin
+        if portrait or i>=solids:
+            # A subject beside a post may start inside the camera margin.
+            # Leave room on its open side without permitting the eye through
+            # the solid on the far side. The combat camera is unchanged.
+            x,y,z=target
+            gap=max(a-x,x-b,c-z,z-d,base-y,y-top)
+            if gap<=0. and i>=solids:continue  # Walk out from under an overhang.
+            if 0.<gap<=margin:pad=gap*.72
         lo,hi=0.,dist
         for p,delta,l,r in zip(target,arm,(a,base,c),(b,top,d)):
             if abs(delta)<1e-6:
-                if not l-.08<=p<=r+.08:hi=-1;break
+                if not l-pad<=p<=r+pad:hi=-1;break
             else:
-                u,v=(l-.08-p)/delta,(r+.08-p)/delta
+                u,v=(l-pad-p)/delta,(r+pad-p)/delta
                 lo=max(lo,min(u,v))
                 hi=min(hi,max(u,v))
-        if hi>=lo and hi>0:dist=max(.09,min(dist,lo-.17))
+        if hi>=lo and hi>0:dist=max(.09,min(dist,lo-retreat))
     if abs(arm[1])>.01:
-        for a,b,c,d,y in PANELS:
+        for a,b,c,d,y in g.panels:
             hit=(y+(-.72 if arm[1]>0 else .12)-target[1])/arm[1]
             if not 0.<hit<dist:continue
             q=target+arm*hit
@@ -198,24 +275,20 @@ def camera(g):
     # A lock-on view can lift the eye above an arched pipe even if its
     # side walls were missed. Clip the boom against each actual barrel.
     for x,y,z0,z1 in TUBES:
-        if abs(x-g.x)>7. or abs(y-g.y)>6.:continue
+        if abs(x-subject.x)>7. or abs(y-subject.y)>6.:continue
         v=target[:2]-np.array([x,y+1.35])
         a=arm[:2]@arm[:2]
         b=arm[:2]@v
         disc=b*b-a*(v@v-2.1**2)
         if disc<0. or a<1e-8:continue
         for hit in ((-b-math.sqrt(disc))/a,(-b+math.sqrt(disc))/a):
-            if 0.<hit<dist and z0-.18<=g.z+hit*arm[2]<=z1+.18:
+            if 0.<hit<dist and z0-.18<=target[2]+hit*arm[2]<=z1+.18:
                 dist=max(.12,hit-.06)
-    # Move in immediately for collision and ease back out as space opens up.
-    dt=max(0.,g.clock-g.camera_clock)
-    g.camera_clock=g.clock
-    g.boom=min(dist,g.boom+(dist-g.boom)*(1.-math.exp(-10.*dt)))
-    return target+g.boom*arm,g.boom,g.yaw-.188*bias,tilt
+    return dist
 
 
 def transforms(g,bones):
-    data=np.zeros((108,3,4),dtype='f')
+    data=np.zeros((144,3,4),dtype='f')
     data[:20,:,:3]=np.eye(3)
     for k,i,x,y,z,a in FIXTURES:
         r=np.eye(3)
@@ -244,4 +317,5 @@ def transforms(g,bones):
     data[30,1,0]=g.mouse_active
     pose_equipment(data,g,bones)
     pose_wardens(data,g)
+    if hasattr(g,'in_foundry'):pose_foundry(data,g)
     return data

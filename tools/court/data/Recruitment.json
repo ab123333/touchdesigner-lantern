@@ -1,0 +1,51 @@
+{
+  "briar": {
+    "mothers": 8756,
+    "children": 13188,
+    "stone_exclusions": 54,
+    "resettled": 4227,
+    "approach": 730
+  },
+  "sumac": {
+    "mothers": 5965,
+    "children": 9137,
+    "stone_exclusions": 22,
+    "resettled": 2736,
+    "approach": 556
+  },
+  "fern": {
+    "mothers": 6391,
+    "children": 19296,
+    "stone_exclusions": 76,
+    "resettled": 5134,
+    "approach": 862
+  },
+  "agaric": {
+    "mothers": 1966,
+    "children": 3048,
+    "stone_exclusions": 3,
+    "resettled": 989,
+    "approach": 71
+  },
+  "asphodel": {
+    "mothers": 3769,
+    "children": 14245,
+    "stone_exclusions": 39,
+    "resettled": 2791,
+    "approach": 1317
+  },
+  "cress": {
+    "mothers": 4767,
+    "children": 18107,
+    "stone_exclusions": 38,
+    "resettled": 3528,
+    "approach": 1418
+  },
+  "shingle": {
+    "mothers": 5574,
+    "children": 16242,
+    "stone_exclusions": 0,
+    "resettled": 0,
+    "approach": 2851
+  }
+}

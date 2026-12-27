@@ -1,0 +1,619 @@
+[
+  {
+    "id": 0,
+    "name": "monastery_stone_floor",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/monastery_stone_floor",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "47751b7e429bbd8b6103c6d1170b5146202fd976be5eca0a70a321398166f1dd",
+      "Diffuse.jpg": "aa12137fff1728bbbfe98b30480e33a34cba3b5c096575702c1d66939214e14a",
+      "Displacement.jpg": "164d97eb875ba7500f3d03f571d0187619cdd8ddfa2abad6851b04be83ff337e",
+      "Rough.jpg": "61f87f8049b21153b6db25fdcd184c4297642ada2e31c07db03f6810c9f952c3",
+      "nor_gl.jpg": "8f3e131a9d6d9c3a95c872173393830f7c1de389cd60d4878b2211058d706d2c"
+    }
+  },
+  {
+    "id": 1,
+    "name": "castle_brick_07",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/castle_brick_07",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "26d1f4b2abba168f9cb1220cbdaa9cff070b4d573f6a19372c410d5013391f97",
+      "Diffuse.jpg": "d478972c2f72fba4c22d687cc7007a26a99768bde4aaab2fa619d4b42adfc1c4",
+      "Displacement.jpg": "0525f97a782f3e8d80a76353c4811dd7dcb3c427f888dd07e8fe4cf31b29345f",
+      "Rough.jpg": "67a7965a727cda3e117ecf0e6faf7cf0406e8cfc4bcf515600ffc19725470480",
+      "nor_gl.jpg": "b322696a55e0501c636167de95eb6a749b1d4f50511160615ed8f3d12aeffca7"
+    }
+  },
+  {
+    "id": 2,
+    "name": "medieval_blocks_03",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/medieval_blocks_03",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "bc5ae6fd51cd89e977adfeefc5c9ebe41dbf156c39f0d975c4bff7378b513247",
+      "Diffuse.jpg": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "Displacement.jpg": "bd583b73aa9c496f0d8012c2d6acaa704d6acce912d7de1d5af723bbeffa9942",
+      "Rough.jpg": "6d84d13c65a63e968aaa3f77f7e06d8866f1323698a56ef3ca6d88a7b99d5c08",
+      "nor_gl.jpg": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+    }
+  },
+  {
+    "id": 3,
+    "name": "rusty_metal_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/rusty_metal_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "84d6f92cfadd4880dc65f32ab8d00c4b614397f4a04c0a4f9a5a5b2971fa8879",
+      "Diffuse.jpg": "4c887dd400ed8a5964377c65e20654262307d6888443eae85feb80cc6e72287a",
+      "Displacement.jpg": "55bc2a20c5d0c49e203613faac765b3b6a2ec4e3f7864b367031647f6ae58f88",
+      "Rough.jpg": "1d0748dfe7754d8b18c1dea5a2dff2da30848787d35abeb916c34b804decca3a",
+      "nor_gl.jpg": "a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce"
+    }
+  },
+  {
+    "id": 4,
+    "name": "rock_face_03",
+    "authors": [
+      "Dario Barresi",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "c4fbf883896aed4c787cdca51ebcac40673b1b87d8b7aa35b7714075e0521a94",
+      "Diffuse.jpg": "644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece",
+      "Displacement.jpg": "5d24ec5a7f4f7333bcf9c158f63d0059d9a3ba234eeff7570a5f6cf2f4522cd5",
+      "Rough.jpg": "9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301",
+      "nor_gl.jpg": "a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec"
+    }
+  },
+  {
+    "id": 5,
+    "name": "rough_linen",
+    "authors": [
+      "colormass",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/rough_linen",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "277399dfd364393c506fb35f7b868a2d3c0c388400439c327829cf787bc7c315",
+      "Diffuse.jpg": "e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4",
+      "Displacement.jpg": "7d3764a5d574432b701b12bb047826de768a47200f7e70bf9430a6404a5f3688",
+      "Rough.jpg": "48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731",
+      "nor_gl.jpg": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+    }
+  },
+  {
+    "id": 6,
+    "name": "brown_leather",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/brown_leather",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "0f1f8753775779d4e25512f4d08aec1e7dbb73b1d0dc98df66af2071fe8bfa77",
+      "Diffuse.jpg": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "Displacement.jpg": "37ff21737b1ca5ea8cfe88d9a8fe1e2ace0ef190d9ee2d23369307f63c7c3eab",
+      "Rough.jpg": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "nor_gl.jpg": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98"
+    }
+  },
+  {
+    "id": 7,
+    "name": "medieval_wood",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/medieval_wood",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "77cab1f170ff7d5b06259f9c80bc70495a7a40508bddf2be4c85ad076d1e007b",
+      "Diffuse.jpg": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "Displacement.jpg": "114c48bf434cbc9220af02cc79e9c4e4bdd82eabfad9c70960b0137329033493",
+      "Rough.jpg": "1354a7af595ce39464523fa3fe3d99222ebcbb29a9bcfd5e091d72190f2e3da0",
+      "nor_gl.jpg": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+    }
+  },
+  {
+    "id": 8,
+    "name": "slate_floor_02",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "url": "https://polyhaven.com/a/slate_floor_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "0e495a3518691694221e23a37f95639f160908dda9c0f310b6cf6d78bb8e6069",
+      "Diffuse.jpg": "8442da3364bf1884a19830d6689e8b5fd1cde00aab33f03d999d762a3c4930f0",
+      "Displacement.jpg": "266cc5d9a53ad5a0ff5d01739f616096f615e67afa04040cb75b25cb400ff5ef",
+      "Rough.jpg": "f9da62eeffb7841951444245d67674953778d1ea8efdab0a3904c2f094f56d06",
+      "nor_gl.jpg": "3dc0ab6c01f0cfb5a174306140240fdd4b11fdce0e9a33e722fdf827e973ed22"
+    }
+  },
+  {
+    "id": 9,
+    "name": "cobblestone_floor_07",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/cobblestone_floor_07",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "73a61815b1bcae003fcfc79ea31561acf8dd0cc8c943250535c84c63eb2f6d6c",
+      "Diffuse.jpg": "4cdbbabc2057449f52c11b06ae89cc537ecf2392251348d16e49b64c14df400f",
+      "Displacement.jpg": "8d0ffc54200b94ec2144539b2db49e8fece74e9f0fc802022e0eae9429f89de5",
+      "Rough.jpg": "e604618d0c1723fdbd9c9e3f07b0176caf650ac375d1666d54b4b398e4c9d866",
+      "nor_gl.jpg": "f099c44d729e6affed0760add85bea8cf3f4f33d4ea5090da146aff9d2d84b1b"
+    }
+  },
+  {
+    "id": 10,
+    "name": "byzantine_stone_wall",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "url": "https://polyhaven.com/a/byzantine_stone_wall",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "980a18ac58968403ad8ff3334f05155b0305ef1dc0610f5db16c73cb2f30d2d4",
+      "Diffuse.jpg": "20c6f817e30930d1c98d3825419d5306426a62ba6f0d95baef042dc01270d293",
+      "Displacement.jpg": "b4784e9f4baa3ac270bfb754b6bdb7a7003b1c2900d9721546fbb452f39d14ea",
+      "Rough.jpg": "da091d7830e2f3bd10bafb2625ac882b621ef13e5c9c35b0e36ace1d2c727794",
+      "nor_gl.jpg": "7d8f7e87edb0d687f94182713f06ea7efdb6bc5722aafdf37eaeb2662c3ad839"
+    }
+  },
+  {
+    "id": 11,
+    "name": "castle_brick_broken_06",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/castle_brick_broken_06",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "24a79dd4083707b138936a7616ad5d44ff5cd890902d8acb6815048b3f86534f",
+      "Diffuse.jpg": "7ea4396e11f74d74e2e24021fdef6a70fcb7b2f6a23b3a1776880ad4aeedfea2",
+      "Displacement.jpg": "371b7e86673bd92b766ffa6b306230882619a28746006e83b59a5e027a93f44b",
+      "Rough.jpg": "42aa673c0459a8c0e70312a4b489c0d45b1ee0fa77339794e57e9e57268093e5",
+      "nor_gl.jpg": "59ef69ce19ff67c73ab5bb3406c5cfde9347b681110fab437ee94aef5dda5871"
+    }
+  },
+  {
+    "id": 12,
+    "name": "gothic_statue",
+    "authors": [
+      "Benny Weimer"
+    ],
+    "url": "https://polyhaven.com/a/gothic_statue",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "gothic_statue.bin": "8608701ecff6b56e9fd9cddd130541f831ff8131a7758d54e7964af3d0152b9c",
+      "gothic_statue.gltf": "589beb2aea6ab11eb3016f95f273acfabe1fdf436d3c6c5a7ad08662c937db75",
+      "gothic_statue_arm_2k.jpg": "82e9c16943259aef27bef8f59a5bf296d645ba5e5c95248cc445c95e69845c4e",
+      "gothic_statue_diff_2k.jpg": "afdc45a14314f4f51e690e974d7ac5918f8509e50da3df2b8aef2b7020b3b959",
+      "gothic_statue_nor_gl_2k.jpg": "e9f75e0ad1c472b439a4cd66f64b3a1d917c01c718fe1ac8ccb24bf839bac41a"
+    }
+  },
+  {
+    "id": 13,
+    "name": "root_cluster_01",
+    "authors": [
+      "Jenelle van Heerden",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/root_cluster_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "root_cluster_01.bin": "8f91654c0b72edf978082e8edf97bf3f0cde72027a8a4d8d5e6c1b84231b5f93",
+      "root_cluster_01.gltf": "717260412178f3f6acf35807aee807d9eafc24334dbf50a0bedbaee3edf6c473",
+      "root_cluster_01_arm_2k.jpg": "c3b50240f0bb5c566cfd2979d0ba2500f7b9eb409eb6a4b2fb6d199b4b60cc3e",
+      "root_cluster_01_diff_2k.jpg": "c507a97e770a69023cc8f73faada0ca40c69c4be23b96e91f2aca198de79186f",
+      "root_cluster_01_nor_gl_2k.jpg": "d9727aae2d3a3b5a6823a255635a16a1c332758ddf51da851f237662799bb972"
+    }
+  },
+  {
+    "id": 14,
+    "name": "ornate_medieval_mace",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "url": "https://polyhaven.com/a/ornate_medieval_mace",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "ornate_medieval_mace.bin": "0af21aacc8abfea56898b11577d6fc32e9b22ae4a60c5ed906341e4d6933b1fe",
+      "ornate_medieval_mace.gltf": "c39282a6462936638beb0140431e86a7945ea1a2a7f20e051b7a6c508de8564b",
+      "ornate_medieval_mace_arm_2k.jpg": "63affa4f23a8e4094710ef599f0e8697835d92c2bf9ab37e07eace7a392c3836",
+      "ornate_medieval_mace_diff_2k.jpg": "29c37efef5fe4e713f61d7b271cba80714ffd60f52e550f3bc43865e6d967727",
+      "ornate_medieval_mace_nor_gl_2k.jpg": "7b112b894868cf09b0039f8c1c7ad792b4b76fab86a4d660c60f03f73c9381d7"
+    }
+  },
+  {
+    "id": 15,
+    "name": "rock_moss_set_01",
+    "authors": [
+      "Kless Gyzen"
+    ],
+    "url": "https://polyhaven.com/a/rock_moss_set_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "rock_moss_set_01.bin": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e",
+      "rock_moss_set_01.gltf": "794beaf2f4dc0ab155114f286049dc912a8f3287520965ca8bf6bb0d821ae3e2",
+      "rock_moss_set_01_diff_2k.jpg": "bdee6da8baba67bd7e85e414e669cd46aab9afaf755114fb5163f0e68775c3d6",
+      "rock_moss_set_01_nor_gl_2k.jpg": "f11c238a203eebd5e82da3a50468040a78d25fd2e46783c4ad79b1022b144c0d",
+      "rock_moss_set_01_rough_2k.jpg": "a05a8bd9f2563cf55b738484b894671df7b2391aa02d66451366c5ad38077cd2"
+    }
+  },
+  {
+    "id": 16,
+    "name": "stone_fire_pit",
+    "authors": [
+      "Sebastian Platen"
+    ],
+    "url": "https://polyhaven.com/a/stone_fire_pit",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "stone_fire_pit.bin": "83528a314ac1ff67a583a59640612e7f8dca803dbb581188b8226d9b661ef0d6",
+      "stone_fire_pit.gltf": "ec9fbcbde245600ee8ea7c53de99599c1877e1fe10760cf90faac6988048c56c",
+      "stone_fire_pit_arm_2k.jpg": "e710477110468a6f154ca8a106ce3a8dc33007be418c45565cdcae092de58400",
+      "stone_fire_pit_diff_2k.jpg": "79a4a9a09d1654077fd07b354b95ed6996a0670171bfad8aa320f348d3c73c7e",
+      "stone_fire_pit_nor_gl_2k.jpg": "abb35b4c48a221f5ca5a4ca4f3ae63cfa12a3cf5002021a90e9b96bb780f8134"
+    }
+  },
+  {
+    "id": 17,
+    "name": "aerial_grass_rock",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/aerial_grass_rock",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "2eb11d2282c78126dff97697ae87a35ac5c1e2b7a3aa0b1c67473a0ae0621d03",
+      "Diffuse.jpg": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5",
+      "Displacement.jpg": "402db9334208ac6b505e4aa955ee9564d04073e5507b49adfc84282c26181dc8",
+      "Rough.jpg": "fc0fff40e3378f2f54d225db6e3e566a8563bb2c143eef0f09b543c9d4698776",
+      "nor_gl.jpg": "c6aa14b042ce243f93a6ca807f46a085711c23ad316b104578e92df7770ee285"
+    }
+  },
+  {
+    "id": 18,
+    "name": "brown_mud_rocks_01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/brown_mud_rocks_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "26288e6c3bd03f5624126e3c2fdda6d4805c778e1475e62ea8957909a672d7ec",
+      "Diffuse.jpg": "aa4b314c8e488c2d3d0db399e1023420ffb2198293f7ed07441bde7e70c8c57e",
+      "Displacement.jpg": "d0fa5d1baeeb62c54eb99a05947336b9fd91e19d7ce9a58c8dcc2c6c807622d4",
+      "Rough.jpg": "7e3be7bd34556f174a4a201ad4735873c575a60dd9a5a7032e160a169c5428ac",
+      "nor_gl.jpg": "23bdf3ea51a396379183e01e5899e62cedcda151c5eb1cd9af95330330feca82"
+    }
+  },
+  {
+    "id": 19,
+    "name": "dark_rock_02",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/dark_rock_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "a2999bb18c58189e228cbc86841339c91a574865b90033896a2328581e6d97b0",
+      "Diffuse.jpg": "da78fb6dd90414ada98f6e1627aca6bc1acb480c8bce7aabfbde8e3beb666a71",
+      "Displacement.jpg": "65cf6d7072bfabab4736d165e986c4ae6e0cb2789be1babbb55618bf010779ea",
+      "Rough.jpg": "862e12577eb957fd34f181895965623cbcd0a55c9106d4ded6eac3d8cd503f89",
+      "nor_gl.jpg": "37710c782598f158e07310dcbd3a8a89247d31255e6f21136707f66c3653bdec"
+    }
+  },
+  {
+    "id": 20,
+    "name": "mossy_rock",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/mossy_rock",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "7ced8b235f6e1c8dc537aa55fdb1990189fe0a30ea70edfa954f61043347053e",
+      "Diffuse.jpg": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499",
+      "Displacement.jpg": "cc9a0ef96a0912c93fc8447f9a702a00fe3c442c36ed5999dbac5f7013ac5dde",
+      "Rough.jpg": "341c4f85e9b350738d30e82e616177316cc5fcbc3e8b5ee9777db47dfc5e6b7a",
+      "nor_gl.jpg": "78c05b52eb78617fcce4fde7a9ac4872a9725fb2d13aff33248cbdb9c6330563"
+    }
+  },
+  {
+    "id": 21,
+    "name": "dry_ground_rocks",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/dry_ground_rocks",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "d1ea8fe7260e21dce9734e18d3fdbe5d159a4f0e47772279370a9e57b7c53b8b",
+      "Diffuse.jpg": "ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a",
+      "Displacement.jpg": "a0fea34701a09a6d073768ac35d3b979e7ec7befb1fdc83976cd15f8eaeca63e",
+      "Rough.jpg": "261aa42d1626d7b71675d918239f4b2be10d40c00bd9f954273a5aba4a19baaf",
+      "nor_gl.jpg": "6e4d9e19c8fb010aaebf7b95105d8b501c08590a0e03e0dbcc8cf98886edae4e"
+    }
+  },
+  {
+    "id": 22,
+    "name": "aerial_ground_rock",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/aerial_ground_rock",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "b7ff9deee655c522b8ec751381cce7550ae8eab2f6e5b415e786d4c65a72f8c1",
+      "Diffuse.jpg": "59edc1ec86af84e37641a69e55f064158205a2a94850d8fb1e79a3ab55dc01d1",
+      "Displacement.jpg": "f1a7d916403f3a34419fb023be07d7bc391ca695ea10a10fa7e7f997aaa3906d",
+      "Rough.jpg": "067441cce716bffaca538149bab30ae5c1cd021ca4fa3e5851e6d193b7dcf88b",
+      "nor_gl.jpg": "d0631588edfa3cf9710ba8bf34c2911b7abda133c4f4de88d5e9ad2ead5b2505"
+    }
+  },
+  {
+    "id": 23,
+    "name": "quatrefoil_jacquard_fabric",
+    "authors": [
+      "colormass",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "Diffuse.jpg": "7ecc9e2c7f0e8640d229fefc7f97f0cb5615a73687c258d42072facc31f743cd",
+      "Displacement.jpg": "599dc035916d1496e9c30cdffb64264492113f4d2c188ca717dc6c3a4827ffad",
+      "Rough.jpg": "ba6f500f048291368eba303a78b8fcfca80236f1b0ef625cb73761ee87b6851d",
+      "nor_gl.jpg": "56526e6c911b17e572a41aae99b0b09f8f67ac3be75b693435a529e2c4dddb5a"
+    }
+  },
+  {
+    "id": 24,
+    "name": "velour_velvet",
+    "authors": [
+      "colormass",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/velour_velvet",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "e39cabdddd4987c2e39188950f10e03c5950d36905be323effd1f34895c24300",
+      "Diffuse.jpg": "7c81a1577f50a023825d8d5e26ec7f8596e47534d8ff601aa0b074980833e875",
+      "Displacement.jpg": "1fd8509540b61efc31d8ede08e7b61d85388810c646c25663cc0a37699160406",
+      "Rough.jpg": "23f0b2bfdf7f88bff072878bb763c6e825ab154da50b51040b607911b74154c3",
+      "nor_gl.jpg": "20207c7b1e4328f8b8b635435d33d5adf23c44f045d1f711b4105999d1883745"
+    }
+  },
+  {
+    "id": 25,
+    "name": "poly_wool_herringbone",
+    "authors": [
+      "colormass",
+      "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/poly_wool_herringbone",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "4ae5af1f17824cf708f391772afd5d2f0dc7733f810fd93c82aebd252030aee9",
+      "Diffuse.jpg": "ca21de8e2e7f43178f8290361bfb2271eb264af0d2887c7c93e76a113ff3cc64",
+      "Displacement.jpg": "2d4eab1072b770717e78ce01906f9f6d547df0543f9996aa4da7139cc5cca095",
+      "Rough.jpg": "8678dfb7f474440c12a5f317fe01802dd1aabbb205a6c947bb044ade72294fa7",
+      "nor_gl.jpg": "bd68cd14cafdb033dccb80ff8aff2600317e66ef11eb37ef7f224e420075f1fd"
+    }
+  },
+  {
+    "id": 26,
+    "name": "leather_red_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/leather_red_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "5dc26b2d84d068f5c6edf3a1bb4323028784399487bd7e1ca5c48e378c0f1cfd",
+      "Diffuse.jpg": "a900630e541991b7ee63aab820f425610fbf2db32f7ae6c63b6ef4fc2325ab60",
+      "Displacement.jpg": "41e7c28c4fbbd6bc12627ed0861da5cfc2eca3d01eef393468e19fba541de0c5",
+      "Rough.jpg": "0dd604b493aef28488a7f8a4c86846c1ec7313c16bd5198a9deec8a7f880b43d",
+      "nor_gl.jpg": "be8e0525fe6cc7d0215d4fc81f2761a2f8485f85baad3bcd4b9bcdeb843ea925"
+    }
+  },
+  {
+    "id": 27,
+    "name": "metal_plate_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/metal_plate_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "b7e47e7110c97c6d4bb31a4088321bed512686825c3fc7cc0d5753b50bc7deea",
+      "Diffuse.jpg": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581",
+      "Displacement.jpg": "c821cbddb7c8d030f34a25202610b860cce00fae40ab96e4d56c7b27da52f160",
+      "Rough.jpg": "7abccc92dfebe4c6fd21b57b4de659a3b8be7747434af39306fcff2059927734",
+      "nor_gl.jpg": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1"
+    }
+  },
+  {
+    "id": 28,
+    "name": "rusty_metal_04",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/rusty_metal_04",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "f4561e10cedf89c73224bf22af0e84425a8a0a89ced1f7685e6a1b79239f9274",
+      "Diffuse.jpg": "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22",
+      "Displacement.jpg": "4d056a5829688d214657d7430bc2df3c3ebf3397633b4a574e02e852da609378",
+      "Rough.jpg": "b59cb33b478c70404b14294e39979c7a12db25e8f7fac3688cf665fcb0fdd19d",
+      "nor_gl.jpg": "b230568d198778afbf3d104d2951e2e2306ddb276bc1ed2f441b9040c58af537"
+    }
+  },
+  {
+    "id": 29,
+    "name": "mossy_stone_wall",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/mossy_stone_wall",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "0152e7cded27a63eba92ecc74eba841ad50151f436d528b7a561c4470dc0fc95",
+      "Diffuse.jpg": "4c41e62e3c6b0af73b89bd3c9c46c55f3723a36789475d3ff76fe112d89d45e2",
+      "Displacement.jpg": "d2fbf7e2b3c19f046e9fa827596818ab1fd429f00b58d364205711d078b54022",
+      "Rough.jpg": "ecb8c608fdcea5a21bfd9ad553dbb6b0a74c7d2cdd5f8a3a16e9e83b18126c42",
+      "nor_gl.jpg": "5b0bc44304093ebb2307d91fe6f7f7b0c4af1ccbd84025a8c36c97da981be5cb"
+    }
+  },
+  {
+    "id": 30,
+    "name": "brown_mud_leaves_01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "76c342dc7b5ee7dc5f2246e24147f16afcaa2c0b31599da4c385404416e16eb8",
+      "Diffuse.jpg": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda",
+      "Displacement.jpg": "3688c1acc705f604ffdaf956064c898658bcd2d8b0258e437e671390c896abb8",
+      "Rough.jpg": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5",
+      "nor_gl.jpg": "b6ec386e00d9d2a1c3a1da6a98a67066b0dfaa88ddb779341df29700cf081bdf"
+    }
+  },
+  {
+    "id": 31,
+    "name": "mossy_cobblestone",
+    "authors": [
+      "Sơn Nguyễn"
+    ],
+    "url": "https://polyhaven.com/a/mossy_cobblestone",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "1272955b71d07f59f3968953de162797307432f3bbd23dfb8cdbdee14062ca78",
+      "Diffuse.jpg": "4acb993f218c8af7ca79b20a0709e1ac31818a5cad88fd5fc2ef4cadfb9cf89e",
+      "Displacement.jpg": "1b0cc25773532039a1fe0f096415081c00b51f31be8eac2c46c5a57263257ead",
+      "Rough.jpg": "82ca42546c05a9a63d9d07fa7a8ad571d07b676cab6c9de3224dceb659381106",
+      "nor_gl.jpg": "a0013bad4966f6b770acbc95b1beb41624ec3daeca7b3531fbbb9a45d09cc918"
+    }
+  },
+  {
+    "id": 32,
+    "name": "rustic_stone_wall_02",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/rustic_stone_wall_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "fc664aa3d13a417fa11bf86806bbcc6a157ecbfeb9a8c105426caa2b34315dc6",
+      "Diffuse.jpg": "53def6dfefca9f0d8c1fbc004f83302f670e3a12bf9967bd855ac9b972c359cd",
+      "Displacement.jpg": "19548d0865ed84a3bfc0c1f33f4ddcb74257e1e815ee6a3e8af37c80c1c03ae2",
+      "Rough.jpg": "690647073a9eb1636a81a307785b6c22ee64813ecc1a528ff9fafb8a92b8f73e",
+      "nor_gl.jpg": "1b3b92ab6f07df7cc31148460a0360e11cecd1329c8c84ef20782a9ff1581ca2"
+    }
+  },
+  {
+    "id": 33,
+    "name": "marble_cliff_05",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/marble_cliff_05",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "774b102284d810a56cd2d61559acd2eb7d4788a27d325f51e29dd95d743ebc72",
+      "Diffuse.jpg": "3b3cc8260290b381a0625047d8c6220f2a4ce7b1d1c7613c41cf2180288e7518",
+      "Displacement.jpg": "ddd73ee439e87be54731826216a1ab5603616ca352a197c0b2b7c52faed3b87a",
+      "Rough.jpg": "5bf4b58cea15f42610c8cd1f64b5235e8749541da2a6266c4cc9412e6e948cf1",
+      "nor_gl.jpg": "98ba11141e4d6e7e12430ac1c88f388935736b68e35b7db63db9d377e9b035a3"
+    }
+  },
+  {
+    "id": 34,
+    "name": "gravel_embedded_concrete_02",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "url": "https://polyhaven.com/a/gravel_embedded_concrete_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "b9af8c70ff311a8e35c20a72c5872ce421f25856a2ff01dd890eb03832d20ea5",
+      "Diffuse.jpg": "ed58085bbf23f8e5b29270f023a6c659b9af4a7e1f4662619629eb56a7e30894",
+      "Displacement.jpg": "411a711e8b01efb8b80518da51d0ce51c7edf51b1fc2d3ebbb5f60f2ed6d9e97",
+      "Rough.jpg": "9d39fc758e955fd9a86faae52c79fe4706f9949ba369f5293d4ade1027363a8c",
+      "nor_gl.jpg": "16e77884656c4f15564cf1b404999c17d5f1851ae603f0a9f0d3a65d8290c298"
+    }
+  },
+  {
+    "id": 35,
+    "name": "bark_brown_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "inputs": {
+      "AO.jpg": "7efd7e23faf79d17cd906e542028020fac0aed0e0ef7f7b996ab3f980a417951",
+      "Diffuse.jpg": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e",
+      "Displacement.jpg": "bbcbba94be86527048d658974e43046a53bf2ada01aa8dd991c85d5069b48b23",
+      "nor_gl.jpg": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41",
+      "Rough.jpg": "adafcab150c1ca99150c77198329e251437dc00fa1f66019f75624366926996e"
+    }
+  }
+]

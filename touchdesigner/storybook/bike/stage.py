@@ -1,4 +1,4 @@
-"""Chapter one. The browser owns the ride. TD owns controls, ticket and album."""
+"""Chapter one. Stream the city's own fly-in and own its lifetime with the ride."""
 import re as _bike_re
 import td as _bike_td
 
@@ -37,6 +37,8 @@ class BikeCampaign(SumpCampaign):
     def start_ride(self):
         g = self.game
         self.bike = g.op('bike_nyc')
+        self.bike.par.autorestart = True
+        self.bike.par.alwayscook = True
         self.bike.par.audio.menuIndex = 1
         self.bike_screen = g.op('bike_screen')
         self.bike_info = g.op('bike_status')
@@ -64,7 +66,7 @@ class BikeCampaign(SumpCampaign):
         self.bike_pedalled = False
         self.bike_error = False
         uniform(self.bike_screen, 0, 1, 0, 0, int(self.island.clears & 1))
-        uniform(self.bike_screen, 1, 0, 0)
+        uniform(self.bike_screen, 1, 0, 0, 0, 0)
 
     def release_bike_controls(self):
         if self.bike is None:
@@ -81,10 +83,29 @@ class BikeCampaign(SumpCampaign):
         self.bike_mouse = False
 
     def stop_ride(self):
-        self.bike.par.active = False
-        self.bike = None
-        self.bike_keys.clear()
+        page = self.bike
+        if page is None:
+            return
+        self.release_bike_controls()
         self.game.op('ct5_switch').par.index = 0
+        # Switching TOPs removes demand. Apply shutdown while the client is still
+        # reachable, including when the page is mid-download. Never stop a shared
+        # cef_tdminion by name: the gesture camera owns a separate one.
+        page.par.autorestart = False
+        page.par.alwayscook = False
+        page.par.audio.menuIndex = 0
+        page.par.active = False
+        # A renderer can disappear between deactivation and the last cook.
+        # Release the composited frame even if CEF has already quit.
+        for release in (lambda: page.cook(force=True), page.unload, self.bike_screen.unload):
+            try:
+                release()
+            except _bike_td.tdError:
+                pass
+        self.bike = self.bike_info = self.bike_screen = self.bike_input = None
+        self.bike_ready = None
+        self.bike_pedalled = self.bike_error = False
+        self.bike_token = ''
         if self.bike_camera:
             op('/project1/MediaPipe').unstore('hand_pose_arrived')
             self.bike_camera.par.Active = True
@@ -92,6 +113,8 @@ class BikeCampaign(SumpCampaign):
             self.retry_at = time.monotonic() + 12.
         self.hand = self.models[0].CameraHand()
         self.island.fair.hand(None)
+        self.room.shortcuts.store('pending', set())
+        self.room.shortcuts.store('pressed', set())
 
     def open_chapter(self, target, cleared=False):
         leaving = self.bike is not None and target != 0
@@ -143,6 +166,7 @@ class BikeCampaign(SumpCampaign):
             self.open_chapter(MAP)
             return
         if retry:
+            self.release_bike_controls()
             self.bike_load()
             self.bike.par.reload.pulse()
         now = time.monotonic()
@@ -178,9 +202,10 @@ class BikeCampaign(SumpCampaign):
         age = now - self.bike_start
         state = 0 if self.bike_ready is not None else 3 if self.bike_error else 2 if age>110 else 1
         layout = {'ps':1, 'xbox':2}.get(controls.pad, 0)
-        show = controls.help or (self.bike_ready is not None and now-self.bike_ready < 7.)
-        uniform(self.bike_screen, 0, state, layout, int(show), self.island.clears & 1)
-        uniform(self.bike_screen, 1, age if state else 0., min(1.,controls.chord_age))
+        uniform(self.bike_screen, 0, state, layout, int(controls.help), self.island.clears & 1)
+        uniform(self.bike_screen, 1, age if state else 0., min(1.,controls.chord_age),
+                int(self.bike_ready is not None and now-self.bike_ready < 7.),
+                int(getattr(self.island,'return_light',0)==31))
 
 
 _sump_exit = onExit

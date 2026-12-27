@@ -1,61 +1,59 @@
 # 纸间游记 · Lantern
 
-**主入口是 [Lantern_Unified.toe](Lantern_Unified.toe)**。完整拉取 Git LFS，保留工程旁的 `CT5/Windows` 目录，包括 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。用 TouchDesigner 打开工程，点击游戏窗口，从纸间岛出发。[下载与启动](#下载与启动) · [玩家攻略](PLAYER_LOG.md) · [合版重建](#重建合版工程)
+**主入口是 [Lantern_Unified.toe](Lantern_Unified.toe)**。完整拉取 Git LFS，保留工程旁的 `Court` 和 `CT5/Windows` 目录，包括 `Orbit/Crossing.mp4` 和 `Orbit/Crossing.wav`。用 TouchDesigner 打开工程，点击游戏窗口，从纸间岛出发。[下载与启动](#下载与启动) · [玩家攻略](PLAYER_LOG.md) · [合版重建](#重建合版工程)
 
 | 岛上快捷键 | 地点 | 玩法 |
 | --- | --- | --- |
 | **1** | 左侧书本 · [纽约骑行](#纽约骑行) | 联网进入街区，骑到 5 mph 盖印，之后可自由探索 |
 | **2** | 中央抽屉楼 · 借影出阁 | 拔销登楼、拼两块桥板、敲铃升降，再插楔用手影开闩 |
 | **3** | 右侧铜钟牌 · 一纸惊龙 | 抬扇送金纸，用龙的喷嚏鸣钟锁桥 |
-| **4** | 风车与码头之间 · 海湾车赛 | 从纸岛飞入市区，驾驶 CT5 挑战四条路线 |
-| **5** | 井盖 · 沉井 | 响指点燃火把，打开西阀和东阀，从井底闸门离开 |
+| **4** | 风车与码头之间 · 海湾车赛 | 穿蓝门、跟车助推，在四条路线上挑战双车追逐和单人计时 |
+| **5** | 第五盏灯 · [暮雨海岸](#暮雨海岸) | 骑马寻双印，越过悬钟，击败摄政王，下到钟炉敲钟 |
 
-用 **WASD / 左摇杆** 移动，**X / ○** 冲刺，**V / △** 切换全景。走近建筑后按 **E / □** 进入。三幕和沉井内按 **M / Options** 回岛。赛车里 **M** 切换路线，回岛按 **4** 或长按 **Options** 约 1.1 秒。
+用 **WASD / 左摇杆** 移动，**X / ○** 冲刺，**V / △** 切换全景。走近建筑后按 **E / □** 进入。三幕和暮雨海岸内按 **M / Options** 回岛。赛车里 **M** 切换路线，回岛按 **4** 或长按 **Options** 约 1.1 秒。
 
-**按 F2 调节背景音乐。** 合版和沉井独立版从启动起循环播放文章的《三百六十五里路》，切换场景不断歌。音乐从 40% 开始，每播完一遍加 1 个百分点，最高 100%。纸岛上离沉井越近声音越大。菜单中可拖动滑杆，按 **0** 静音或恢复。[音量菜单与手柄按键](PLAYER_LOG.md#全局音乐与音量菜单)
+**按 F2 调节背景音乐。** 合版和海岸直达版从启动起循环播放文章的《三百六十五里路》，切换场景不断歌。音乐从 40% 开始，每播完一遍加 1 个百分点，最高 100%。纸岛上离海岸入口越近声音越大。菜单中可拖动滑杆，按 **0** 静音或恢复。[音量菜单与手柄按键](PLAYER_LOG.md#全局音乐与音量菜单)
+
+## 创意简介
+
+**五盏灯，一声钟，给一艘迷路的纸船引路。**
+
+《纸间游记》是一场可以用双手参与的立体书冒险。从纸间岛翻开任意一页，骑车穿过纽约，捏起两块木板搭桥，抬起纸扇等一条龙打喷嚏，或在海湾的夜色里追上前车。来到暮雨海岸，书页展开成可以骑马穿行的山谷与废墟。你披甲走进地底，打个响指，手里的火把亮了。
+
+每一页都给下一段旅程留下礼物。纽约带回的车铃会在断桥前提醒你，赛车赢来的计时轮会在钟炉里预告蒸汽。等五盏灯亮起，归航钟响，回到纸间岛，就能看见那艘小船向码头驶来。
+
+## 归航钟
+
+岛上的五关共用一条[归航钟任务线](PLAYER_LOG.md#归航钟与五盏灯)，可以任意顺序完成。车铃帮你对准桥板，灯芯稳住纸扇，风纸替赛车抵一道检查门，计时轮预告井下蒸汽。钟炉敲钟后，若湖上五盏灯都亮了，就能在码头看到纸船归航。
 
 ## 纽约骑行
 
-岛上按 **1**，或在左侧书本前按 **E / □**。首次进入通常需要 **1–2 分钟**。看到街道和车速表后，按住 **W / R2 / RT** 踩踏，用 **A、D / 左摇杆** 转向，**S / L2 / LT** 刹车。车速达到 **5 mph** 自动获得第一枚通关印，可以继续骑行。
+岛上按 **1**，或在左侧书本旁的自行车前按 **E / □**。直接显示 Bike NYC 的城市加载动画，首次进入可能超过两分钟。看到街道和车速表后，按住 **W / R2 / RT** 踩踏，用 **A、D / 左摇杆** 转向，**S / L2 / LT** 刹车。骑到 **5 mph** 拿到车铃和第一枚通关印，可以继续自由骑行。
 
-按住 **Q / L1 / LB** 查看操作。加载期间也能按 **M / Options / Menu** 回岛。若加载失败，按 **R** 或同时按住双肩键 **1 秒** 重载。[完整键位和存档说明](PLAYER_LOG.md#纽约骑行)
+按住 **Q / L1 / LB** 查看操作。加载期间也能按 **M / Options / Menu** 回岛。离场时会关闭骑行网页、释放画面并恢复手势识别。若加载失败，按 **R** 或同时按住双肩键 **1 秒** 重载。[完整键位和存档说明](PLAYER_LOG.md#纽约骑行)
 
 本关通过 TouchDesigner 的 Web Render TOP 联网打开 Anmol Tukrel 的 [Bike NYC](https://bikenyc.netlify.app/?gl=1)。加载时间和帧率受网络、站点更新和本机负载影响，无法保证稳定 30 FPS。站点不可用时仍可回岛进入其他关卡。[第三方来源说明](THIRD_PARTY_NOTICES.md)
 
-## 沉井
+## 暮雨海岸
 
-在合版岛上按 **5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达暗井战斗版。无战斗的灰盒探索版保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。[重建沉井工程](#重建沉井工程)
+![暮雨海岸 · 风起台的晨火与悬潮钟](docs/court/tidehall/entry.png)
 
-**打响指点燃火把。** 火把熄灭时，画面会逐步提示动作。对着摄像头张开手掌，用拇指尖抵住中指尖，停一瞬，再让中指快速弹向掌心。食指与拇指保持分开，无需发声。再次响指会保持点亮，也可按 **G** 开关火把。
+**岛上按 5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达海岸。两份工程共用旁边的 `Court` 运行包。首次进入会在后台校验并还原地图和材质，请在工程所在盘额外预留 **2 GB**。加载中按 **M** 可以回岛。原无战斗井道灰盒保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。
 
-走近入口右侧的听水师，按 **E / □** 交谈。拇指与食指捏合也可用来对话、操作机关和拾取。
+日蚀下的冷光照着湿石路，火盆的暖光沿着盔甲和铜扣移动。走到悬潮圣堂背面，可以看见飞扶壁如何托住钟架。想慢慢看清钢片、披风、马具、岩层和草根，打开[同机位对照图册](docs/court/tidehall.html)，按 **D** 拖动分界线。
 
-**鼠标视角**　在 `PLAY` 画面里单击左键接管镜头，第一次点击只接管视角。松开左键即可移动鼠标看四周。**WASD** 跟随镜头方向移动。按 **Alt**、打开地图、切出窗口或回岛都会释放鼠标，返回后再单击画面。
+- **出行**　单击游戏画面接管视角，鼠标转动，WASD 跟随视角。野外站稳按 **X / L3** 召马，按住 **Shift、右键或 ○** 疾跑，**空格 / ×** 跳跃。**Alt** 释放鼠标，**V** 切换第一人称。按 **Q / 触摸板** 看地图，**X / L3** 换页，在海岸总图选择点亮的火盆，**E / □** 传送。
+- **取印**　去潮声修院连敲双钟、登长明冶塔点火。也可从峡谷断桥抵达西岸祭坛，击败东庭持誓者取东印。两种路线可混搭。在潮镜关登上西阶，跳过断口，翻镜后可追踪遗物。
+- **访圣堂**　从风起台下坡，穿过潮镜关，再向北骑一小段。右手石阶通向[悬潮圣堂](PLAYER_LOG.md#悬潮圣堂与返响)。按 **Q / 触摸板** 看机关图。转桥接通南北，北廊拉索开闸，南廊跳过断口拿额外药瓶。再转一次，经东阶到上层敲钟，学会「返响」。
+- **应战**　中键 / R3 锁敌，B / 锁敌时按 L3 换目标。左键 / R1 轻击，Ctrl + 左键 / R2 重击。C / 轻点 ○ 翻滚，F / L1 防御，格挡后重击反击。1 / △ 喝药。
+- **返响**　摄政王的剑雨先两翼后中线，食星者的三颗陨星分次落在旧脚印上，铸钟人的肩炉会依次点燃三条熔沟。半血后等白环收拢，打响指或点按 **G / L1 + □** 打断大招，每场可成功一次。没来圣堂也能靠走位、翻滚和跳跃通关。
+- **开门**　打响指或按 **G / L1 + □** 让摆钟停在侧面，疾跑过裂板。击败失冠的摄政王，正门下水道，带行旅护符可从侧门直达钟炉。打响指点亮火把，捏合拇指和食指或按 **E / □** 使用机关。打败铸钟人，走到钟前敲响归航钟。
+- **近看人物和景物**　按 **O** 或按住 **L1 再按触摸板** 暂停观景。**W / S** 推拉，鼠标环绕，**空格 / C** 升降，**Q** 换人物或景物，**E** 隐藏提示。再按 **O** 继续。要看面前的机关，先用 **V** 切到第一人称。
+- **继续旅途**　**R** 回检查点，**M / Options** 回岛。两份工程共用 `.runtime/rain_coast.json`。**长按 T 约 1.6 秒**会覆盖第五关的旅途存档，纸岛收集进度保留。
 
-| 井内操作 | 键鼠 | DualSense |
-| --- | --- | --- |
-| 移动、跳跃 | WASD、空格或 Z | 左摇杆、× |
-| 翻滚闪避 | C | 轻点 ○ 或按 L2 |
-| 疾跑 | 按住左 Shift、右 Shift、鼠标右键或 X | 按住 ○ |
-| 轻击 | 左键或 U | R1 |
-| 重击 | Ctrl + 左键或 Y | R2 |
-| 防御、弹反 | 按住 F | 按住 L1 |
-| 锁定或取消锁定 | 中键或 H | R3 |
-| 切换目标 | B | L3 |
-| 喝恢复瓶 | 数字 1 | △ |
-| 转动镜头 | 鼠标或 J / L 左右转、I / K 调俯仰 | 右摇杆 |
-| 切换第一人称 | V | — |
-| 展开或收起地图 | Q | 按下触摸板 |
+[悬潮圣堂与三场首领战（实机无声）](docs/court/tidehall.mp4) · [新场景与首领近览](docs/court/tidehall.html) · [圣堂机关图](docs/court/tidehall/chart.png)
 
-**交手**　锁定后会切回第三人称。中枢的巡铃会连打两次，测压会蓄力重砸。西管的封流会直突，东管的清淤会横扫。面对来袭方向按住 **F / L1** 可格挡，在命中前 **0.16 秒** 内按下可弹反。精力不足会破防。
-
-**补给**　起步带一瓶，每瓶最多恢复 **48** 点生命，生效前受击会打断。西支梯下和底层暗渠各有一瓶，靠近按 **E / □** 拾取，每次增加一瓶和一格容量，最多三瓶。休息或倒下后补满。
-
-**路线**　向西跳过断口，下井开西阀，穿过塌口再开东阀，搭底部电梯去闸门。想绕开巡守，可在西梯前向北改走西支梯，或落到底层后沿东管外侧的检修道南下。两阀都开后，去沉池途中向北拐，能从暗渠绕回沉池。三层井道有三架检修梯、两条从背面开启的捷径和三个可选补给箱。[详细路线与拾取位置](PLAYER_LOG.md#沉井怎么玩)
-
-按 **R** 回检查点，**T** 重开井内关卡，纸岛进度保留。
-
-过关后按 **M / Options** 回岛。在这份工程的岛上按 **5**，或靠近井盖按 **E / □**、张手后捏合，即可再次下井。
+[逐段攻略与响指动作](PLAYER_LOG.md#暮雨海岸怎么玩) · [地图](docs/court/map.png) · [前版人物与场景图册](docs/court/gallery.html) · [前版实录（无声）](docs/court/rain-coast.mp4) · [人物同机位对照](docs/court/figure-scale.png) · [盔甲近景](docs/court/helm.png) · [建模、材质与重建](docs/GRAPE_COURT.md) · [验证记录](docs/VERIFICATION.md)
 
 ## 一纸惊龙
 
@@ -73,9 +71,13 @@
 
 倒数时按住 **W / R2**，绿灯起跑。用 **A、D / 左摇杆** 转向，**S / L2** 制动。立交环道有两段近 800 米的城市直道。USB 连接标准版 DualSense 后，按住 **R3** 点 **十字键左** 开启陀螺仪方向盘，按 **L3** 回中，**R3 + 十字键右** 切换灵敏度。[赛道图](CT5/Windows/立交环道.png) · [驾驶、过场与接入](docs/CT5.md)
 
+**追逐模式**　跟车和穿蓝门积攒能量，按住 **Shift / 十字键右** 助推。穿两道蓝门，或穿一道蓝门并超车一次，即可取得计时轮。**Tab / 十字键左** 切换单人计时，过两道普通计时门即可。带着风纸只需过一道对应的门。计时轮会提示井下蒸汽何时能通过。
+
 ## 纸岛灯会与手账
 
-![原版纸间岛全景](docs/festival-island.jpg)
+![归航钟任务开始时的纸间岛，左侧为骑行入口，湖上五盏灯尚未点亮](docs/homebell-island.png)
+
+[查看早期纸岛全景](docs/festival-island.jpg)
 
 | 灯摊 | 玩法 |
 | --- | --- |
@@ -86,6 +88,8 @@
 通关后建筑会升起红旗。用 **Q / L1** 打开十二印手账，按 **WASD / 左摇杆** 选地点，按 **E / □** 指路。三座灯摊都盖印后，在手账里按 **X / ○** 切换昼夜。按 **N** 开关音效。
 
 合版与同目录的《一纸惊龙》预览共用 `.runtime/album-dragon.json`。旧版风铃学堂的第一枚通关印保留，纽约骑行沿用同一格。若首次打开合版时没有这份手账，合版会从 `.runtime/album.json` 继承除「夜巡封街」通关印以外的印记。《一纸惊龙》需要另行通关，旧档保持原样。
+
+计时轮和归航钟声保存在同目录的 `.runtime/return-light.json`，换机时和手账一起复制。井内检查点保留到本次关卡重开或关闭工程。
 
 ## 其他入口
 
@@ -116,7 +120,7 @@
 
 ## 下载与启动
 
-使用 Windows 64 位和有效的 TouchDesigner 许可。开发与打包使用 TouchDesigner **2023.11600**，其他版本未验证。赛车还需要支持 DirectX 12 SM6 的显卡和 VC++ 运行库，无需安装 Unreal 编辑器。
+使用 Windows 64 位和有效的 TouchDesigner 许可。开发与打包使用 TouchDesigner **2023.11600**，其他版本未验证。第五关使用 DirectX 11，赛车需要支持 DirectX 12 SM6 的显卡。两者均需 VC++ 运行库，可直接使用随包的程序，无需安装 Unreal 编辑器。
 
 1. 完整工程目录可直接使用。从 Git 检出时，在包含本篇的分支目录里取回 Git LFS 文件。
 
@@ -125,9 +129,9 @@
    git lfs pull
    ```
 
-2. 保留完整的 `CT5/Windows`，确认 `Orbit` 里的 `Crossing.mp4` 和 `Crossing.wav` 已下载。打开仓库根目录下的 `Lantern_Unified.toe`，允许 TD 执行工程内 Python 脚本。
+2. `Court/Volumes` 应含 40 个地图分卷和 15 个材质分卷。初次加载时工程会校验并合成约 1.37 GB 的本地文件，无需手动解压。保留完整的 `Court` 与 `CT5/Windows`，确认 `Orbit` 里的 `Crossing.mp4` 和 `Crossing.wav` 已下载。打开仓库根目录下的 `Lantern_Unified.toe`，允许 TD 执行工程内 Python 脚本。
 3. 用 USB 连接 DualSense，需要时在 `/project1/knight_game/dualsense_raw` 选择手柄。没有手柄时可用键盘。
-4. 如要双指抬扇、抓取桥板或控制狐主，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指和食指入镜。
+4. 如要双指抬扇、抓取桥板或响指点火，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指、食指和中指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
 
 不要直接使用 GitHub 的普通 “Download ZIP” 来获取大文件：它可能只含 Git LFS 指针。如果 Releases 中提供完整资源包，也可下载该 ZIP 并整体解压。
@@ -154,8 +158,11 @@
 ## 仓库内容
 
 ```text
-Lantern_Unified.toe                合版主入口，从岛上进入纽约骑行、借影出阁、一纸惊龙、海湾车赛和沉井
-Lantern_Sump.toe                  《沉井》暗井战斗版，打开直达井内
+Lantern_Unified.toe                合版主入口，从岛上进入纽约骑行、借影出阁、一纸惊龙、海湾车赛和暮雨海岸
+Lantern_Sump.toe                  暮雨海岸直达入口，回岛后也可玩赛车和纸岛三幕
+Court/                            暮雨海岸运行包，含 Windows、Volumes、World.stands、World.clumps、Region.npz
+tools/court/                      关卡生成、模型、图集、路线回放、生成缓存
+unreal/                           海岸渲染器源码与构建脚本、赛车源码与材质来源
 Lantern_Sump_Traversal.toe        《沉井》无战斗灰盒探索版
 Lantern_Dragon.toe                 《一纸惊龙》独立预览入口
 Lantern_CT5.toe                    原 CT5 Sprint 与夜巡封街
@@ -195,9 +202,9 @@ python tools/verify_bundle.py
 
 ## 重建沉井工程
 
-背景音乐和菜单在这一步接入。配乐与菜单逻辑见 [music.py](touchdesigner/storybook/sump/music.py)，界面见 [music.frag](touchdesigner/storybook/sump/music.frag)。如需重绘图集，先在装有 Pillow 和相应字体的 Windows 环境中运行 `python tools/music_type.py`。重建生成的沉井版也是下一步骑行合版的输入。
+此处沿用旧工程文件名。打包接入[海岸与存档](touchdesigner/storybook/sump/pilgrimage.py)、[装备和动作](touchdesigner/storybook/sump/court_pose.py)、[观景镜头](touchdesigner/storybook/sump/portrait.py)、[钟炉机关](touchdesigner/storybook/sump/foundry.py)、[五关进度](touchdesigner/storybook/sump/homebell.py)、[配乐与音量菜单](touchdesigner/storybook/sump/music.py)。如需重绘图集，在装有 Pillow 和相应字体的 Windows 环境中运行 `python tools/sump_map_type.py`、`python tools/court/atlas.py`、`python tools/homebell_type.py` 和 `python tools/music_type.py`。重建生成的海岸直达版也是下一步骑行合版的输入。
 
-在仓库根目录运行以下命令。从原 CT5 Sprint 版生成基础合版，再加入沉井。每个输出目录都需使用尚不存在的新路径。仓库根目录的新版 `Lantern_Unified.toe` 已包含沉井，不能重复添加。
+在仓库根目录运行以下命令。从原 CT5 Sprint 版生成基础合版，再加入暮雨海岸。每个输出目录都需使用尚不存在的新路径。仓库根目录的新版 `Lantern_Unified.toe` 已包含第五关，不能重复添加。
 
 ```powershell
 python tools/pack_unified.py Lantern_CT5.toe dist/base
@@ -208,7 +215,7 @@ python tools/pack_sump.py dist/base/Lantern_Unified.toe dist/sump
 
 ## 重建合版工程
 
-完整拉取 Git LFS 后，在仓库根目录使用已打包的沉井工程，生成带纽约骑行的合版。请使用尚不存在的输出目录。
+完整拉取 Git LFS 后，在仓库根目录使用已打包的海岸直达工程，生成带纽约骑行的合版。请使用尚不存在的输出目录。
 
 ```powershell
 python tools/pack_bike.py Lantern_Sump.toe dist/unified
@@ -216,10 +223,10 @@ python tools/pack_bike.py Lantern_Sump.toe dist/unified
 
 若从 CT5 Sprint 开始构建，先按[重建沉井工程](#重建沉井工程)生成 `dist/sump/Lantern_Sump.toe`，再将上面命令的输入改为这份文件。若修改了骑行提示图集，打包前运行 `python tools/bike_type.py` 重新生成 `assets/bike/island.png` 和 `assets/bike/ticket.png`。
 
-若 TouchDesigner 安装在其他位置，在打包命令末尾加 `--bin` 和实际的 `bin` 目录路径。脚本生成 `dist/unified/Lantern_Unified.toe`，赛车运行包需另行配套。
+若 TouchDesigner 安装在其他位置，在打包命令末尾加 `--bin` 和实际的 `bin` 目录路径。脚本生成 `dist/unified/Lantern_Unified.toe`。两份新工程都要在各自的工程目录旁配上完整的 `Court` 文件夹，才能进入第五关。[从缓存重建海岸](docs/GRAPE_COURT.md#从缓存重建)
 
 - **在仓库内试玩**　按示例路径构建后，新建 `dist/unified/CT5Sprint.path`，只写一行 `../../CT5/Windows` 即可共用仓库中的运行包。
-- **单独分发**　在新工程旁保留完整的 `CT5/Windows` 和其中的入城影音文件。若使用过 `CT5Sprint.path`，请确认分发包不会继续指向开发机的目录。[查看路径设置](docs/CT5.md#重建合版)
+- **单独分发**　在新工程旁保留完整的 `Court`、`CT5/Windows` 和其中的入城影音文件。若使用过 `CT5Sprint.path`，请确认分发包不会继续指向开发机的目录。[查看路径设置](docs/CT5.md#重建合版)
 
 ## 重建一纸惊龙预览
 

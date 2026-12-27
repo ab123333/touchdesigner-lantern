@@ -1,87 +1,76 @@
-// STOPS[13] is the landing at (1248,576). Draw after the race gate, before the cat.
+// Fixed cut-paper version of the cathedral and eclipse. Only lanterns flicker.
+// STOPS[13] remains (1248,576), at the bottom of the little stair.
 void sumpGate(vec2 w){
     vec2 p=w-vec2(1248.,535.);
-    if(p.x< -88.||p.x>82.||p.y< -119.||p.y>49.)return;
-    float paperGrain=fibres(w);
-    vec2 q=p+1.6*paperGrain+.22*sin(p.yx*.2);
-    float nearby=on(13), night=uFestival.y, flash=.5+.5*sin(4.*t);
-    vec3 chalk=vec3(.985,.949,.848), zinc=vec3(.757,.763,.727);
-    vec3 steel=vec3(.396,.446,.456), graphite=vec3(.165,.185,.19);
-    vec3 yellow=vec3(1.,.734,.118), teal=vec3(.184,.821,.699);
-    vec3 lamp=mix(yellow,teal,nearby);
-    // Soft contact under a low cylindrical concrete curb.
-    col*=1.-.21*fill(oval(q-vec2(-9.,13.),vec2(67.,20.)));
-    col*=1.-.19*fill(oval(q-vec2(-5.,10.),vec2(60.,19.)));
-    vec3 shadow=col;
-    vec2 mirrored=vec2(abs(q.x),q.y);
-    vec2 post=mirrored-vec2(35.,-48.);
-    stroke(box(post,vec2(3.5,29.)),steel,1.8);
-    put(box(post-vec2(1.,0.),vec2(1.3,29.)),chalk);
-    for(int i=0;i<3;i++)
-        put(box(post-vec2(0.,-10.+10.*float(i)),vec2(3.6,1.9)),yellow);
-    // Riveted enamel nameplate, with the same atlas as the other island signs.
-    vec2 tag=q+vec2(0.,83.);
-    float plate=box(tag,vec2(41.,13.))-5.;
-    stroke(plate-1.,steel,2.4);
-    put(plate+1.,chalk);
-    put(plate+3.,graphite);
-    col=mix(col,chalk,title(tag*1.01,78));
-    vec2 bolt=abs(tag)-vec2(39.,11.);
-    put(length(bolt)-1.5,zinc);
-    float bulb=length(vec2(abs(tag.x)-34.,tag.y));
-    put(bulb-4.1,ink);
-    put(bulb-2.7,lamp*(.87+.21*flash));
-    // Hinged cast-iron lid. Foreshorten the ribs in the lid's own plane.
-    vec2 lid=q+vec2(0.,38.);
-    float cap=oval(lid,vec2(42.,23.));
-    stroke(oval(lid-vec2(0.,4.),vec2(42.,23.)),steel,2.3);
-    stroke(cap,chalk,1.85);
-    put(cap+2.,zinc);
-    put(cap+5.,graphite);
-    put(cap+6.3,steel);
-    vec2 disk=lid*vec2(1.,1.78);
-    for(int i=0;i<4;i++){
-        vec2 spoke=rot(.785398*float(i))*disk;
-        put(max(cap+6.,abs(spoke.x)-2.6),graphite);
-        put(max(cap+6.,abs(spoke.x-1.)-1.3),zinc);
+    if(p.x< -89.||p.x>85.||p.y< -124.||p.y>50.)return;
+    float tooth=fibres(w);
+    vec2 q=p+1.27*tooth;
+    float nearGate=on(13), night=uFestival.y, blink=.5+.5*sin(3.2*t);
+    vec3 stone=vec3(.733,.581,.444), lit=vec3(.964,.832,.598);
+    vec3 iron=vec3(.238,.224,.252), tile=vec3(.348,.42,.395);
+    vec3 lamp=mix(vec3(1.,.747,.214),vec3(.53,1.,.79),nearGate);
+    float ground=oval(q-vec2(-3.,18.),vec2(70.,18.));
+    col*=1.-.25*fill(ground);
+    vec3 under=col;
+    // Sun disc behind the western bell tower.
+    vec2 sun=q+vec2(39.,43.);
+    float r=length(sun);
+    col+=vec3(.27,.145,.027)*exp(-.00157*r*r);
+    for(int i=0;i<9;i++){
+        vec2 ray=rot(float(i)*.349066)*sun;
+        stroke(box(ray,vec2(1.,26.-2.*float(i%2))),gold,.7);
     }
-    stroke(oval(lid,vec2(10.,6.)),zinc,1.5);
-    put(oval(lid,vec2(5.,2.8)),graphite);
-    // A thick drum with a wraparound safety stripe and recessed iron lining.
-    vec2 rim=q+vec2(0.,7.);
-    float top=oval(rim,vec2(57.,23.));
-    float base=oval(vec2(rim.x,max(rim.y-14.,0.)),vec2(57.,23.));
-    base=max(base,-rim.y);
-    stroke(base,mix(steel,zinc,smoothstep(-49.,39.,q.x)),2.2);
-    float tape=max(base+3.,-top+2.);
-    float stripe=sin(.29*q.x+.27*q.y);
-    put(tape,mix(graphite,yellow,smoothstep(-.23,.23,stripe)));
-    stroke(top,chalk,1.9);
-    put(top+2.,zinc);
-    put(oval(rim,vec2(46.,17.)),graphite);
-    put(oval(rim-vec2(0.,2.),vec2(44.,15.)),steel);
-    float shaft=oval(rim-vec2(0.,5.),vec2(43.,12.));
-    put(shaft,mix(vec3(.05,.081,.09),vec3(.07,.27,.27),.38+nearby*.6));
-    for(int i=-1;i<=1;i++){
+    stroke(r-19.,lit,1.7);
+    put(r-16.,gold);
+    put(length(sun+vec2(1.1,1.3))-14.,iron);
+    vec2 a=vec2(abs(q.x),q.y);
+    stroke(oval(q-vec2(0.,11.),vec2(63.,16.)),tile,2.);
+    stroke(box(q-vec2(0.,-6.),vec2(49.,19.)),stone,2.);
+    // Mirrored stepped aisles, roofs and heraldic spires.
+    for(int i=0;i<3;i++){
         float j=float(i);
-        vec2 pin=mirrored-vec2(50.*cos(j*.9),-7.+19.8*sin(j*.9));
-        put(length(pin)-2.2,graphite);
-        put(length(pin+vec2(0.,.5))-1.4,steel);
+        float base=-11.-12.*j;
+        vec2 b=a-vec2(45.-14.*j,base);
+        stroke(box(b-vec2(0.,10.+5.*j),vec2(8.,13.+5.*j)),lit,1.82);
+        put(box(b-vec2(4.,10.+5.*j),vec2(3.75,13.+5.*j)),stone);
+        float roof=max(abs(b.x)-10.-.419*b.y,max(b.y,-b.y-24.));
+        stroke(roof,tile,1.7);
+        put(max(roof+.81,b.x),iron);
+        stroke(box(b,vec2(10.,1.4)),gold,1.38);
+        float slit=box(b-vec2(0.,8.),vec2(1.42,4.57));
+        stroke(slit,lamp,1.16);
+        if(i<2)stroke(box(b-vec2(0.,20.),vec2(4.,3.2)),red,1.22);
+        stroke(length(b+vec2(0.,23.))-1.58,gold,1.);
     }
-    // Fixed ladder disappears behind the near rim. A lit chevron points down.
-    vec2 rail=vec2(abs(q.x)-15.,q.y+7.);
-    stroke(box(rail,vec2(2.,12.))-1.,yellow,1.5);
-    put(lineD(rail,vec2(0.,-9.),vec2(0.,6.))-1.,chalk);
-    for(int i=0;i<2;i++){
-        vec2 rung=q+vec2(0.,14.-8.*float(i));
-        stroke(box(rung,vec2(14.,1.2)),zinc,1.15);
+    // A central pointed arch with a short stair to the island path.
+    vec2 v=q+vec2(0.,11.);
+    float face=max(max(abs(v.x)-20.,v.y-25.),abs(v.x)*.787-v.y-28.);
+    stroke(face,lit,2.17);
+    put(max(face+1.6,-v.x),stone);
+    stroke(max(max(abs(v.x)-21.,abs(v.x)*.787-v.y-31.),v.y+25.-abs(v.x)*.787),iron,1.5);
+    float door=max(max(abs(v.x)-12.,v.y-26.),abs(v.x)*.95-v.y-9.);
+    stroke(door,stone,1.86);
+    put(door+2.,iron);
+    put(door+4.,vec3(.144,.112,.164));
+    stroke(length(v+vec2(0.,17.))-4.65,iron,1.2);
+    put(abs(length(v+vec2(0.,17.))-2.72)-.69,lamp);
+    for(int j=0;j<3;j++){
+        float h=float(j);
+        stroke(box(q-vec2(0.,14.+h*4.),vec2(15.+4.*h,1.83)),lit-stone*.091*h,1.3);
     }
-    vec2 arrow=mirrored+vec2(0.,6.-2.5*nearby*sin(3.6*t));
-    stroke(lineD(arrow,vec2(0.,5.),vec2(7.,0.))-1.6,lamp,1.2);
-    // The map has already received its dusk wash. Tint just the new drawing.
-    vec3 painted=col-shadow;
-    float inside=step(.0001,dot(painted,painted));
-    col=mix(col,col*vec3(.57,.62,.82)+vec3(.04,.029,.07),night*inside);
-    col+=inside*paperGrain*.68;
-    col+=lamp*(.13+.19*flash+.24*nearby+.20*night)*exp(-.011*bulb*bulb);
+    vec2 f=a-vec2(27.,6.);
+    stroke(box(f,vec2(3.,6.5)),iron,1.3);
+    stroke(oval(f+vec2(0.,8.),vec2(3.8,5.4)),lamp,1.38);
+    vec2 tag=q+vec2(.0,88.);
+    float plate=box(tag,vec2(49.,11.))-4.;
+    stroke(plate,iron,2.27);
+    put(plate+1.,lit);
+    put(plate+2.6,iron);
+    col=mix(col,lit,title(tag*1.28,78));
+    put(length(abs(tag)-vec2(45.,.0))-2.,gold);
+    float mask=step(.0001,dot(col-under,col-under));
+    col=mix(col,col*vec3(.63,.66,.8)+vec3(.04,.029,.07),night*mask);
+    col+=mask*tooth*.68;
+    float wick=length(f+vec2(0.,8.));
+    col+=lamp*(.16+.12*blink+.23*nearGate+.21*night)*exp(-.012*wick*wick);
 }

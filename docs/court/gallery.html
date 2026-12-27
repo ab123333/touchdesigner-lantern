@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>暮雨海岸 · 人物与场景近览</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+ <div class="title">
+  <svg viewBox="0 0 52 60" width="42" aria-hidden="true" class="crest">
+   <circle cx="26" cy="30" r="19"/><circle cx="26" cy="30" r="13"/>
+   <path d="M26 0L28 14L26 30L24 14ZM26 30L26 60M2 30H17M35 30H50M12 53L26 22L40 53M7 40L26 32L45 40M7 10L16 16M45 10L36 16"/>
+   <circle cx="26" cy="30" r="5" fill="currentColor"/>
+  </svg>
+  <div><h1>暮雨海岸</h1><small>人物与场景近览</small></div>
+ </div>
+ <nav id="categories" aria-label="分类"></nav>
+ <a class="watch" href="rain-coast.mp4" id="watch">
+  <svg viewBox="0 0 24 24" width="23" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>
+  <span>实机短片</span>
+ </a>
+</header>
+<main>
+ <aside aria-label="目录">
+  <div class="railTitle"><span id="directory"></span><span id="count"></span></div>
+  <div id="rail"></div>
+ </aside>
+ <article>
+  <div class="heading">
+   <div class="label"><span id="number"></span><h2 id="name"></h2><span id="measure"></span></div>
+   <div class="move"><button id="prev" title="上一项 ↑" aria-label="上一项"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+   <button id="next" title="下一项 ↓" aria-label="下一项"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></div>
+  </div>
+  <div class="frame" id="frame">
+   <div id="viewport" tabindex="0" aria-label="图片，双击放大，拖动可平移">
+    <img id="main" draggable="false" alt="">
+    <div id="history" hidden>
+     <img id="early" draggable="false" alt="调整前">
+     <div class="rule"><span>‹ ›</span></div>
+     <span class="badge left">调整前</span><span class="badge right">调整后</span>
+     <input type="range" id="wipe" min="0" max="100" value="50" aria-label="身形对照分界线">
+    </div>
+   </div>
+   <div class="tools">
+    <button id="zoom" title="放大 / 还原" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="M15 15L21 21M6 10H14M10 6V14"/></svg><span>放大</span></button>
+    <button id="scope" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M4 15V20H9"/></svg></button>
+   </div>
+   <span id="error" role="status" hidden>未找到这张照片，请确认图册文件完整。</span>
+  </div>
+  <div class="actions">
+   <div id="views" aria-label="视角"></div>
+   <a class="compare" id="heights" aria-label="新窗口打开全员身高对照图" href="assembly.png" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H20V10M20 4L10 14M10 5H4V20H19V14"/></svg><span>身高对照</span></a>
+   <button class="compare" id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2V22M9 5H3V19H9M15 5H21V19H15"/></svg><span>身形对照</span></button>
+  </div>
+  <div class="notes" aria-live="polite">
+   <p id="caption"></p>
+   <span id="source"></span>
+  </div>
+ </article>
+</main>
+<footer><span>游戏内按 <kbd>O</kbd> 暂停观景　<kbd>Q</kbd> 切换对象　<kbd>E</kbd> 隐藏提示</span>
+ <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> 切换条目　<kbd>←</kbd> <kbd>→</kbd> 切换视角　双击放大</span></footer>
+<dialog id="cinema" aria-label="暮雨海岸实机短片">
+ <div>
+  <span>暮雨海岸 · 实机短片</span>
+  <select id="scene" aria-label="跳转到短片章节">
+   <option value="0">00:00　远行骑士</option>
+   <option value="296">00:10　旅马与行装</option>
+   <option value="557">00:19　腾跃与疾驰</option>
+   <option value="830">00:28　海岸机关</option>
+   <option value="1008">00:34　行脚僧与守卫</option>
+   <option value="1177">00:39　食星者</option>
+   <option value="1459">00:49　失冠的摄政王</option>
+   <option value="1698">00:57　地下的铸钟人</option>
+   <option value="2007">01:07　归航钟</option>
+  </select>
+  <button id="close" aria-label="关闭短片">关闭　×</button>
+ </div>
+ <video controls playsinline preload="none" poster="cloak.png" src="rain-coast.mp4"></video>
+ <p>合版实机画面，模拟输入，含定点与跟拍镜头。逐帧采集，无声。</p>
+</dialog>
+<script src="catalog.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

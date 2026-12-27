@@ -287,10 +287,33 @@ def build_wardens(m):
     for index in range(4):
         armour(40+11*index,index)
     listener()
+    # The bell founder wears a separate fluted mantle and a brass casting cage.
+    # Reuse the articulated hammer rig, with its own hammer head and faceplate.
+    base = 108
+    armour(base,1)
+    profile(base,[(-.305,.39,.29),(-.276,.402,.316),(-.04,.331,.257),
+                  (.057,.326,.226)],'862e21',12)
+    profile(base,[(-.31,.39,.295),(-.27,.409,.322)],gold,12)
+    profile(base,[(.432,.482,.282),(.515,.535,.315),(.722,.348,.245)],'794339',12)
+    profile(base,[(.47,.52,.313),(.515,.55,.325)],brass,12)
+    profile(base+1,[(.018,.282,.245),(.062,.283,.24),(.276,.207,.184),
+                    (.335,.103,.098)],'945435',12)
+    profile(base+1,[(.307,.148,.143),(.361,.145,.14)],gold,10)
+    for k in range(9):
+        u=tau*k/9.
+        x,z=sin(u),cos(u)
+        bar(base+1,(.302*x,.034,.247*z),(.175*x,.44+.115*(k%2),.16*z),.022,gold,5)
+        bar(base,(.36*x,.643,.266*z),(.55*x,.47,.332*z),.016,brass,5)
+    for side in (-1,1):
+        bar(base+1,(side*.154,-.113,.161),(side*.051,-.046,.224),.031,hot)
+        bar(base,(side*.42,.48,-.126),(side*.58,.792,-.14),.049,brass,6)
+        bar(base,(side*.58,.792,-.14),(side*.50,.875,-.14),.036,gold,6)
+        bar(base+9,(side*.12,0,1.16),(side*.24,0,1.16),.19,brass,9)
+        bar(base+9,(side*.227,0,1.16),(side*.25,0,1.16),.165,hot,9)
 
 
 def pose_wardens(data, g):
-    """Write the four 11-joint guards and a 12-joint listener to the GPU palette."""
+    """Write the guards, listener and optional bell founder to the GPU palette."""
     import numpy as np
     from math import sin, cos, tau, atan2, acos, hypot
 
@@ -315,15 +338,17 @@ def pose_wardens(data, g):
         if n is None:
             continue
         guide = n is g.guide
+        smith = not guide and i==4
         if guide:
             i = 4
-        base = 40+11*i
+        if smith:i=1
+        base = 108 if smith else 40+11*i
         act, f = n.action, n.phase01
         if act == 'dead' and f >= 1.:
             continue
         fall = ease(f/.78) if act == 'dead' else 0.
         vanish = ease((f-.71)/.29) if act == 'dead' else 0.
-        scale = _WARDEN_HEIGHTS[i]/1.90
+        scale = (2.42 if smith else _WARDEN_HEIGHTS[i])/1.90
         root = ry(n.heading)*(scale*(1.-vanish))
         ground = np.array((n.x,n.y,n.z))
 

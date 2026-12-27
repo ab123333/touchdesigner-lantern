@@ -1,0 +1,588 @@
+{
+  "application": 1245620,
+  "depth": "ReferenceDepthEstimator",
+  "regions": "ReferenceSegmenter",
+  "guide": "ReferenceBeltGuide",
+  "views": {
+    "7": {
+      "id": 7,
+      "sha256": "961b2f391b43b15e7fb3cf5d65c06625d8413cce05fd68ec0e71be7178703194",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 72882,
+      "matched_sites": 52525,
+      "bands": [
+        {
+          "rgb": [
+            117.0,
+            121.0,
+            141.0
+          ],
+          "inverse": 0.0,
+          "coverage": [
+            0.9051,
+            0.0,
+            0.0103,
+            0.0845,
+            0.0
+          ],
+          "points": 22093
+        },
+        {
+          "rgb": [
+            130.0,
+            137.0,
+            157.0
+          ],
+          "inverse": 0.1029,
+          "coverage": [
+            0.4225,
+            0.0,
+            0.3816,
+            0.1959,
+            0.0
+          ],
+          "points": 19008
+        },
+        {
+          "rgb": [
+            59.0,
+            59.0,
+            63.0
+          ],
+          "inverse": 0.3133,
+          "coverage": [
+            0.0,
+            0.0,
+            0.9994,
+            0.0006,
+            0.0
+          ],
+          "points": 13563
+        }
+      ],
+      "features": [
+        {
+          "width_depth_height": [
+            9,
+            6.1,
+            3.5
+          ],
+          "yaw": 25,
+          "inclination": 22,
+          "inverse": [
+            0.2651,
+            0.696,
+            0.9258
+          ],
+          "value": 0.24567,
+          "edges": 0.05348,
+          "variation": 0.02823,
+          "sample_size": 5000
+        },
+        {
+          "width_depth_height": [
+            106,
+            9,
+            41
+          ],
+          "yaw": -29,
+          "inclination": 14,
+          "inverse": [
+            0.0396,
+            0.1099,
+            0.1551
+          ],
+          "value": 0.52653,
+          "edges": 0.0477,
+          "variation": 0.03744,
+          "sample_size": 5800
+        },
+        {
+          "width_depth_height": [
+            182,
+            114,
+            162
+          ],
+          "yaw": 16,
+          "inclination": 10,
+          "inverse": [
+            0.0,
+            0.0158,
+            0.0436
+          ],
+          "value": 0.6032,
+          "edges": 0.0254,
+          "variation": 0.01544,
+          "sample_size": 5913
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "sha256": "e0b2316ddabbb697af0a2663365a6b348ffcdb0e6b2bfd523753fffd907025e2",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 82855,
+      "matched_sites": 63481,
+      "bands": [
+        {
+          "rgb": [
+            97.0,
+            120.0,
+            106.0
+          ],
+          "inverse": 0.0,
+          "coverage": [
+            0.6135,
+            0.0024,
+            0.0,
+            0.384,
+            0.0
+          ],
+          "points": 24226
+        },
+        {
+          "rgb": [
+            55.0,
+            69.0,
+            56.0
+          ],
+          "inverse": 0.2816,
+          "coverage": [
+            0.0672,
+            0.1643,
+            0.0,
+            0.7685,
+            0.0
+          ],
+          "points": 26154
+        },
+        {
+          "rgb": [
+            47.0,
+            58.0,
+            47.0
+          ],
+          "inverse": 0.4382,
+          "coverage": [
+            0.0,
+            0.0069,
+            0.0,
+            0.9931,
+            0.0
+          ],
+          "points": 15288
+        }
+      ],
+      "features": [
+        {
+          "width_depth_height": [
+            16,
+            5.8,
+            17
+          ],
+          "yaw": -15,
+          "inclination": -10,
+          "inverse": [
+            0.1982,
+            0.4163,
+            0.4772
+          ],
+          "value": 0.22577,
+          "edges": 0.0881,
+          "variation": 0.0432,
+          "sample_size": 5964
+        },
+        {
+          "width_depth_height": [
+            6.5,
+            7.7,
+            30
+          ],
+          "yaw": 21,
+          "inclination": -16,
+          "inverse": [
+            0.0,
+            0.418,
+            0.5015
+          ],
+          "value": 0.2734,
+          "edges": 0.11177,
+          "variation": 0.05788,
+          "sample_size": 7812
+        },
+        {
+          "width_depth_height": [
+            21,
+            21,
+            44
+          ],
+          "yaw": -13,
+          "inclination": -24,
+          "inverse": [
+            0.0,
+            0.2413,
+            0.271
+          ],
+          "value": 0.33928,
+          "edges": 0.10848,
+          "variation": 0.06462,
+          "sample_size": 5353
+        }
+      ]
+    },
+    "1": {
+      "id": 1,
+      "sha256": "69c3db5456b357c14e5d707f0daee158fc5fa1752af856d7e9f291ade8ac2134",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 79995,
+      "matched_sites": 51527,
+      "bands": [
+        {
+          "rgb": [
+            119.0,
+            96.0,
+            96.0
+          ],
+          "inverse": 0.0398,
+          "coverage": [
+            0.548,
+            0.0,
+            0.1946,
+            0.2574,
+            0.0
+          ],
+          "points": 18930
+        },
+        {
+          "rgb": [
+            55.0,
+            60.0,
+            65.0
+          ],
+          "inverse": 0.2767,
+          "coverage": [
+            0.1822,
+            0.1315,
+            0.5692,
+            0.0409,
+            0.0761
+          ],
+          "points": 19033
+        },
+        {
+          "rgb": [
+            39.0,
+            41.0,
+            47.0
+          ],
+          "inverse": 0.5097,
+          "coverage": [
+            0.0,
+            0.0,
+            0.9407,
+            0.0405,
+            0.0187
+          ],
+          "points": 15819
+        }
+      ],
+      "features": [
+        {
+          "width_depth_height": [
+            39,
+            21,
+            12
+          ],
+          "yaw": -28,
+          "inclination": 17,
+          "inverse": [
+            0.0966,
+            0.3623,
+            0.4506
+          ],
+          "value": 0.27841,
+          "edges": 0.04041,
+          "variation": 0.02601,
+          "sample_size": 9486
+        },
+        {
+          "width_depth_height": [
+            13,
+            8,
+            24
+          ],
+          "yaw": 19,
+          "inclination": 19,
+          "inverse": [
+            0.4056,
+            0.5189,
+            0.6829
+          ],
+          "value": 0.13548,
+          "edges": 0.04484,
+          "variation": 0.0218,
+          "sample_size": 8250
+        },
+        {
+          "width_depth_height": [
+            169,
+            11,
+            50
+          ],
+          "yaw": 39,
+          "inclination": -8,
+          "inverse": [
+            0.0,
+            0.0307,
+            0.0542
+          ],
+          "value": 0.5002,
+          "edges": 0.03456,
+          "variation": 0.02646,
+          "sample_size": 7471
+        }
+      ]
+    },
+    "0": {
+      "id": 0,
+      "sha256": "a36496ede706be315339f1ab0d4aacbb7269ec29870fbc9902af0d36ed06ee42",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 54895,
+      "matched_sites": 30191,
+      "bands": [
+        {
+          "rgb": [
+            106.0,
+            113.0,
+            86.0
+          ],
+          "inverse": 0.0,
+          "coverage": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "points": 5531
+        },
+        {
+          "rgb": [
+            121.0,
+            134.0,
+            100.0
+          ],
+          "inverse": 0.0555,
+          "coverage": [
+            0.6776,
+            0.0006,
+            0.1333,
+            0.1884,
+            0.0
+          ],
+          "points": 15524
+        },
+        {
+          "rgb": [
+            41.0,
+            56.0,
+            57.0
+          ],
+          "inverse": 0.2602,
+          "coverage": [
+            0.0029,
+            0.0,
+            0.963,
+            0.034,
+            0.0
+          ],
+          "points": 10424
+        }
+      ],
+      "features": [
+        {
+          "width_depth_height": [
+            71,
+            34,
+            29
+          ],
+          "yaw": 23,
+          "inclination": 11,
+          "inverse": [
+            0.0,
+            0.0536,
+            0.0994
+          ],
+          "value": 0.47751,
+          "edges": 0.06006,
+          "variation": 0.03743,
+          "sample_size": 1989
+        },
+        {
+          "width_depth_height": [
+            94,
+            10,
+            23
+          ],
+          "yaw": -12,
+          "inclination": 9,
+          "inverse": [
+            0.0119,
+            0.0741,
+            0.1072
+          ],
+          "value": 0.42526,
+          "edges": 0.06281,
+          "variation": 0.03066,
+          "sample_size": 2350
+        },
+        {
+          "width_depth_height": [
+            33,
+            14,
+            16
+          ],
+          "yaw": -25,
+          "inclination": 17,
+          "inverse": [
+            0.1476,
+            0.2207,
+            0.2795
+          ],
+          "value": 0.27398,
+          "edges": 0.0374,
+          "variation": 0.0286,
+          "sample_size": 7854
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "sha256": "f7a60e1929c9d4ecca2057e193c3b0f75cfb3eb2c3e580fb2331785f11a25b88",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 45385,
+      "matched_sites": 31500,
+      "bands": [
+        {
+          "rgb": [
+            114.0,
+            103.0,
+            93.0
+          ],
+          "inverse": 0.1282,
+          "coverage": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "points": 10828
+        },
+        {
+          "rgb": [
+            96.0,
+            87.0,
+            84.0
+          ],
+          "inverse": 0.1675,
+          "coverage": [
+            0.0,
+            0.978,
+            0.0,
+            0.0,
+            0.022
+          ],
+          "points": 8473
+        },
+        {
+          "rgb": [
+            91.0,
+            82.0,
+            75.0
+          ],
+          "inverse": 0.1793,
+          "coverage": [
+            0.0,
+            0.4587,
+            0.0,
+            0.0,
+            0.5413
+          ],
+          "points": 13775
+        }
+      ],
+      "features": [
+        {
+          "width_depth_height": [
+            4.1,
+            3,
+            12
+          ],
+          "yaw": -17,
+          "inclination": -16,
+          "inverse": [
+            0.0624,
+            0.259,
+            0.3038
+          ],
+          "value": 0.2153,
+          "edges": 0.11479,
+          "variation": 0.06771,
+          "sample_size": 3516
+        },
+        {
+          "width_depth_height": [
+            8.4,
+            9,
+            18
+          ],
+          "yaw": 21,
+          "inclination": -16,
+          "inverse": [
+            0.0659,
+            0.1635,
+            0.2209
+          ],
+          "value": 0.39857,
+          "edges": 0.09303,
+          "variation": 0.04693,
+          "sample_size": 11473
+        },
+        {
+          "width_depth_height": [
+            7,
+            9,
+            1.5
+          ],
+          "yaw": 22,
+          "inclination": 29,
+          "inverse": [
+            0.6831,
+            0.8927,
+            1.0
+          ],
+          "value": 0.12274,
+          "edges": 0.05329,
+          "variation": 0.02602,
+          "sample_size": 3817
+        }
+      ]
+    }
+  }
+}

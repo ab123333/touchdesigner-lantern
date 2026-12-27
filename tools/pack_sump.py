@@ -46,6 +46,9 @@ def lifecycle(life):
         if i==12:
             return 77""")
     life = change(life, "for k in '1234'", "for k in '12345'")
+    # The old book equated its three stamps with the entire adventure. Only
+    # Homebell can announce the ending, once both excursions have also lit up.
+    life = change(life, 'self.reward(18 if self.clears != 7 else 19)', 'self.reward(18)')
     shortcut = "            if self.island.fair.mode == 0 and ('4' in edges or 'race_sticks' in edges):"
     life = change(life, shortcut, """            if self.island.fair.mode == 0 and '5' in edges:
                 self.enter_sump()
@@ -61,12 +64,15 @@ def lifecycle(life):
     life = change(life, '''    if _campaign is not None and not _campaign.race.consume_frame(frame):
         _campaign.frame()''', '''    if _campaign is not None:
         modal = _campaign.music_menu.poll(_campaign)
+        if modal and _campaign.in_sump:_campaign.site.hold()
         if _campaign.race.running and _campaign.race.router.host is not None:
             _campaign.race.router.host.music_menu = modal
         if not _campaign.race.consume_frame(frame) and not modal:
             _campaign.frame()
-        _campaign.update_music()''')
+        _campaign.update_music()
+        _campaign.journey.tick(_campaign,time.monotonic())''')
     return '\n'.join([life, source(SUMP / 'mouse.py'), source(SUMP / 'music.py'),
+                      source(SUMP / 'homebell.py'), source(SUMP / 'restore.py'),
                       source(ROOT / 'src/tdmotion/sump_snap.py'), source(SUMP / 'stage.py')])
 
 
@@ -108,23 +114,75 @@ def assemble(folder, name):
     host = change(read('ct5_host'), '        if not focused:return False,0,False',
                   "        if not focused:return False,0,False\n"
                   "        if getattr(self,'music_menu',False):return True,0,False")
+    host = change(host,'KEYS=(87,83,65,68,32,81,69,66,67,82,72,77,86,70,80,36)',
+                  'KEYS=(87,83,65,68,32,81,69,66,67,82,72,77,86,70,80,36,16,9)')
+    host = change(host,'~self.inputs & 0xff00','~self.inputs & 0x3ff00')
+    host = change(host,'        if now-self.last_frame>(15 if self.frame else 100):',"""        if struct.unpack_from('<I',self.control,104)[0]==0x50525331:
+            race=struct.unpack_from('<14I',self.control,108)
+            self.status.update(zip(('duel','rank','arcs','passes','charge','draft','boost',
+                                    'perfect','finish','reach','right','chain','red','blue'),race))
+        if now-self.last_frame>(15 if self.frame else 100):""")
+    # The coast often publishes at the same cadence as TD. Let it finish a
+    # pending write, while other callers (including CT5) keep polling.
+    host = change(host, '    def image(self):', '    def image(self, wait_ms=0):')
+    host = change(host, '_wait(self.mx,0)', '_wait(self.mx,wait_ms)')
     compile(host, 'ct5_host', 'exec')
     dat('ct5_host', host)
+    # These optional assists belong only to the combined releases. Preserve the
+    # independent previews and their control thresholds.
+    attic = change(read('folk_callbacks'),
+                   '        return abs(x-a) <= (41. if self.attic else 56.) and abs(y-b) <= 39.',
+                   '''        if self.attic and getattr(self, 'bell', False):
+            return abs(x-a) <= 44. and abs(y-b) <= 51.
+        return abs(x-a) <= (41. if self.attic else 56.) and abs(y-b) <= 39.''')
+    dragon = change(read('night_callbacks'), '(.135 if self.near else .11)',
+                    '((.169 if self.near else .142) if getattr(self,"wick",False) else (.135 if self.near else .11))')
+    dragon = change(dragon,'max(-.58*dt, min(drift*dt, goal-self._flight))',
+                    'max((-.21 if getattr(self,"wick",False) and grip else -.58)*dt, min(drift*dt, goal-self._flight))')
+    for key, text in (('folk_callbacks',attic),('night_callbacks',dragon)):
+        compile(text,key,'exec')
+        dat(key,text)
     mesh = '\n'.join(source(p) for p in
                      (ROOT / 'src/tdmotion/sump.py', SUMP / 'props.py', SUMP / 'wardens.py',
-                      SUMP / 'night.py', SUMP / 'mesh.py'))
+                      SUMP / 'night.py', SUMP / 'foundry.py', SUMP / 'masonry.py', SUMP / 'mesh.py',
+                      SUMP / 'marches.py', SUMP / 'highland.py', SUMP / 'court.py', SUMP / 'tidehall.py', SUMP / 'duels.py', SUMP / 'pilgrimage.py', SUMP / 'court_pose.py', SUMP / 'vow_pose.py', SUMP / 'portrait.py'))
     for key, text in [('book_lifecycle', life), ('chapter_keys', keys), ('sump_mesh', mesh)]:
         compile(text, key, 'exec')
 
     # Insert after uFestival's declaration, with paint order race / well / hero.
     island = change(read('island_pixel'), 'void main(){',
-                    source(SUMP / 'gate.glsl') + '\nvoid main(){')
+                    source(SUMP / 'gate.glsl') + source(SUMP / 'return_lamps.glsl') + '\nvoid main(){')
     island = change(island, '    ct5Pit(w);\n    traveller(w);',
-                    '    ct5Pit(w);\n    sumpGate(w);\n    traveller(w);')
+                    '    ct5Pit(w);\n    sumpGate(w);\n    harbourLights(w);\n    homeFerry(w);\n    traveller(w);')
+    write('island_scene.parm',change(source(g/'island_scene.parm'),'vec5name 67108864 uFlying',
+          'vec5name 67108864 uFlying\nvec6name 67108864 uHarbour'))
+    journey = source(SUMP / 'homebell.glsl')
+    chapter = change(read('chapter_pixel'),'void main(){',
+                     '#define HOME_MAP\n'+journey+'\nvoid main(){')
+    chapter = change(chapter,'    // One fine paper grain',
+                     '    if(uTurn.x>=.999)c=homeRibbon(c,p);\n    // One fine paper grain')
+    dat('chapter_pixel',chapter)
+    write('chapter_turn.parm',change(source(g/'chapter_turn.parm'),
+          'tops 67108864 /project1/knight_game/fair_art',
+          'tops 67108864 "/project1/knight_game/fair_art /project1/knight_game/homebell_type"\n'
+          'vec9name 67108864 uKeepsakes\nvec9valuey 67108864 -1\nvec10name 67108864 uHeirloom'))
+    node('homebell_type','TOP:moviefilein',1210,270)
+    write('homebell_type.parm','?\nfile 67108864 assets/sump/homebell.png\n?\n')
+    dat('route_race_pixel',journey+'''
+out vec4 fragColor;
+void main(){
+    vec2 uv=vUV.st;
+    vec3 c=texture(sTD2DInputs[0],uv).rgb;
+    fragColor=TDOutputSwizzle(vec4(homeRibbon(c,vec2(uv.x,1.-uv.y)*vec2(1280.,720.)),1.));
+}''',2140,10)
+    node('route_race','TOP:glsl',2110,315,('ct5_video','homebell_type'))
+    write('route_race.parm','?\npixeldat 67108864 route_race_pixel\n'
+          'vec0name 67108864 uKeepsakes\nvec0valuey 67108864 -1\n?\n')
     keyboard = change(source(g / 'keyboard.parm'), 'n o 4"', 'n o 4 5 k f space g h u y"')
     switch = change(source(g / 'ct5_switch.n'), '2 \tct5_crossing\n',
                     '2 \tct5_crossing\n3 \tsump_scene\n')
-    pixel = change(source(SUMP / 'scene.frag'), '// HUD', source(SUMP / 'hud.glsl'))
+    switch = change(switch,'1 \tct5_video\n','1 \troute_race\n')
+    pixel = source(SUMP / 'court.frag')
     vert = source(SUMP / 'material.vert')
     frag = source(SUMP / 'material.frag')
 
@@ -149,12 +207,13 @@ def assemble(folder, name):
         dat('art_' + digest[:12], base64.b64encode(raw).decode('ascii'), x, 1030)
 
     node('sump_type', 'TOP:moviefilein', 2900, 1550)
-    for i, (key, asset) in enumerate((('island_type', 'island'), ('sump_type', 'night_type'))):
+    for i, (key, asset) in enumerate((('island_type', 'island'), ('sump_type', 'court_type'))):
         path = 'assets/sump/' + asset + '.png'
         embed_asset(path, -1600 + i * 150)
         write(key + '.parm', f'?\nfile 67108864 {path}\n?\n')
     embed_asset(MUSIC, -1300)
     embed_asset('assets/sump/music_panel.png', -1150)
+    embed_asset('assets/sump/homebell.png', -1000)
     dat('art_index', '\n'.join(path + ' ' + digest for path, digest in index.items()))
 
     node('sump_bgm', 'CHOP:audiofilein', 2900, 1390)

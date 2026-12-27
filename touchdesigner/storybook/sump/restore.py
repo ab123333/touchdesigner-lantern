@@ -1,0 +1,111 @@
+"""Rebuild the two large coast payloads on first use after a Git LFS checkout."""
+
+
+def prepare_court(home, verify=False):
+    """Restore only catalogued volumes. Never overwrite a hand-built payload."""
+    import hashlib
+    import json
+    import os
+    from pathlib import Path
+    import tempfile
+
+    home = Path(home).resolve()
+    volumes = home / 'Volumes'
+    if not volumes.exists():
+        return  # Direct offline UE build or older checkout with loose assets.
+    targets = (
+        ('world', home / 'Kingdom.site'),
+        ('textures', home / 'Windows/Cairn/Content/Paks/Cairn-Windows.ucas'),
+    )
+    state = home.parent / '.runtime' / 'coast_cache'
+    state.mkdir(exist_ok=True, parents=True)
+
+    def sha(path):
+        digest = hashlib.sha256()
+        with path.open('rb') as file:
+            for block in iter(lambda: file.read(2*1024*1024), b''):
+                digest.update(block)
+        return digest.hexdigest()
+
+    def stamp(path):
+        if not path.is_file():
+            return None
+        stat = path.stat()
+        return [stat.st_size, stat.st_mtime_ns]
+
+    def remember(marker, target, digest):
+        temp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=state, delete=False, mode='w', encoding='ascii') as stream:
+                temp = Path(stream.name)
+                json.dump([digest, stamp(target)], stream)
+            os.replace(temp, marker)
+        finally:
+            if temp is not None:
+                temp.unlink(missing_ok=True)
+
+    for key, target in targets:
+        pieces = volumes / key
+        index = json.loads((pieces / 'index.json').read_text(encoding='utf-8-sig'))
+        expected = index['sha256']
+        if (target.resolve() != target or not 0 < len(index['pieces']) < 512 or
+                not 0 < index['bytes'] < 4*1024**3 or len(expected) != 64):
+            raise ValueError('Invalid coast catalogue for '+key)
+        marker = state / (key+'.json')
+        try:
+            memo = json.loads(marker.read_text(encoding='ascii'))
+        except (OSError, ValueError):
+            memo = None
+        existing = stamp(target)
+        if existing and existing[0] == index['bytes']:
+            if not verify and memo == [expected, existing]:
+                continue
+            if sha(target) == expected:
+                remember(marker, target, expected)
+                continue
+        if existing:
+            # Only replace a prior, unmodified, auto-restored version or a
+            # Git LFS pointer. A developer may have compiled their own file.
+            with target.open('rb') as stream:
+                pointer = stream.read(64).startswith(b'version https://git-lfs.github.com/spec/v1')
+            if not pointer and not (isinstance(memo, list) and len(memo) == 2 and
+                                    memo[1] == existing and sha(target) == memo[0]):
+                raise FileExistsError('Keep the local build safe. Move it before restoring '+str(target))
+
+        digest = hashlib.sha256()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=target.parent, prefix='.coast-', suffix='.tmp', delete=False) as stream:
+                temp = Path(stream.name)
+                for i, entry in enumerate(index['pieces']):
+                    piece = pieces / ('%03d.cairn' % i)
+                    if not (0 < entry['raw'] <= 24*1024**2 and
+                            0 < entry['bytes'] <= 26*1024**2 and
+                            piece.is_file() and piece.stat().st_size == entry['bytes']):
+                        raise ValueError('Missing or incomplete coast volume. Check Git LFS for '+str(piece))
+                    data = piece.read_bytes()
+                    if hashlib.sha256(data).hexdigest() != entry['sha256']:
+                        raise ValueError('Damaged coast volume '+str(piece))
+                    if key == 'world':
+                        import lzma
+                        reader = lzma.LZMADecompressor(memlimit=64*1024**2)
+                        data = reader.decompress(data, max_length=entry['raw']+1)
+                        if not reader.eof or reader.unused_data:
+                            raise ValueError('Unexpected data in '+str(piece))
+                    if len(data) != entry['raw']:
+                        raise ValueError('Incorrect size for '+str(piece))
+                    digest.update(data)
+                    stream.write(data)
+                    del data
+                if stream.tell() != index['bytes'] or digest.hexdigest() != expected:
+                    raise ValueError('Coast content check failed for '+key)
+            if stamp(target) != existing:
+                if not target.is_file() or sha(target) != expected:
+                    raise RuntimeError('File changed during startup '+str(target))
+            else:
+                os.replace(temp, target)
+            remember(marker, target, expected)
+        finally:
+            if temp is not None:
+                temp.unlink(missing_ok=True)

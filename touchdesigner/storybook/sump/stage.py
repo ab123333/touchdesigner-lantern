@@ -1,72 +1,175 @@
-"""Bind the optional test site to the campaign's input and presentation."""
+"""The controller owns the combat clock and streams the current pose to Cairn."""
+import mmap
+import struct
+from pathlib import Path
+import numpy as np
+
+
+# Timed pulses use the controller's existing motor scheduler. Its stop
+# report and priority handling also apply to photo mode and chapter exit.
+COAST_RUMBLE={
+    # Left motor for low impulses, right for the fine tension of a chain.
+    'vow_wing': (3, ((16,53,26),(0,0,43),(17,71,35),(46,107,33))),
+    'vow_sky':  (3, ((8,65,49),(0,0,32),(11,43,39),(0,0,16),(9,27,23))),
+    'vow_kiln': (3, ((49,12,57),(0,0,28),(83,9,64),(42,13,45))),
+    'vow_now':  (4, ((2,127,22),(0,0,39),(1,156,24))),
+    'vow_echo': (5, ((116,179,39),(0,0,33),(24,122,45),(0,0,53),(6,66,63))),
+    'vow_cut':  (2, ((6,94,21),(15,24,26))),
+    'vow_rock': (2, ((82,15,42),(14,48,21))),
+    'vow_hot':  (2, ((41,23,36),(73,34,37),(69,9,47))),
+    'vow_wave': (2, ((44,0,34),(28,0,35))),
+    'vow_burn': (4, ((152,87,37),(84,14,31),(0,0,35),(53,23,26))),
+}
+if 'PATTERNS' in globals():PATTERNS.update(COAST_RUMBLE)
+
+
 class SumpRenderer:
     def __init__(self,g):
         import td
-        def ensure(owner,kind,name,x,y):
-            item=owner.op(name)
-            if item is None:
-                item=owner.create(kind,name)
-                item.nodeX,item.nodeY=x,y
-            return item
-        mesh=g.op('sump_mesh')
-        self.runtime=mesh.module
-        self.rig=ensure(g,td.scriptTOP,'sump_rig',3370,2350)
-        self.rig.par.callbacks=g.op('palette_callbacks')
+        self.runtime=g.op('sump_mesh').module
+        self.host_class=g.op('ct5_host').module.RaceHost
+        def top(name,x,y):
+            op=g.op(name)
+            if op is None:
+                op=g.create(td.scriptTOP,name)
+                op.nodeX,op.nodeY=x,y
+            op.par.callbacks=g.op('palette_callbacks')
+            return op
+        self.rig=top('sump_rig',3370,2350)
         self.rig.par.format='rgba32float'
-        self.skin=g.op('bones_parade')
-        geos=[]
-        for j,name in enumerate(('hall','traveller')):
-            mat=ensure(g,td.glslMAT,'sump_mat_'+name,3130+220*j,2170)
-            mat.par.vdat=g.op('sump_cat_vert' if j else 'sump_vert')
-            mat.par.pdat=g.op('sump_frag')
-            mat.par.cullface='neither'
-            mat.par.sampler0name='uRig'
-            mat.par.sampler0top=self.rig
-            mat.par.sampler1name='uBones'
-            mat.par.sampler1top=self.skin
-            geo=ensure(g,td.geometryCOMP,'sump_'+name,3130+220*j,2010)
-            if geo.op('torus1'):geo.op('torus1').destroy()
-            if j:
-                shape=ensure(geo,td.selectSOP,'cat',0,0)
-                shape.par.sops=g.op('actor_school/bookbinder')
-            else:
-                shape=ensure(geo,td.scriptSOP,'layout',0,0)
-                shape.par.callbacks=mesh
-            shape.render=shape.display=True
-            geo.par.material=mat
-            geos.append(geo.path)
-        self.render=ensure(g,td.renderTOP,'sump_depth',3130,1830)
-        self.render.par.camera=g.op('lantern_camera')
-        self.render.par.geometry=' '.join(geos)
-        self.render.par.resolutionw=1280
-        self.render.par.resolutionh=720
-        self.render.par.antialias='aa4'
-        self.render.par.format='rgba16float'
-        self.render.par.resmult='off'
+        self.render=top('court_image',3370,2170)
+        self.render.store('palette',np.zeros((1,1,4),dtype='uint8'))
+        self.render.cook(force=True)
         g.op('sump_scene').par.tops=self.render.path+' '+self.rig.path
+        self.host=self.pose=self.previous=None
+        self.error=''
+        self.started=self.visible=.0
+        self.seq=self.seen=0
+        self.ready=False
+        self.last_packet=None
+        self.install=None
+        self.opening=False
+
+    def start(self):
+        self.close()
+        self.error=''
+        self.started=time.monotonic()
+        self.visible=.0
+        self.seq=self.seen=0
+        self.ready=False
+        home=Path(project.folder)/'Court'
+        if not (home/'Volumes').exists():
+            self.launch(home)
+            return
+        # Cold checkouts need a one-time lossless unpack. Only file I/O is
+        # allowed on the worker. UE, TOPs and the campaign stay on TD's thread.
+        import threading
+        self.opening=True
+        if self.install is None:
+            errors=[]
+            def unpack():
+                try:prepare_court(home)
+                except Exception as exc:errors.append(exc)
+            worker=threading.Thread(target=unpack,daemon=True,name='Coast volumes')
+            self.install=(worker,errors,home)
+            worker.start()
+        self.poll_install()
+
+    def poll_install(self):
+        if not getattr(self,'opening',False):return
+        worker,errors,home=self.install
+        if worker.is_alive():return
+        self.install=None
+        self.opening=False
+        if errors:
+            self.failure(errors[0])
+            return
+        self.launch(home)
+
+    def launch(self,home):
+        try:
+            exe=home/'Windows/Cairn/Binaries/Win64/Cairn-Win64-Shipping.exe'
+            site=home/'Kingdom.site'
+            for file,min_size in ((exe,50000000),(site,10000000),
+                                  (home/'Region.npz',100000),(home/'World.stands',10000),
+                                  (home/'World.clumps',1000000)):
+                if not file.is_file() or file.stat().st_size<min_size:
+                    raise FileNotFoundError(str(file)+' missing or incomplete. Check Git LFS.')
+            host=self.host=self.host_class()
+            host.previous=self.previous
+            self.pose=mmap.mmap(-1,16+640*48,tagname='CairnPose_'+host.tag)
+            if not host.start(exe,extra=['-NoSound','-d3d11','-CourtSite='+str(site)]):
+                raise RuntimeError(host.fail)
+        except Exception as exc:
+            self.failure(exc)
+
+    def failure(self,exc):
+        self.error=str(exc) or 'Cairn exited'
+        print('Ashen Court:',self.error)
+        self.close()
+
+    def close(self):
+        self.opening=False
+        self.ready=False
+        if self.host is not None:
+            if self.host.process is not None:self.previous=self.host.process
+            self.host.close()
+            self.host=None
+        if self.pose is not None:
+            self.pose.close()
+            self.pose=None
+        self.last_packet=None
+        self.render.store('palette',np.zeros((1,1,4),dtype='uint8'))
+
+    def submit(self,packet):
+        # Mark a write with an odd counter. UE ignores partial matrix arrays.
+        self.seq=(self.seq+2)&0xfffffffe or 2
+        struct.pack_into('<I',self.pose,0,self.seq-1)
+        self.pose[16:]=packet.tobytes()
+        struct.pack_into('<I',self.pose,0,self.seq)
+
+    def receive(self):
+        h=self.host
+        h.tick((True,0,False))
+        if not h.active:raise RuntimeError(h.fail or 'Cairn window closed')
+        # Two 60 Hz clocks can line up while UE is copying a frame. A short
+        # lock budget avoids skipping a whole series of those frames. On a
+        # timeout the host keeps the last complete image without recooking.
+        img=h.image(wait_ms=3)
+        if h.frame>self.seen and img is not None:
+            self.seen=h.frame
+            if h.frame>=7 and h.status.get('phase')==2:
+                self.render.store('palette',img)
+                self.render.cook(force=True)
+                if not self.ready:self.visible=time.monotonic()
+                self.ready=True
+
+    def hold(self):
+        self.poll_install()
+        # F2 and the inactive game switch pause simulation without orphaning UE.
+        if self.host is not None:
+            try:self.receive()
+            except Exception as exc:self.failure(exc)
 
     def draw(self,s):
-        climb=s.motion and s.motion[0]=='climb'
-        stride=s.clock*9. if climb else s.travel*4.
-        run=.8 if climb else min(1.,s.speed/4.5)
-        air=float(not s.grounded and not s.motion)
-        action=.86 if climb else .25 if s.prompt else 0.
-        tuck=math.sin(math.pi*s.phase01) if s.action=='dodge' else 0.
-        drive=math.sin(math.pi*s.phase01) if s.action in ('heavy','light') else 0.
-        points=pose(((s.clock,stride,run,1.),(air,max(0.,s.vy/6.2),0.,run*.065+drive*.14),
-                     (.12,tuck*.8,0.,0.),(36.,-117. if climb else -71.,action,0.),
-                     (-1.,0.,0.,0.),(1.,float(s.won),0.,s.flash),(1.,tuck,run,0.)))
-        data=self.runtime.transforms(s,points)
+        self.poll_install()
+        data=self.runtime.court_palette(s)
+        now=time.monotonic()
+        if self.host is not None:
+            try:
+                self.submit(data)
+                self.receive()
+            except Exception as exc:self.failure(exc)
+        data[534,0]=self.ready,bool(self.error),now-self.started,max(0.,now-self.visible) if self.ready else 0.
         self.rig.store('palette',data)
         self.rig.cook(force=True)
-        self.skin.store('palette',points)
-        self.skin.cook(force=True)
-        self.render.cook(force=True)
+        self.last_packet=data
 
 
 class SumpCampaign(UnifiedCampaign):
     def __init__(self,game):
         super().__init__(game)
+        self.journey=Homebell(project.folder,self.island.clears)
         self.site=SumpRenderer(game)
         self.mouse=SumpMouse(game)
         self.snap=SnapDetector()
@@ -104,26 +207,55 @@ class SumpCampaign(UnifiedCampaign):
         if abs(self.music_mix.par.gain.eval()-gain)>1e-7:
             self.music_mix.par.gain=gain
 
+    def load_coast(self,resume=True):
+        folder=Path(project.folder)
+        try:
+            result=self.site.runtime.Pilgrimage(folder/'Court/Region.npz',
+                                    folder/'.runtime/rain_coast.json',resume=resume)
+        except Exception as exc:
+            # Keep the menu, retry key and error overlay available even
+            # when only a .toe (or a Git LFS pointer) was copied.
+            self.site.failure(exc)
+            if self.level is None:
+                self.level=self.site.runtime.AshenCourt()
+            return False
+        self.level=result
+        return True
+
     def enter_sump(self):
         self.mouse.release()
         self.snap.reset()
         self.in_sump=True
-        if self.level is None or self.level.won:
-            self.level=self.site.runtime.NightSump()
+        self.photo_clutch=False
+        self.restart_held=0.
+        ok=True
+        if not getattr(self.level,'coast_live',False) or self.level.won:
+            ok=self.load_coast()
+        self.level.relics=self.journey.mask
         self.level.held={'use','accept','menu'}
         self.level.map_open=False
         self.level.mouse_active=False
         self.hand_armed=False
         self.held=set()
+        if ok:self.site.start()
         self.site.draw(self.level)
         self.game.op('ct5_switch').par.index=3
 
+    def save_coast(self):
+        if getattr(self.level,'coast_live',False):
+            self.level.write_progress()
+
     def stop_music(self):
+        if self.in_sump:self.save_coast()
         self.music_out.par.active=False
         self.music.par.play=False
         self.music_menu.save()
+        self.journey.save(time.monotonic(),True)
 
     def leave_sump(self):
+        if self.level is not None:self.level.portrait=None
+        self.save_coast()
+        self.site.close()
         self.mouse.release()
         self.snap.reset()
         self.in_sump=False
@@ -132,6 +264,7 @@ class SumpCampaign(UnifiedCampaign):
         self.island.fair.hand(None)
         self.island.x,self.island.y=STOPS[13]
         self.island.focus=13
+        self.island.notice=self.island.burst=self.island.speed=self.island.dashing=0.
         self.island.follow(1.)
         self.blocked=True
         self.held=set()
@@ -140,6 +273,7 @@ class SumpCampaign(UnifiedCampaign):
 
     def frame(self):
         if self.in_sump and not self.game.par.Active:
+            self.site.hold()
             self.mouse.release()
             self.snap.reset()
         try:
@@ -168,21 +302,35 @@ class SumpCampaign(UnifiedCampaign):
             c=pad['b'+str(i)]
             return self.connected and c is not None and c[0]>.5
         # The campaign's R1 normally duplicates sprint. Here it attacks.
-        b['dash']=key('x')
+        b['dash']=False
+        # L3 cycles only while locked. With the map out it turns the page.
+        ride=button(11) and (self.level.locked<0 or self.level.map_open)
+        b['ride']=key('x') or ride
         # Only the controller shares a button between rolling and sprinting.
         b['run_key']=button(3)
         b['attack']=key('u') or button(6)
         b['heavy']=key('y') or button(8)
         b['heal']=b['1'] or button(4)
         b['guard']=key('f') or button(5)
-        b['journal']=key('q') or button(14)
+        # L1 + touchpad uses the same inspection key as the paper scenes.
+        pad_click=button(14)
+        b['photo_pad']=button(5) and pad_click and not self.level.map_open
+        # Keep the touchpad consumed until it is up, even when L1 comes
+        # off first or the player holds both buttons as the game resumes.
+        self.photo_clutch=pad_click and (b['photo_pad'] or getattr(self,'photo_clutch',False))
+        b['orbit']=bool(b.get('orbit') or key('o') or b['photo_pad'])
+        b['journal']=bool(key('q') or (pad_click and not self.photo_clutch))
+        if b['photo_pad']:b['guard']=False
         b['wide']=key('v')
         b['lock']=key('h') or button(12)
-        b['cycle']=key('b') or button(11)
+        b['cycle']=key('b') or (button(11) and not ride)
         b['dodge']=key('c') or button(7)
-        b['torch']=key('g')
-        enabled=bool(self.game.par.Keyboard) and not (self.level.map_open or
-                 self.level.won or b['menu'] or b['journal'])
+        # Guard + interact lets a pad-only player kindle or arrest the bells.
+        spark=button(5) and button(1)
+        b['torch']=key('g') or spark
+        if spark:b['use']=b['guard']=False
+        enabled=self.site.ready and bool(self.game.par.Keyboard) and not (self.level.map_open or
+                 self.level.won or b['menu'] or (b['journal'] and getattr(self.level,'portrait',None) is None))
         was_captured=self.mouse.view is not None
         self.mouse.actions(b)
         b['look_x'],b['look_y']=self.mouse.sample(enabled)
@@ -198,16 +346,51 @@ class SumpCampaign(UnifiedCampaign):
 
     def update(self,b,dt,hand=None):
         if not self.in_sump:
+            if (self.current==MAP and self.island.fair.mode==0 and self.island.focus in (12,13)
+                    and time.monotonic()<self.journey.rearm):
+                hand=None
             return super().update(b,dt,hand)
         self.game.op('ct5_switch').par.index=3
         s=self.level
         if b.get('menu') or (s.won and b.get('use')):
             self.leave_sump()
             return
-        if b.get('restart') and 'restart' not in s.held:
+        if not self.site.ready:
+            if self.site.error and b.get('restart') and 'restart' not in s.held:
+                if getattr(s,'coast_live',False) or self.load_coast():
+                    s=self.level
+                    s.relics=self.journey.mask
+                    self.site.start()
+                self.restart_held=-1.
+            s.held={k for k,v in b.items() if v}
+            self.site.draw(s)
+            self.mouse.release()
             self.snap.reset()
-            s=self.level=self.site.runtime.NightSump()
-            s.say(5,'turn')
+            return
+        if getattr(s,'coast_live',False) and s.framing(b):
+            # A held T can never be carried through the camera as a restart.
+            self.restart_held=-1. if b.get('restart') else 0.
+            s.restart_meter=.0
+            self.snap.reset()
+            self.hand_armed=False
+            s.advance(dt,b)
+            self.site.draw(s)
+            return
+        if not b.get('restart'):
+            self.restart_held=0.
+        elif self.restart_held>=0.:
+            self.restart_held+=min(.1,dt)
+            if self.restart_held>=1.6:
+                self.snap.reset()
+                self.restart_held=-1.
+                if not self.load_coast(False):
+                    self.site.draw(s)
+                    return
+                s=self.level
+                s.relics=self.journey.mask
+                s.held={k for k,v in b.items() if v}
+                s.tip(61,'turn')
+        s.restart_meter=max(0.,self.restart_held/1.6)
         if b.get('mute') and 'mute' not in s.held:
             self.island.fair.sound=not self.island.fair.sound
             self.save.sync(self.island)
@@ -227,10 +410,13 @@ class SumpCampaign(UnifiedCampaign):
                 self.hand_armed=False
                 if s.prompt:b=dict(b,use=True)
         else:self.hand_armed=False
+        won=s.won
         s.advance(dt,b)
+        if s.won and not won:self.save_coast()
         if s.won or s.map_open:self.mouse.release()
         s.mouse_active=self.mouse.view is not None
-        combat_audio=any(k in ('light','heavy','hit','kill','dodge','lock','hurt','talk')
+        combat_audio=any(k in ('wings','eclipse','casting','listen','answer','rain','meteor','vent',
+                                   'wave','sear','light','heavy','hit','kill','dodge','lock','hurt','talk')
                          for k,_ in s.combat_events)
         for sound in s.events:
             self.chime(sound)
@@ -241,7 +427,14 @@ class SumpCampaign(UnifiedCampaign):
             self.vibrate(dict(light='slash',heavy='throw',hit='break_seal',kill='clear',
                               dodge='dash',hurt='hard_land',death='miss',lock='align',
                               empty='reject',ignite='bell',talk='grab',block='pin',
-                              parry='bell',heal='lift',bottle='fit').get(event))
+                              parry='bell',heal='lift',bottle='fit',counter='throw',
+                              stagger='break_seal',hammer='hard_land',shock='miss',
+                              steam='hard_land',crack='reject',ring='bell',
+                              wings='vow_wing',eclipse='vow_sky',casting='vow_kiln',
+                              listen='vow_now',answer='vow_echo',rain='vow_cut',
+                              meteor='vow_rock',vent='vow_hot',wave='vow_wave',sear='vow_burn',
+                              mount='dash',travel='bridge',gear='pin',discover='lock',
+                              compass='align',rest='lift',**{'return':'land'}).get(event))
             if event=='break':self.vibrate('hard_land')
             sound=dict(death='miss',ignite='turn',empty='tick').get(event)
             if sound:self.chime(sound)
@@ -252,6 +445,7 @@ _unified_exit=onExit
 def onExit():
     try:
         if _campaign is not None and hasattr(_campaign,'mouse'):
+            _campaign.site.close()
             _campaign.stop_music()
             _campaign.mouse.release()
     finally:

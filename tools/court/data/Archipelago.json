@@ -1,0 +1,107 @@
+[
+  {
+    "vertices": 27261,
+    "peak": 234.068,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 271.537,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 266.285,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 318.287,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 269.011,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 178.956,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 204.546,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 153.044,
+    "iterations": 15
+  },
+  {
+    "vertices": 27261,
+    "peak": 256.555,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 111.165,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 104.668,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 150.853,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 133.802,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 148.341,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 174.515,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 122.794,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 194.531,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 167.837,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 135.949,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 69.398,
+    "iterations": 15
+  },
+  {
+    "vertices": 10005,
+    "peak": 100.684,
+    "iterations": 15
+  }
+]

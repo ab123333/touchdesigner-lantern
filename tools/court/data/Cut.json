@@ -1,0 +1,104 @@
+{
+  "window": {
+    "material": 2,
+    "levels": [
+      {
+        "vertices": 16808,
+        "triangles": 28388
+      },
+      {
+        "vertices": 3750,
+        "triangles": 5978
+      },
+      {
+        "vertices": 854,
+        "triangles": 1242
+      }
+    ]
+  },
+  "choir": {
+    "material": 11,
+    "levels": [
+      {
+        "vertices": 10602,
+        "triangles": 16884
+      },
+      {
+        "vertices": 1836,
+        "triangles": 2508
+      },
+      {
+        "vertices": 426,
+        "triangles": 630
+      }
+    ]
+  },
+  "lantern": {
+    "material": 2,
+    "levels": [
+      {
+        "vertices": 19584,
+        "triangles": 32556
+      },
+      {
+        "vertices": 6315,
+        "triangles": 10214
+      },
+      {
+        "vertices": 2050,
+        "triangles": 3058
+      }
+    ]
+  },
+  "glory": {
+    "material": 3,
+    "levels": [
+      {
+        "vertices": 47658,
+        "triangles": 79728
+      },
+      {
+        "vertices": 8400,
+        "triangles": 13764
+      },
+      {
+        "vertices": 1248,
+        "triangles": 1932
+      }
+    ]
+  },
+  "urn": {
+    "material": 3,
+    "levels": [
+      {
+        "vertices": 4507,
+        "triangles": 7712
+      },
+      {
+        "vertices": 2090,
+        "triangles": 3446
+      },
+      {
+        "vertices": 752,
+        "triangles": 1228
+      }
+    ]
+  },
+  "support": {
+    "material": 10,
+    "levels": [
+      {
+        "vertices": 3551,
+        "triangles": 5564
+      },
+      {
+        "vertices": 680,
+        "triangles": 874
+      },
+      {
+        "vertices": 169,
+        "triangles": 186
+      }
+    ]
+  }
+}

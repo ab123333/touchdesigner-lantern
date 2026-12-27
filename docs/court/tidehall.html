@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101415">
+  <title>暮雨海岸 · 悬潮圣堂与三场首领战</title>
+  <link rel="stylesheet" href="tidehall.css">
+</head>
+<body>
+<svg class="art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="foil" d="M32 28Q20 19 32 3Q44 19 32 28Z"/>
+    <g id="petal"><use href="#foil"/><path d="M32 8V23M29 17L32 21L35 17"/></g>
+    <g id="four"><use href="#petal"/><use href="#petal" transform="rotate(90 32 32)"/><use href="#petal" transform="rotate(180 32 32)"/><use href="#petal" transform="rotate(270 32 32)"/></g>
+    <symbol id="iris" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.15">
+        <circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="23"/>
+        <use href="#four"/><use href="#four" transform="rotate(45 32 32)"/>
+        <circle cx="32" cy="32" r="5" fill="#101415"/>
+        <path fill="currentColor" d="M32 29L34 32L32 35L30 32Z"/>
+      </g>
+    </symbol>
+    <symbol id="left" viewBox="0 0 32 20"><path d="M30 10H2M11 3L2 10L11 17M14 7L10 10L14 13"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path d="M5 3L17 10L5 17Z"/></symbol>
+    <symbol id="magnify" viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></symbol>
+    <symbol id="split" viewBox="0 0 20 20"><path d="M7 3H2V17H7M13 3H18V17H13M10 1V19"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path d="M2 2L18 18M2 18L18 2"/></symbol>
+  </defs>
+</svg>
+<header>
+  <a class="brand" href="#entry" aria-label="回到暮雨海岸开篇">
+    <svg class="rose" aria-hidden="true"><use href="#iris"/></svg>
+    <div><small>纸间游记 · 第五卷</small><strong>暮雨海岸</strong></div>
+  </a>
+  <nav id="chapters" aria-label="按区域浏览"></nav>
+  <button class="film" id="film"><svg><use href="#play"/></svg>实机短片</button>
+</header>
+<main>
+  <section id="viewer" aria-label="游戏画面">
+    <div id="canvas">
+      <img id="after" alt="">
+      <img id="before" alt="同机位调整前的画面" hidden>
+      <div id="labels" hidden><b>调整前</b><b>本版</b></div>
+      <div id="rule" hidden><span>‹　›</span></div>
+      <input id="slider" type="range" min="0" max="100" value="48" aria-label="左右拖动比较两个版本" hidden>
+    </div>
+    <div class="actions">
+      <button id="compare" aria-pressed="false"><svg><use href="#split"/></svg><span>同机位对照</span></button>
+      <button id="zoom" aria-pressed="false"><svg><use href="#magnify"/></svg><span>放大</span></button>
+    </div>
+    <div id="problem" role="alert" hidden>画面没有读出。请保留图册旁的 tidehall 图片目录，并检查 Git LFS 是否已完整下载。</div>
+  </section>
+  <aside>
+    <div class="meta"><span id="chapter"></span><span class="line"></span><span id="counter"></span></div>
+    <div aria-live="polite" aria-atomic="true">
+      <h1 id="title"></h1>
+      <p id="detail"></p>
+      <div class="note"><span id="marker"></span><p id="tip"></p></div>
+    </div>
+    <div class="pager">
+      <button id="prev" aria-label="上一幅"><svg><use href="#left"/></svg></button>
+      <span id="number"></span>
+      <button id="next" aria-label="下一幅"><svg><use href="#left"/></svg></button>
+    </div>
+  </aside>
+  <section class="collection" aria-label="当前区域的画面">
+    <div id="strip"></div>
+  </section>
+</main>
+<footer>
+  <div>游戏内取景<span>·</span>部分为定点镜头与模拟操作</div>
+  <div class="hints"><kbd>←</kbd> <kbd>→</kbd> 翻页 <kbd>D</kbd> 对照 <kbd>F</kbd> 放大</div>
+  <a href="gallery.html">前版人物与场景图册 ↗</a>
+</footer>
+<dialog id="theatre" aria-labelledby="movieTitle">
+  <form method="dialog"><h2 id="movieTitle">暮雨海岸<span>游戏实录 · 逐帧采集 · 无声</span></h2>
+    <button aria-label="关闭视频" autofocus><svg><use href="#close"/></svg></button>
+  </form>
+  <video id="video" src="tidehall.mp4" controls playsinline preload="none" aria-label="悬潮圣堂机关和三场首领战"></video>
+  <div id="cues" aria-label="跳到片段"></div>
+</dialog>
+<noscript>启用 JavaScript 后可打开画册，或直接查看<a href="tidehall.mp4">游戏实录</a>。</noscript>
+<script src="tidehall-plates.js"></script>
+<script src="tidehall.js"></script>
+</body>
+</html>

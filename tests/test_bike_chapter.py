@@ -85,3 +85,55 @@ def test_jump_release_and_brake_dispatch_only_changed_keys(bike):
     assert '["keyup", " ", "Space"]' in scripts[1]
     assert '["keyup", "w", "KeyW"]' in scripts[1]
     assert '["keydown", "s", "KeyS"]' in scripts[1]
+
+
+@pytest.mark.parametrize('crash', [False, True])
+def test_return_discards_only_the_ride_and_unblocks_the_camera(bike, crash):
+    c = bike
+    page, overlay = c.bike, c.bike_screen
+    page.par.audio = NS(menuIndex=1)
+    page.par.active = page.par.alwayscook = page.par.autorestart = True
+    page.cook = Mock(side_effect=RuntimeError if crash else None)
+    page.unload = Mock()
+    page.interactMouse = Mock()
+    switch = NS(par=NS(index=4))
+    panel = NS(u=NS(val=.25), v=NS(val=.78))
+    c.game.op = {'PLAY': NS(panel=panel), 'ct5_switch': switch}.get
+    mp = Mock()
+    c.stop_ride.__globals__['op'] = lambda name: mp if name == '/project1/MediaPipe' else None
+    camera = c.bike_camera = NS(par=NS(Active=False))
+    c.room = NS(shortcuts=Mock())
+    c.models = [NS(CameraHand=Mock())]
+    c.island.fair = Mock()
+    c.bike_mouse = True
+    c.bike_keys = {'w', ' '}
+
+    c.stop_ride()
+    c.stop_ride()
+    page.executeJavaScript.assert_called_once()
+    sent = page.executeJavaScript.call_args.args[0]
+    assert '["keyup", "w", "KeyW"]' in sent and '["keyup", " ", "Space"]' in sent
+    page.interactMouse.assert_called_once_with(.25, .78, left=False)
+    assert not (c.bike_keys or c.bike_mouse or page.par.active or page.par.alwayscook
+                or page.par.autorestart or page.par.audio.menuIndex or switch.par.index)
+    assert c.bike is c.bike_screen is c.bike_info is c.bike_input is None
+    page.cook.assert_called_once_with(force=True)
+    page.unload.assert_called_once()
+    overlay.unload.assert_called_once()
+    assert camera.par.Active and c.bike_camera is None and c.retry_at == 54.
+    mp.unstore.assert_called_once_with('hand_pose_arrived')
+    c.island.fair.hand.assert_called_once_with(None)
+    c.room.shortcuts.store.assert_any_call('pressed', set())
+    c.room.shortcuts.store.assert_any_call('pending', set())
+
+
+def test_reload_while_pedalling_releases_web_keys_before_starting_over(bike):
+    c = bike
+    c.bike_ready = 39.
+    c.bike_pedalled = True
+    c.bike_keys = {'w'}
+    c.bike_input.read.return_value = (set(), False, True)
+    c.update({}, .02)
+    assert '["keyup", "w", "KeyW"]' in c.bike.executeJavaScript.call_args.args[0]
+    assert not c.bike_keys and not c.bike_pedalled and c.bike_ready is None
+    c.bike.par.reload.pulse.assert_called_once_with()

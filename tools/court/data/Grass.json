@@ -1,0 +1,17 @@
+{
+  "founders": 528783,
+  "children": 3551446,
+  "cells": 3475,
+  "families_without_parent": 0,
+  "by_meadow": [
+    431288,
+    1923521,
+    1725420
+  ],
+  "near_gate": 863,
+  "stone_exclusions": 329066,
+  "resettled": 549414,
+  "roots": 4080229,
+  "blades": 32641832,
+  "bytes": 33994300
+}

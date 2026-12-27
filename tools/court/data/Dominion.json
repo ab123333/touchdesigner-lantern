@@ -1,0 +1,223 @@
+{
+  "clerestory": {
+    "material": 2,
+    "levels": [
+      {
+        "vertices": 24033,
+        "triangles": 37932
+      },
+      {
+        "vertices": 7700,
+        "triangles": 9694
+      },
+      {
+        "vertices": 976,
+        "triangles": 696
+      }
+    ]
+  },
+  "flier": {
+    "material": 11,
+    "levels": [
+      {
+        "vertices": 5129,
+        "triangles": 7856
+      },
+      {
+        "vertices": 2049,
+        "triangles": 2640
+      },
+      {
+        "vertices": 788,
+        "triangles": 528
+      }
+    ]
+  },
+  "openwork": {
+    "material": 2,
+    "levels": [
+      {
+        "vertices": 50439,
+        "triangles": 87852
+      },
+      {
+        "vertices": 10989,
+        "triangles": 16194
+      },
+      {
+        "vertices": 1235,
+        "triangles": 1332
+      }
+    ]
+  },
+  "battle": {
+    "material": 32,
+    "levels": [
+      {
+        "vertices": 2031,
+        "triangles": 2484
+      },
+      {
+        "vertices": 1110,
+        "triangles": 888
+      },
+      {
+        "vertices": 504,
+        "triangles": 252
+      }
+    ]
+  },
+  "bastion": {
+    "material": 1,
+    "levels": [
+      {
+        "vertices": 40041,
+        "triangles": 69420
+      },
+      {
+        "vertices": 8552,
+        "triangles": 11858
+      },
+      {
+        "vertices": 1010,
+        "triangles": 856
+      }
+    ]
+  },
+  "storehouse": {
+    "material": 11,
+    "levels": [
+      {
+        "vertices": 46380,
+        "triangles": 62452
+      },
+      {
+        "vertices": 12042,
+        "triangles": 11200
+      },
+      {
+        "vertices": 1914,
+        "triangles": 768
+      }
+    ]
+  },
+  "fleche": {
+    "material": 10,
+    "levels": [
+      {
+        "vertices": 5644,
+        "triangles": 9428
+      },
+      {
+        "vertices": 2094,
+        "triangles": 3008
+      },
+      {
+        "vertices": 234,
+        "triangles": 172
+      }
+    ]
+  },
+  "standard": {
+    "material": 116,
+    "levels": [
+      {
+        "vertices": 13751,
+        "triangles": 21967
+      },
+      {
+        "vertices": 3652,
+        "triangles": 5701
+      },
+      {
+        "vertices": 910,
+        "triangles": 1268
+      }
+    ]
+  },
+  "pennant": {
+    "material": 116,
+    "levels": [
+      {
+        "vertices": 13751,
+        "triangles": 22032
+      },
+      {
+        "vertices": 3652,
+        "triangles": 5699
+      },
+      {
+        "vertices": 910,
+        "triangles": 1287
+      }
+    ]
+  },
+  "censer": {
+    "material": 3,
+    "levels": [
+      {
+        "vertices": 1664,
+        "triangles": 2390
+      },
+      {
+        "vertices": 1193,
+        "triangles": 1636
+      },
+      {
+        "vertices": 213,
+        "triangles": 246
+      }
+    ]
+  },
+  "spar": {
+    "material": 7,
+    "levels": [
+      {
+        "vertices": 1783,
+        "triangles": 2680
+      },
+      {
+        "vertices": 1180,
+        "triangles": 1616
+      },
+      {
+        "vertices": 765,
+        "triangles": 900
+      }
+    ]
+  },
+  "gatewood": {
+    "material": 7,
+    "levels": [
+      {
+        "vertices": 3456,
+        "triangles": 1416
+      },
+      {
+        "vertices": 480,
+        "triangles": 240
+      },
+      {
+        "vertices": 96,
+        "triangles": 48
+      }
+    ]
+  },
+  "gateiron": {
+    "material": 27,
+    "levels": [
+      {
+        "vertices": 23124,
+        "triangles": 33456
+      },
+      {
+        "vertices": 1796,
+        "triangles": 2784
+      },
+      {
+        "vertices": 192,
+        "triangles": 96
+      }
+    ]
+  }
+}
