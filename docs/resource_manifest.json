@@ -48,13 +48,13 @@
     },
     {
       "path": "Lantern_Unified.toe",
-      "bytes": 84923734,
-      "sha256": "bc4bdb3b08aa5de8182f91a893419fce69208e46a7a758dcfd0ca55ff9454e69"
+      "bytes": 84924238,
+      "sha256": "d8d9a7c87aae840b55d3316cd319a081be7ce2fade5f4cbb064097f41d608e96"
     },
     {
       "path": "Lantern_Sump.toe",
-      "bytes": 84870976,
-      "sha256": "f43bf3890d1149a3c63831de2d5c013b71e68fbdfba349e332e79a94f6298d69"
+      "bytes": 84871464,
+      "sha256": "32ac4c7f2d98247fcca95509f941ecc479c4f09b231eda47f487b4e2ab75cacf"
     },
     {
       "path": "Lantern_Sump_Traversal.toe",

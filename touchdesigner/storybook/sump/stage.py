@@ -98,7 +98,13 @@ class SumpRenderer:
             host=self.host=self.host_class()
             host.previous=self.previous
             self.pose=mmap.mmap(-1,16+640*48,tagname='CairnPose_'+host.tag)
-            if not host.start(exe,extra=['-NoSound','-d3d11','-CourtSite='+str(site)]):
+            # A process-local limit lets a laptop keep all material and shadow detail.
+            import os
+            extra=['-NoSound','-d3d11','-CourtSite='+str(site)]
+            limit=os.environ.get('LANTERN_COAST_FPS','').strip()
+            if limit in ('24','30','40','45','50','60'):
+                extra.append('-CairnFPS='+limit)
+            if not host.start(exe,extra=extra):
                 raise RuntimeError(host.fail)
         except Exception as exc:
             self.failure(exc)

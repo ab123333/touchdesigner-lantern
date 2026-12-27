@@ -8,6 +8,7 @@ def prepare_court(home, verify=False):
     import os
     from pathlib import Path
     import tempfile
+    import time
 
     home = Path(home).resolve()
     volumes = home / 'Volumes'
@@ -18,7 +19,6 @@ def prepare_court(home, verify=False):
         ('textures', home / 'Windows/Cairn/Content/Paks/Cairn-Windows.ucas'),
     )
     state = home.parent / '.runtime' / 'coast_cache'
-    state.mkdir(exist_ok=True, parents=True)
 
     def sha(path):
         digest = hashlib.sha256()
@@ -33,16 +33,43 @@ def prepare_court(home, verify=False):
         stat = path.stat()
         return [stat.st_size, stat.st_mtime_ns]
 
+    def replace(source, dest, before=None):
+        # Scanners can briefly keep a newly closed file open on Windows.
+        # This runs on the loader thread. Recheck ownership after each wait.
+        for delay in (0, .04, .08, .16, .32, .48, .72, 1.0):
+            if delay:
+                time.sleep(delay)
+            if before is not None and not before():
+                return
+            try:
+                os.replace(source, dest)
+                return
+            except PermissionError as exc:
+                if delay == 1.0 or getattr(exc, 'winerror', None) not in (None, 5, 32, 33):
+                    raise
+
+    def discard(path):
+        # Best-effort cleanup must never hide a validation error.
+        if path is not None:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
+
     def remember(marker, target, digest):
         temp = None
         try:
+            state.mkdir(exist_ok=True, parents=True)
             with tempfile.NamedTemporaryFile(dir=state, delete=False, mode='w', encoding='ascii') as stream:
                 temp = Path(stream.name)
                 json.dump([digest, stamp(target)], stream)
-            os.replace(temp, marker)
+            replace(temp, marker)
+            temp = None
+        except OSError:
+            # The payload is valid. A cache miss only costs a hash on next use.
+            pass
         finally:
-            if temp is not None:
-                temp.unlink(missing_ok=True)
+            discard(temp)
 
     for key, target in targets:
         pieces = volumes / key
@@ -61,7 +88,8 @@ def prepare_court(home, verify=False):
             if not verify and memo == [expected, existing]:
                 continue
             if sha(target) == expected:
-                remember(marker, target, expected)
+                if memo != [expected, existing]:
+                    remember(marker, target, expected)
                 continue
         if existing:
             # Only replace a prior, unmodified, auto-restored version or a
@@ -100,12 +128,14 @@ def prepare_court(home, verify=False):
                     del data
                 if stream.tell() != index['bytes'] or digest.hexdigest() != expected:
                     raise ValueError('Coast content check failed for '+key)
-            if stamp(target) != existing:
+            def unchanged():
+                if stamp(target) == existing:
+                    return True
                 if not target.is_file() or sha(target) != expected:
                     raise RuntimeError('File changed during startup '+str(target))
-            else:
-                os.replace(temp, target)
+                return False  # Another instance installed the very same bytes.
+
+            replace(temp, target, unchanged)
             remember(marker, target, expected)
         finally:
-            if temp is not None:
-                temp.unlink(missing_ok=True)
+            discard(temp)

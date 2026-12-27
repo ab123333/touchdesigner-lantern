@@ -109,3 +109,108 @@ def test_manifest_matches_published_lf_catalogues():
         content = file.read_bytes().replace(b'\r\n', b'\n')
         assert entries[name]['bytes'] == len(content), name
         assert entries[name]['sha256'] == hashlib.sha256(content).hexdigest(), name
+
+
+def test_transient_file_locks_are_retried(tmp_path, monkeypatch):
+    import os
+    import time
+    home = setup(tmp_path)
+    original = os.replace
+    attempts = {}
+
+    def locked(origin, dest):
+        attempts[dest] = attempts.get(dest, 0) + 1
+        if attempts[dest] <= 2:
+            raise PermissionError('scanner is reading temporary file')
+        return original(origin, dest)
+
+    monkeypatch.setattr(time, 'sleep', lambda _: None)
+    monkeypatch.setattr(os, 'replace', locked)
+    prepare(home)
+    assert len(attempts) == 4 and all(x == 3 for x in attempts.values())
+    prepare(home, verify=True)
+    assert all(x == 3 for x in attempts.values())
+    assert not list(home.rglob('*.tmp'))
+
+
+def test_cache_storage_is_optional(tmp_path, monkeypatch):
+    import os
+    import time
+    home = setup(tmp_path)
+    original = os.replace
+
+    def denied(origin, dest):
+        if dest.suffix == '.json':
+            raise PermissionError('cache is read only')
+        return original(origin, dest)
+
+    monkeypatch.setattr(time, 'sleep', lambda _: None)
+    monkeypatch.setattr(os, 'replace', denied)
+    prepare(home)
+    prepare(home, verify=True)
+    for key, name in tools['FILES'].items():
+        assert (home/name).read_bytes() == (tmp_path/(key+'0')).read_bytes()
+    assert not list((tmp_path/'.runtime/coast_cache').iterdir())
+
+
+def test_payload_write_errors_surface_and_can_be_retried(tmp_path, monkeypatch):
+    import os
+    import time
+    home = setup(tmp_path)
+    with monkeypatch.context() as m:
+        def reject(*args):
+            raise PermissionError('destination is locked')
+        m.setattr(time, 'sleep', lambda _: None)
+        m.setattr(os, 'replace', reject)
+        with pytest.raises(PermissionError, match='destination is locked'):
+            prepare(home)
+        assert not (home/'Kingdom.site').exists()
+        assert not list(home.rglob('*.tmp'))
+    prepare(home)
+    assert (home/'Kingdom.site').read_bytes() == (tmp_path/'world0').read_bytes()
+
+
+def test_local_build_arriving_during_retry_is_preserved(tmp_path, monkeypatch):
+    import os
+    import time
+    home = setup(tmp_path)
+
+    def interrupt(origin, dest):
+        dest.write_bytes(b'concurrent custom build')
+        raise PermissionError('another installer is active')
+
+    monkeypatch.setattr(time, 'sleep', lambda _: None)
+    monkeypatch.setattr(os, 'replace', interrupt)
+    with pytest.raises(RuntimeError, match='changed during startup'):
+        prepare(home)
+    assert (home/'Kingdom.site').read_bytes() == b'concurrent custom build'
+    assert not list(home.rglob('*.tmp'))
+
+
+@pytest.mark.parametrize('setting, args', [
+    ('30', ['-CairnFPS=30']), (' 40 ', ['-CairnFPS=40']),
+    ('', []), ('144', []), ('30 -SomeOption', []),
+])
+def test_coast_cap_is_optional_and_local(tmp_path, monkeypatch, setting, args):
+    import mmap
+    monkeypatch.setenv('LANTERN_COAST_FPS', setting)
+    monkeypatch.setattr(mmap, 'mmap', lambda *a, **kw: object())
+    stage = run_path(str(STORY/'stage.py'), init_globals={
+        'UnifiedCampaign': object, 'onExit': lambda: None,
+        'project': SimpleNamespace(folder=tmp_path), 'time': __import__('time')})
+    renderer = stage['SumpRenderer'].__new__(stage['SumpRenderer'])
+    renderer.previous = None
+    received = []
+
+    def start(exe, extra):
+        received.extend(extra)
+        return True
+
+    renderer.host_class = lambda: SimpleNamespace(tag='test', start=start)
+    renderer.failure = lambda exc: pytest.fail(str(exc))
+    home = tmp_path/'Court'
+    with monkeypatch.context() as m:
+        m.setattr(Path, 'is_file', lambda _: True)
+        m.setattr(Path, 'stat', lambda _: SimpleNamespace(st_size=100_000_000))
+        renderer.launch(home)
+    assert received == ['-NoSound', '-d3d11', '-CourtSite='+str(home/'Kingdom.site'), *args]

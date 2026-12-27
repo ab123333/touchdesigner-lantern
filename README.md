@@ -134,6 +134,8 @@
 4. 如要双指抬扇、抓取桥板或响指点火，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指、食指和中指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
 
+**海岸帧率可选。** 默认上限为 60 FPS。想降低笔记本负载时，可以在启动 TouchDesigner 前为当前进程设置环境变量 `LANTERN_COAST_FPS=30`。支持 24、30、40、45、50 和 60，只影响第五关。材质与阴影质量保持原样，实际帧率取决于场景和硬件。[实测结果](docs/VERIFICATION.md)
+
 不要直接使用 GitHub 的普通 “Download ZIP” 来获取大文件：它可能只含 Git LFS 指针。如果 Releases 中提供完整资源包，也可下载该 ZIP 并整体解压。
 
 ## 风铃学堂操作
