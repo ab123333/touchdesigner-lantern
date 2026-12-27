@@ -48,13 +48,13 @@
     },
     {
       "path": "Lantern_Unified.toe",
-      "bytes": 84924238,
-      "sha256": "d8d9a7c87aae840b55d3316cd319a081be7ce2fade5f4cbb064097f41d608e96"
+      "bytes": 85082326,
+      "sha256": "bc4c7014230c354c5e04d0e4dada3d9d2974107aa68da296487070678bc87488"
     },
     {
       "path": "Lantern_Sump.toe",
-      "bytes": 84871464,
-      "sha256": "32ac4c7f2d98247fcca95509f941ecc479c4f09b231eda47f487b4e2ab75cacf"
+      "bytes": 85029368,
+      "sha256": "221231ee87f8e703933f12cf0443796a44f1866d886347c64f90cb435d7ce8a3"
     },
     {
       "path": "Lantern_Sump_Traversal.toe",
@@ -368,8 +368,8 @@
     },
     {
       "path": "assets/sump/court_type.png",
-      "bytes": 5033205,
-      "sha256": "949561317d51065fee9bf4f0664eb8c9f8cb7c51af06b735be249d90baaac5da"
+      "bytes": 5194912,
+      "sha256": "1471e350f8f1c232023d6b34c342e7bf6e5f1767118a1e34ad8bf437d25a38ed"
     },
     {
       "path": "assets/sump/homebell.png",
@@ -604,7 +604,7 @@
     {
       "path": "Court/Windows/Cairn/Binaries/Win64/Cairn-Win64-Shipping.exe",
       "bytes": 149991424,
-      "sha256": "bbb2e6daa7209690079365814573789b8475d83bc5e7f7781c86d078b5a06005"
+      "sha256": "691f69d260ad68d7d5ac498b9c63dfa734de0cf3520ff2ee4e98c0b2ac587c1b"
     },
     {
       "path": "Court/Windows/Cairn/Binaries/Win64/D3D12/x64/D3D12Core.dll",

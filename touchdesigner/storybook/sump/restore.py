@@ -1,8 +1,12 @@
 """Rebuild the two large coast payloads on first use after a Git LFS checkout."""
 
 
-def prepare_court(home, verify=False):
-    """Restore only catalogued volumes. Never overwrite a hand-built payload."""
+def prepare_court(home, verify=False, report=None):
+    """Restore only catalogued volumes. Never overwrite a hand-built payload.
+
+    report(key, accepted, total) counts uncompressed bytes across both files.
+    The final chunk only counts once the entire file is verified and installed.
+    """
     import hashlib
     import json
     import os
@@ -71,13 +75,25 @@ def prepare_court(home, verify=False):
         finally:
             discard(temp)
 
+    catalogues = []
     for key, target in targets:
         pieces = volumes / key
         index = json.loads((pieces / 'index.json').read_text(encoding='utf-8-sig'))
         expected = index['sha256']
         if (target.resolve() != target or not 0 < len(index['pieces']) < 512 or
-                not 0 < index['bytes'] < 4*1024**3 or len(expected) != 64):
+                not 0 < index['bytes'] < 4*1024**3 or len(expected) != 64 or
+                sum(e['raw'] for e in index['pieces']) != index['bytes']):
             raise ValueError('Invalid coast catalogue for '+key)
+        catalogues.append((key, target, pieces, index))
+
+    total = sum(index['bytes'] for _, _, _, index in catalogues)
+    complete = 0
+    for key, target, pieces, index in catalogues:
+        expected = index['sha256']
+        start = complete
+        complete += index['bytes']
+        if report:
+            report(key, start, total)
         marker = state / (key+'.json')
         try:
             memo = json.loads(marker.read_text(encoding='ascii'))
@@ -85,11 +101,11 @@ def prepare_court(home, verify=False):
             memo = None
         existing = stamp(target)
         if existing and existing[0] == index['bytes']:
-            if not verify and memo == [expected, existing]:
-                continue
-            if sha(target) == expected:
+            if (not verify and memo == [expected, existing]) or sha(target) == expected:
                 if memo != [expected, existing]:
                     remember(marker, target, expected)
+                if report:
+                    report(key, complete, total)
                 continue
         if existing:
             # Only replace a prior, unmodified, auto-restored version or a
@@ -126,6 +142,8 @@ def prepare_court(home, verify=False):
                     digest.update(data)
                     stream.write(data)
                     del data
+                    if report and stream.tell() < index['bytes']:
+                        report(key, start + stream.tell(), total)
                 if stream.tell() != index['bytes'] or digest.hexdigest() != expected:
                     raise ValueError('Coast content check failed for '+key)
             def unchanged():
@@ -136,6 +154,8 @@ def prepare_court(home, verify=False):
                 return False  # Another instance installed the very same bytes.
 
             replace(temp, target, unchanged)
+            if report:
+                report(key, complete, total)
             remember(marker, target, expected)
         finally:
             discard(temp)

@@ -49,9 +49,11 @@ class SumpRenderer:
         self.last_packet=None
         self.install=None
         self.opening=False
+        self.load_issue=0
 
     def start(self):
         self.close()
+        self.load_issue=0
         self.error=''
         self.started=time.monotonic()
         self.visible=.0
@@ -67,22 +69,28 @@ class SumpRenderer:
         self.opening=True
         if self.install is None:
             errors=[]
+            # Publish a single immutable snapshot. The loader never touches
+            # a TD operator, including when the player returns to the island.
+            progress=[(0,0.,0.,0.)]
+            def report(key,done,total):
+                phase=1 if key=='world' else 2
+                progress[0]=(phase,done/total,done*1.e-6,total*1.e-6)
             def unpack():
-                try:prepare_court(home)
+                try:prepare_court(home,report=report)
                 except Exception as exc:errors.append(exc)
             worker=threading.Thread(target=unpack,daemon=True,name='Coast volumes')
-            self.install=(worker,errors,home)
+            self.install=(worker,errors,home,progress)
             worker.start()
         self.poll_install()
 
     def poll_install(self):
         if not getattr(self,'opening',False):return
-        worker,errors,home=self.install
+        worker,errors,home,_=self.install
         if worker.is_alive():return
         self.install=None
         self.opening=False
         if errors:
-            self.failure(errors[0])
+            self.failure(errors[0],volumes=True)
             return
         self.launch(home)
 
@@ -109,7 +117,19 @@ class SumpRenderer:
         except Exception as exc:
             self.failure(exc)
 
-    def failure(self,exc):
+    def failure(self,exc,volumes=False):
+        import errno
+        # Use concise local instructions on the card. Keep the full path and
+        # OS detail in the TD textport for a developer diagnosing the failure.
+        self.load_issue=0
+        if getattr(exc,'errno',None)==errno.ENOSPC or getattr(exc,'winerror',None) in (39,112):
+            self.load_issue=2
+        elif isinstance(exc,PermissionError):
+            self.load_issue=3
+        elif isinstance(exc,FileExistsError) or (volumes and isinstance(exc,RuntimeError)):
+            self.load_issue=4
+        elif volumes or isinstance(exc,FileNotFoundError):
+            self.load_issue=1
         self.error=str(exc) or 'Cairn exited'
         print('Ashen Court:',self.error)
         self.close()
@@ -167,6 +187,10 @@ class SumpRenderer:
                 self.receive()
             except Exception as exc:self.failure(exc)
         data[534,0]=self.ready,bool(self.error),now-self.started,max(0.,now-self.visible) if self.ready else 0.
+        if not self.ready:
+            if self.error:data[534,1]=(-self.load_issue,0.,0.,0.)
+            elif self.install is not None:data[534,1]=self.install[3][0]
+            else:data[534,1]=(3.,1.,0.,0.)
         self.rig.store('palette',data)
         self.rig.cook(force=True)
         self.last_packet=data

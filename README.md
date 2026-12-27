@@ -38,7 +38,7 @@
 
 ![暮雨海岸 · 风起台的晨火与悬潮钟](docs/court/tidehall/entry.png)
 
-**岛上按 5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达海岸。两份工程共用旁边的 `Court` 运行包。首次进入会在后台校验并还原地图和材质，请在工程所在盘额外预留 **2 GB**。加载中按 **M** 可以回岛。原无战斗井道灰盒保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。
+**岛上按 5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达海岸。两份工程共用旁边的 `Court` 运行包。首次进入会在后台校验并还原地图和材质，请在工程所在盘额外预留 **2 GB**。[日蚀环](docs/court/arrival.png)按已校验还原的数据量显示进度。加载中按 **M / Options** 可以回岛，再进时接着加载。原无战斗井道灰盒保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。
 
 日蚀下的冷光照着湿石路，火盆的暖光沿着盔甲和铜扣移动。走到悬潮圣堂背面，可以看见飞扶壁如何托住钟架。想慢慢看清钢片、披风、马具、岩层和草根，打开[同机位对照图册](docs/court/tidehall.html)，按 **D** 拖动分界线。
 
@@ -134,7 +134,7 @@
 4. 如要双指抬扇、抓取桥板或响指点火，在 `/project1/MediaPipe` 选择摄像头，让手掌、拇指、食指和中指入镜。
 5. 游戏窗口会自动打开，也可查看 `/project1/knight_game/OUT_GAME`，或打开 `PLAY` 的 Viewer。
 
-**海岸帧率可选。** 默认上限为 60 FPS。想降低笔记本负载时，可以在启动 TouchDesigner 前为当前进程设置环境变量 `LANTERN_COAST_FPS=30`。支持 24、30、40、45、50 和 60，只影响第五关。材质与阴影质量保持原样，实际帧率取决于场景和硬件。[实测结果](docs/VERIFICATION.md)
+**笔记本直达。** 在 Windows 中将 `.toe` 文件关联到 TouchDesigner，双击 [Lantern_Sump_30.cmd](Lantern_Sump_30.cmd) 即可用 30 FPS 上限进入海岸。关闭后设置随本次进程结束。直接双击两个 `.toe` 时默认上限仍为 60 FPS。也可以在启动 TouchDesigner 前为当前进程设置环境变量 `LANTERN_COAST_FPS=30`。支持 24、30、40、45、50 和 60，只影响第五关。材质与阴影质量保持原样，实际帧率取决于场景和硬件。[实测结果](docs/VERIFICATION.md)
 
 不要直接使用 GitHub 的普通 “Download ZIP” 来获取大文件：它可能只含 Git LFS 指针。如果 Releases 中提供完整资源包，也可下载该 ZIP 并整体解压。
 

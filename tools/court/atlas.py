@@ -414,6 +414,29 @@ def letters():
         '左杆  推拉      右杆  环绕      × / ○  升降',
         '左杆  变焦      右杆  转向')):
         text(3250,2280+40*i,label,16,WHITE,'c','sans',530,449)
+    # Both columns fit between the area names, the portrait controls and
+    # the top of the sanctuary plan. Keep these rows aligned with passageText.
+    for i,label in enumerate((
+        '正在核对海岸文件','正在铺设海岸地形','正在装载材质','正在进入海岸',
+        'X  /  L3   召马         Q  /  触摸板   地图',
+        '打响指，或按 G  /  L1 + □ 点亮火把',
+        '在圣堂圆心捏合手指，让转桥接通另一座长廊',
+        '取得返响后，等白环合拢再打响指，打断首领蓄势',
+        '想看清盔甲上的刻纹，按 O 观景，按 W 推近',
+        '西去修院敲双钟，东登冶塔点火盆。两印齐，北门开。',
+        'M  /  Options   返回纸岛','%')):
+        text(2690,2118+i*33,label,20 if i<4 else (19 if i==11 else 17),
+             WHITE,'c','song',630 if i<4 else 560,540)
+    for i,label in enumerate((
+        '请检查工程旁的 Court 目录和显卡运行环境',
+        '海岸文件缺失或损坏','请在工程目录运行 git lfs pull，检查分卷后重试',
+        '工程盘空间不足','请在工程所在磁盘留出至少 2 GB 空间',
+        '暂时无法写入海岸文件','请确认工程目录可写，关闭占用文件的程序后重试',
+        '已保留本地版本','请先将本地编译的地图或材质移到工程目录外',
+        'T   重试         M  /  Options   返回纸岛',
+        '地形','材质')):
+        text(3790,2118+i*33,label,19 if i in (1,3,5,7) else 17,
+             WHITE,'c','song',600,540)
     # Custom etched seals. The health icon is also the cathedral window's motif.
     for i in range(6):
         x,y=3416+i*95,856

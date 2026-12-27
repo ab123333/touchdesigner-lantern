@@ -108,7 +108,7 @@ struct FCairnVideo::FSender
     CairnVideo::FMapping Info;
     CairnVideo::FPending Slots[3];
     int32 Next=0,Pending=0;
-    double Interval=0.,Deadline=0.;
+    double Interval=0.,Deadline=0.,Period=1./60.;
     bool FormatWarning=false;
     double PreviousPair=-1., LastPair=-1., SmoothUntil=-1.;
 
@@ -188,12 +188,12 @@ struct FCairnVideo::FSender
                 Item.WasLate=true;
                 break;
             }
-            if(Latest && Pending==1 && Now-Item.Requested<.023 && Now-Latest->Requested<.042){
+            if(Latest && Pending==1 && Now-Item.Requested<1.4*Period && Now-Latest->Requested<2.53*Period){
                 if(Latest->WasLate && !Item.WasLate){
-                    // Three bursts inside 150 ms imply at least three
-                    // missed deliveries in about nine 60 Hz ticks. A lone
-                    // late copy on an otherwise fast orbit stays low-latency.
-                    if(Now-PreviousPair<.15)SmoothUntil=Now+.15;
+                    // Measure the burst window in render ticks. At 30 Hz
+                    // even a perfectly punctual copy is already 33 ms old.
+                    // A single late frame never forces an extra queued frame.
+                    if(Now-PreviousPair<9.*Period)SmoothUntil=Now+9.*Period;
                     PreviousPair=LastPair;
                     LastPair=Now;
                 }
@@ -242,7 +242,7 @@ struct FCairnVideo::FSender
 
 FCairnVideo::~FCairnVideo(){Stop();}
 
-bool FCairnVideo::Start(const FString& Channel,UGameViewportClient* Viewport)
+bool FCairnVideo::Start(const FString& Channel,UGameViewportClient* Viewport,float RenderLimit)
 {
     check(IsInGameThread());
     Stop();
@@ -250,6 +250,7 @@ bool FCairnVideo::Start(const FString& Channel,UGameViewportClient* Viewport)
     if(!Viewport)return false;
     auto State=MakeShared<FSender,ESPMode::ThreadSafe>();
     if(!State->Open(Channel,Viewport->Viewport?Viewport->Viewport->GetSizeXY():FIntPoint::ZeroValue))return false;
+    State->Period=1./FMath::Clamp(double(RenderLimit),24.,60.);
     Client=Viewport;
     Sender=State;
     Hook=Viewport->OnEndDraw().AddLambda([State,Viewport]()

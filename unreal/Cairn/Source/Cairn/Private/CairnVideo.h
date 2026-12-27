@@ -11,7 +11,7 @@ public:
     ~FCairnVideo();
     FCairnVideo(const FCairnVideo&) = delete;
     FCairnVideo& operator=(const FCairnVideo&) = delete;
-    bool Start(const FString& Channel, UGameViewportClient* Viewport);
+    bool Start(const FString& Channel, UGameViewportClient* Viewport,float RenderLimit);
     void Stop();
     uint64 Sent() const;
 

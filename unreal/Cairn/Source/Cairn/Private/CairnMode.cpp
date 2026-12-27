@@ -450,10 +450,11 @@ struct FCrypt
             }
         }
         BuildLights();
-        if(!Video.Start(Tag,World->GetGameViewport())){Data[10]=2;return false;}
         float RenderLimit=60.f;
         FParse::Value(FCommandLine::Get(),TEXT("CairnFPS="),RenderLimit);
-        if(GEngine)GEngine->SetMaxFPS(FMath::Clamp(RenderLimit,24.f,60.f));
+        RenderLimit=FMath::Clamp(RenderLimit,24.f,60.f);
+        if(!Video.Start(Tag,World->GetGameViewport(),RenderLimit)){Data[10]=2;return false;}
+        if(GEngine)GEngine->SetMaxFPS(RenderLimit);
         Last=FPlatformTime::Seconds();
         return true;
     }

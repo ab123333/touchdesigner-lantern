@@ -293,30 +293,106 @@ void mapView(vec4 hero,vec4 seals,bool outside){
     traveller(p-chart(hero.xwy,layer),hero.z);
 }
 
+// Etching and type for the first-use installation. The ring represents
+// accepted payload bytes only. Starting Unreal is an indeterminate phase.
+void passageText(int row,vec2 pos,vec3 color,float opacity){
+    vec2 at=vec2(row>=12?3790.:2690.,2118.+33.*float(row%12));
+    sprite(pos,at,vec2(275.,15.),color,opacity);
+}
+void lancet(vec2 q,float r,float sill,float opacity){
+    float y=q.y-sill;
+    vec2 arch=vec2(abs(q.x)+.5*r,min(0.,y));
+    float dist=abs(length(arch)-1.5*r);
+    float pulse=.74+.26*cos(max(0.,y)*.026);
+    float weight=1.-smoothstep(0.,.96,dist);
+    ink(gold,weight*opacity*pulse*(1.-smoothstep(376.,632.,q.y)));
+}
+void passageVault(float t){
+    vec2 q=vec2(abs(p.x-640.),p.y);
+    // A pair of pointed window bays flanks the brass orrery.
+    if(q.x>300.){
+        q.x-=495.;
+        float a=.36+.13*sin(t*.29);
+        lancet(q,119.,232.,.31*a);
+        lancet(q,112.,232.,.57*a);
+        lancet(vec2(abs(q.x)-54.,q.y),49.,289.,.51*a);
+        vec2 rose=q-vec2(0.,168.);
+        ink(gold,ring(rose,37.,1.)*.58*a);
+        ink(gold,ring(rose,42.,1.)*.32*a);
+        ink(gold,ring(abs(rose)-vec2(12.,12.),15.,1.)*.51*a);
+        ink(gold,gem(rose,5.)*.98*a);
+        vec2 base=vec2(abs(q.x)-112.,q.y-232.);
+        ink(gold,box(base,vec2(13.,.55))*.84*a);
+        ink(gold,gem(base,3.)*a);
+    }
+}
 void opening(vec4 status){
     float t=status.z;
-    vec2 u=p-vec2(640.,245.);
+    vec4 reading=dataAt(534,1);
+    bool failed=status.y>.5;
+    int phase=int(abs(reading.x)+.5);
+    bool installing=!failed&&(phase==1||phase==2);
+    float progress=clamp(reading.y,0.,1.);
+    vec2 centre=vec2(640.,223.);
+    vec2 u=p-centre;
     float d=length(u);
     float a=atan(u.y,u.x);
-    float breath=.9+.07*sin(1.36*t)+.04*cos(2.*t);
-    float spokes=.91+.091*cos(a*19.+t*.47)+.033*sin(a*49.-t*.65);
-    col=vec3(.056,.054,.048)+vec3(.112,.084,.052)*exp(-.0027*d);
-    col+=vec3(.53,.38,.168)*exp(-abs(d-50.)*.021)*spokes*breath;
-    ink(gold,ring(u,73.,.69)*.56);
-    ink(gold,ring(u,77.,.85)*.52);
-    ink(pale,ring(u,50.,2.8));
-    ink(dark,edge(d-49.));
-    ink(gold,gem(abs(u)-vec2(0.,75.),3.7));
-    for(int j=0;j<7;j++){
-        float x=mod(float(j)*turn/7.+.46*t,turn);
-        vec2 v=u-75.*vec2(sin(x),cos(x));
-        ink(pale,edge(length(v)-1.9));
+    float breath=.92+.051*sin(1.36*t)+.034*cos(2.*t);
+    float spokes=.89+.087*cos(a*19.+t*.47)+.042*sin(a*49.-t*.65);
+    float grain=fract(52.982*fract(dot(p,vec2(.06711056,.00583715))))-.5;
+    col=vec3(.044,.043,.039)+vec3(.111,.084,.052)*exp(-.0027*d)+grain*.013;
+    col+=vec3(.53,.38,.168)*exp(-abs(d-52.)*.021)*spokes*breath;
+    passageVault(t);
+    vec3 tint=failed?ember:gold;
+    ink(tint,ring(u,107.,.77)*.27);
+    ink(tint,ring(u,95.,1.)*.64);
+    ink(tint,ring(u,83.,1.)*.55);
+    ink(tint,ring(u,77.,1.)*.31);
+    ink(pale,ring(u,52.,2.46));
+    ink(dark,edge(d-51.));
+    float arc=fract(a/turn+.25);
+    float mark=floor(arc*60.+.5);
+    float inner=mod(mark,5.)==0.?8.:3.3;
+    float graduation=abs(arc*60.-mark)*9.3;
+    ink(tint,edge(graduation-.55)*edge(abs(d-94.+inner*.5)-inner*.5)*.86);
+    ink(tint,gem(vec2(abs(u.x),abs(u.y)-107.),4.3));
+    ink(tint,gem(vec2(abs(u.x)-107.,abs(u.y)),4.3));
+    if(installing){
+        float theta=turn*progress;
+        float fill=1.-smoothstep(progress-.0009,progress+.0009,arc);
+        ink(gold,ring(u,101.,2.3)*(.14+.86*fill));
+        vec2 hand=u-101.*vec2(sin(theta),-cos(theta));
+        ink(pale,gem(hand,3.7));
+        col+=vec3(.56,.356,.09)*exp(-.13*length(hand))*breath;
+        float pc=progress>=1.?100.:min(99.,floor(progress*100.));
+        float unit=pc<10.?0.:pc<100.?1.:2.;
+        number(centre+vec2(unit*7.-10.,0.),pc,pale);
+        passageText(11,centre+vec2(9.+unit*7.,1.),gold,1.);
+    }else{
+        // Warm boots and the renderer hand-off have no measurable byte count.
+        for(int j=0;j<7;j++){
+            float angle=float(j)*turn/7.+(failed?0.:.33*t);
+            vec2 v=u-101.*vec2(sin(angle),cos(angle));
+            ink(pale,edge(length(v)-1.7));
+        }
+        icon(0,centre,tint,.94*breath);
     }
-    bool failed=status.y>.5;
-    crest(failed?1:0,vec2(640.,398.),1.);
-    word(3,failed?16:25,vec2(640.,531.),failed?ember:pale,1.);
-    if(failed)word(3,17,vec2(640.,564.),pale,1.);
-    word(3,failed?15:14,vec2(640.,652.),gold,1.);
+    crest(failed?1:0,vec2(640.,397.),1.);
+    if(failed){
+        if(phase==0)word(3,16,vec2(640.,516.),ember,1.);
+        else passageText(11+phase*2,vec2(640.,516.),ember,1.);
+        passageText(12+phase*2,vec2(640.,558.),pale,1.);
+        passageText(21,vec2(640.,650.),gold,1.);
+    }else{
+        passageText(phase,vec2(640.,504.),gold,1.);
+        lineFade(vec2(640.,535.),177.,gold,.51);
+        ink(gold,gem(p-vec2(640.,535.),2.65));
+        float hint=t/7.;
+        float k=1.-smoothstep(.934,1.,fract(hint));
+        if(hint>=1.)k*=smoothstep(0.,.071,fract(hint));
+        passageText(4+int(mod(floor(hint),6.)),vec2(640.,571.),pale,k*.96);
+        passageText(10,vec2(640.,653.),gold,.9);
+    }
 }
 void meters(vec4 health,vec4 guard,vec4 bag,vec4 hero,vec4 seals,bool outside){
     if(p.x<416.&&p.y<126.){

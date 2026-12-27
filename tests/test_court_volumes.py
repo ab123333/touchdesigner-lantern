@@ -80,7 +80,7 @@ def test_early_exit_cannot_start_renderer_on_island(tmp_path):
     done = []
     stage = run_path(str(STORY/'stage.py'), init_globals={
         'UnifiedCampaign': object, 'onExit': lambda: None, 'project': SimpleNamespace(folder=tmp_path),
-        'time': __import__('time'), 'prepare_court': lambda path: blocked.wait(5)})
+        'time': __import__('time'), 'prepare_court': lambda path, report=None: blocked.wait(5)})
     renderer = stage['SumpRenderer'].__new__(stage['SumpRenderer'])
     renderer.install = renderer.host = renderer.pose = None
     renderer.render = SimpleNamespace(store=lambda *args: None)
@@ -214,3 +214,132 @@ def test_coast_cap_is_optional_and_local(tmp_path, monkeypatch, setting, args):
         m.setattr(Path, 'stat', lambda _: SimpleNamespace(st_size=100_000_000))
         renderer.launch(home)
     assert received == ['-NoSound', '-d3d11', '-CourtSite='+str(home/'Kingdom.site'), *args]
+
+
+def split_first_volume(home):
+    import lzma
+    folder = home/'Volumes/world'
+    info = json.loads((folder/'index.json').read_bytes())
+    raw = lzma.decompress((folder/'000.cairn').read_bytes())
+    info['pieces'] = []
+    for i, data in enumerate((raw[:350_123], raw[350_123:])):
+        packed = lzma.compress(data, preset=1)
+        (folder/('%03d.cairn' % i)).write_bytes(packed)
+        info['pieces'].append(dict(raw=len(data), bytes=len(packed),
+                                   sha256=hashlib.sha256(packed).hexdigest()))
+    (folder/'index.json').write_text(json.dumps(info))
+
+
+def test_progress_counts_verified_raw_bytes_and_warm_files(tmp_path):
+    home = setup(tmp_path)
+    split_first_volume(home)
+    trace = []
+    total = 2*1_140_003
+    prepare(home, report=lambda *a: trace.append(a))
+    assert trace == [('world', 0, total), ('world', 350_123, total),
+                     ('world', total//2, total), ('textures', total//2, total),
+                     ('textures', total, total)]
+    warm = []
+    prepare(home, report=lambda *a: warm.append(a))
+    assert warm == trace[:1] + trace[2:]
+    (home/tools['FILES']['textures']).unlink()
+    cold = []
+    prepare(home, report=lambda *a: cold.append(a))
+    assert cold == warm
+    assert (home/tools['FILES']['textures']).read_bytes() == (tmp_path/'textures0').read_bytes()
+
+
+@pytest.mark.parametrize('fault', ['damaged', 'checksum', 'locked'])
+def test_loader_never_announces_a_failed_install(tmp_path, monkeypatch, fault):
+    import os
+    import time
+    home = setup(tmp_path)
+    split_first_volume(home)
+    if fault == 'damaged':
+        p = home/'Volumes/world/001.cairn'
+        p.write_bytes(bytes(p.stat().st_size))
+    elif fault == 'checksum':
+        p = home/'Volumes/textures/index.json'
+        info = json.loads(p.read_bytes())
+        info['sha256'] = 'f'*64
+        p.write_text(json.dumps(info))
+    else:
+        original = os.replace
+
+        def deny_volume(source, dest):
+            if dest.suffix == '.ucas':
+                raise PermissionError('busy')
+            original(source, dest)
+
+        monkeypatch.setattr(os, 'replace', deny_volume)
+        monkeypatch.setattr(time, 'sleep', lambda _: None)
+    trace = []
+    with pytest.raises((ValueError, PermissionError)):
+        prepare(home, report=lambda *a: trace.append(a))
+    assert trace[-1][1] == (350_123 if fault == 'damaged' else 1_140_003)
+    assert all(done < total for _, done, total in trace)
+    assert not (home/tools['FILES']['textures']).exists()
+    assert not list(home.rglob('*.tmp'))
+
+
+def test_background_progress_survives_leaving_and_reentering(tmp_path):
+    home = setup(tmp_path)
+    ready, resume = threading.Event(), threading.Event()
+    calls = []
+
+    def unpack(path, report):
+        calls.append(path)
+        report('world', 12_000_000, 16_000_000)
+        ready.set()
+        resume.wait(5)
+        report('textures', 16_000_000, 16_000_000)
+
+    stage = run_path(str(STORY/'stage.py'), init_globals={
+        'UnifiedCampaign': object, 'onExit': lambda: None, 'project': SimpleNamespace(folder=tmp_path),
+        'time': __import__('time'), 'prepare_court': unpack})
+    renderer = stage['SumpRenderer'].__new__(stage['SumpRenderer'])
+    renderer.install = renderer.host = renderer.pose = None
+    renderer.render = renderer.rig = SimpleNamespace(store=lambda *a: None, cook=lambda **kw: None)
+    renderer.runtime = SimpleNamespace(court_palette=lambda _: {})
+    renderer.launch = lambda path: calls.append('launch')
+    renderer.start()
+    assert ready.wait(3)
+    worker = renderer.install[0]
+    try:
+        renderer.draw(None)
+        assert renderer.last_packet[534, 1] == (1, .75, 12., 16.)
+        renderer.close()
+        renderer.start()
+        assert renderer.install[0] is worker
+        renderer.draw(None)
+        assert renderer.last_packet[534, 1][1] == .75
+        assert calls == [home]
+    finally:
+        resume.set()
+        worker.join(timeout=3)
+    renderer.draw(None)
+    assert renderer.last_packet[534, 1][0] == 3
+    assert calls == [home, 'launch']
+
+
+@pytest.mark.parametrize('error, code', [
+    (ValueError('volume'), 1),
+    (FileNotFoundError('missing'), 1),
+    (OSError(28, 'full'), 2),
+    (PermissionError('read only'), 3),
+    (FileExistsError('local build'), 4),
+])
+def test_install_error_cards_keep_the_retry_and_exit_path(tmp_path, error, code):
+    stage = run_path(str(STORY/'stage.py'), init_globals={
+        'UnifiedCampaign': object, 'onExit': lambda: None, 'time': __import__('time')})
+    renderer = stage['SumpRenderer'].__new__(stage['SumpRenderer'])
+    renderer.host = renderer.pose = None
+    renderer.render = renderer.rig = SimpleNamespace(store=lambda *a: None, cook=lambda **kw: None)
+    renderer.runtime = SimpleNamespace(court_palette=lambda _: {})
+    renderer.started = 0.
+    renderer.install = (SimpleNamespace(is_alive=lambda: False), [error], tmp_path, [(2, .95, 95., 100.)])
+    renderer.opening = True
+    renderer.draw(None)
+    assert renderer.error and not renderer.opening and renderer.install is None
+    assert renderer.last_packet[534, 1][0] == -code
+    assert not renderer.ready and renderer.host is None

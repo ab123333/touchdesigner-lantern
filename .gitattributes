@@ -1,5 +1,6 @@
 * text=auto
 *.py text eol=lf
+/Lantern_Sump_30.cmd text eol=crlf
 *.md text eol=lf
 *.glsl text eol=lf
 *.vert text eol=lf
