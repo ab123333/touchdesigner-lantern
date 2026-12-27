@@ -95,3 +95,17 @@ def test_early_exit_cannot_start_renderer_on_island(tmp_path):
     assert not renderer.opening and not done
     renderer.start()
     assert done == [tmp_path/'Court'] and renderer.install is None
+
+
+def test_manifest_matches_published_lf_catalogues():
+    """Git checks these JSON files out as LF even on Windows."""
+    manifest = json.loads((ROOT/'docs/resource_manifest.json').read_bytes())
+    entries = {item['path']: item for item in manifest['files']}
+    files = [ROOT/'unreal/Maps/sky.json', ROOT/'unreal/Maps/sources.json',
+             *sorted((ROOT/'tools/court/data').glob('*.json')),
+             *(ROOT/'Court/Volumes'/key/'index.json' for key in tools['FILES'])]
+    for file in files:
+        name = file.relative_to(ROOT).as_posix()
+        content = file.read_bytes().replace(b'\r\n', b'\n')
+        assert entries[name]['bytes'] == len(content), name
+        assert entries[name]['sha256'] == hashlib.sha256(content).hexdigest(), name

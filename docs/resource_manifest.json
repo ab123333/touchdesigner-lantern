@@ -88,8 +88,8 @@
     },
     {
       "path": "unreal/Maps/sky.json",
-      "bytes": 254,
-      "sha256": "bd94e7c63238d08c695be2ce1f175f3f43d3756d1a6e3ec634831c57dc9aca73"
+      "bytes": 246,
+      "sha256": "61dfc276bd938184ebde45c5ca85883b8a1936482f02531cc81949a342fa1f24"
     },
     {
       "path": "Lantern_LittleFolk.toe",
@@ -993,8 +993,8 @@
     },
     {
       "path": "tools/court/data/Archipelago.json",
-      "bytes": 1663,
-      "sha256": "8f1546f612e295b8fda22a6c17bc8af215b9245e88440d872468011065cebd7e"
+      "bytes": 1556,
+      "sha256": "7eecdad4d0aaa40436f787c48c8c2855df136b44365d55988eedc707d4eb17ab"
     },
     {
       "path": "tools/court/data/Archipelago.npz",
@@ -1008,8 +1008,8 @@
     },
     {
       "path": "tools/court/data/Coast.json",
-      "bytes": 225,
-      "sha256": "a8a19606834a81cc667e1eeaf89f4172cf6fcb912ea239bc99b911383b063da0"
+      "bytes": 213,
+      "sha256": "5252bcbdf2dd75b3ccd797d176cbddf3c6804b6e3ce11007d7dad97e4d3c0d64"
     },
     {
       "path": "tools/court/data/Coast.npz",
@@ -1018,8 +1018,8 @@
     },
     {
       "path": "tools/court/data/Cut.json",
-      "bytes": 1704,
-      "sha256": "e4993bea2534ee4c92ff702e9f51eabfa25f5e2a05a55eca597997b72b2e23dc"
+      "bytes": 1600,
+      "sha256": "3d6d4fcff1b93008ce37cfecb7fe704dde02dc3a778b7f28765316f420c17e86"
     },
     {
       "path": "tools/court/data/Cut.npz",
@@ -1028,8 +1028,8 @@
     },
     {
       "path": "tools/court/data/Dominion.json",
-      "bytes": 3701,
-      "sha256": "4fef08d286754eded102f089440ddf9330066c6f22bf2357c628141b7dbaef09"
+      "bytes": 3478,
+      "sha256": "b2d2a6949853855406b3ef0aa33324469f9ea922f6c0843e65531b1c10a85c03"
     },
     {
       "path": "tools/court/data/Dominion.npz",
@@ -1038,8 +1038,8 @@
     },
     {
       "path": "tools/court/data/Fells.json",
-      "bytes": 3680,
-      "sha256": "ce9b625357872238d677a49114c6824526710fbb0911c08802dba6b8c4f058b6"
+      "bytes": 3457,
+      "sha256": "6833aa5cf4bb7c0b29abc524a864b6bd8b96f2b99e404d4442a3caff80145eb8"
     },
     {
       "path": "tools/court/data/Fells.npz",
@@ -1048,8 +1048,8 @@
     },
     {
       "path": "tools/court/data/grape.json",
-      "bytes": 5258,
-      "sha256": "49c27a2f1c26580fb606ec9ac71b7045f31be11f5d102242522ac52d0a1f0854"
+      "bytes": 4933,
+      "sha256": "09377a9540b1d324ca462ab18b97dca99556c1fb28e6bb47694afd0408ceba68"
     },
     {
       "path": "tools/court/data/grape.npz",
@@ -1058,13 +1058,13 @@
     },
     {
       "path": "tools/court/data/Grass.json",
-      "bytes": 309,
-      "sha256": "7e5d5d9c7f91d6df6156833973d8b12bdcf4404f6962dddff1047a30ea76cbce"
+      "bytes": 292,
+      "sha256": "30d51f75855a42f8f39e09732fea589c3353df8327f4ae2c1aa20e531f715ca2"
     },
     {
       "path": "tools/court/data/Herbs.json",
-      "bytes": 1977,
-      "sha256": "76b76a1cd2d186b2bceb304992eb40bbb1d8ced199226d09cd377cf7729a4567"
+      "bytes": 1856,
+      "sha256": "ceaec9e3def8f9643a2f40c3987f50651642151e5aa7c062638d649d6d08a426"
     },
     {
       "path": "tools/court/data/Herbs.npz",
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "tools/court/data/Orchard.json",
-      "bytes": 1272,
-      "sha256": "0180d14300e008155369e27c3b0c03d8ca7d3dc464b1e3d0d1ae93608fb63cab"
+      "bytes": 1145,
+      "sha256": "4d9a2eeb847dc5637cc39b2ea7235344393b047d545530b2081022aa0406bc55"
     },
     {
       "path": "tools/court/data/Orchard.npz",
@@ -1083,13 +1083,13 @@
     },
     {
       "path": "tools/court/data/Recruitment.json",
-      "bytes": 984,
-      "sha256": "48005db49f82f1a35bc94262a3e60321c0ad1089496bb171633bfcff8a1c4d6b"
+      "bytes": 933,
+      "sha256": "003dc4ee729409b73f73bfcae63ef6806cee1a3d35236fb4391a866c9619391f"
     },
     {
       "path": "tools/court/data/Regalia.json",
-      "bytes": 8506,
-      "sha256": "951759d2cb0510585a64f24ae15039aacbe53703921638f47bf9f00387acd18f"
+      "bytes": 8505,
+      "sha256": "64b90de55cebd64e7f41d63fde2102305c1e3f153fe19dff5ad506df02809e7d"
     },
     {
       "path": "tools/court/data/Regalia.npz",
@@ -1098,8 +1098,8 @@
     },
     {
       "path": "tools/court/data/Salt.json",
-      "bytes": 6106,
-      "sha256": "f6a9f4d5d31a37ebcd78178951a028eb9df9a84e0d7d0379b7f239b18742154d"
+      "bytes": 5725,
+      "sha256": "2e6f2d81f048897fc598b350026d67dfd0b945e38899a3507b448b09bb2a71b5"
     },
     {
       "path": "tools/court/data/Salt.npz",
@@ -1108,8 +1108,8 @@
     },
     {
       "path": "tools/court/data/Splits.json",
-      "bytes": 6754,
-      "sha256": "35b47904a1008a3a8c0398520678a095ed2aa3162778603427c595c9395f84b9"
+      "bytes": 6375,
+      "sha256": "e9704c21ceb3eeb2635ec3020eaf852f76d3d82ae917ccd75d3ee3c07b25f1b6"
     },
     {
       "path": "tools/court/data/Splits.npz",
@@ -1118,8 +1118,8 @@
     },
     {
       "path": "tools/court/data/Survey.json",
-      "bytes": 12143,
-      "sha256": "ce6985830a907eea90df16f8e427f00d63bfdb633831129d7a8cb902441f2916"
+      "bytes": 11555,
+      "sha256": "93eaa73bdd0453ddc5102cef08952e5f27332d6247f54e7c90990eea1dd24f9f"
     },
     {
       "path": "tools/court/data/Vigil.npz",
@@ -1133,8 +1133,8 @@
     },
     {
       "path": "tools/court/data/Watchmen.json",
-      "bytes": 11559,
-      "sha256": "d617c08fed9f0e2ccff6424cca15f490a9af833c700a3cb58efbcffb6918fb11"
+      "bytes": 11558,
+      "sha256": "5cb77ef96951370a41a1a561eca0d826bd17f88cdc880007e3c93e43f9108eec"
     },
     {
       "path": "tools/court/data/Watchmen.npz",
@@ -1148,8 +1148,8 @@
     },
     {
       "path": "tools/court/data/World.json",
-      "bytes": 5159,
-      "sha256": "f8ef4ab5bf8702689e1b38e21997948b2eae08bfc44ae9cb3c9478e6e81abd6c"
+      "bytes": 4758,
+      "sha256": "d4869f0dfb89bcebea2f97214828c6958c7d4d49b2e299a06ce42709499875c0"
     }
   ],
   "embedded_resources": "embedded_resources.json",
