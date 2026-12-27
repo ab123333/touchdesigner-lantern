@@ -4,7 +4,8 @@
 def prepare_court(home, verify=False, report=None):
     """Restore only catalogued volumes. Never overwrite a hand-built payload.
 
-    report(key, accepted, total) counts uncompressed bytes across both files.
+    report(key, done, total) counts uncompressed bytes across both files.
+    'checking' measures reading an existing payload with no valid cache.
     The final chunk only counts once the entire file is verified and installed.
     """
     import hashlib
@@ -24,11 +25,13 @@ def prepare_court(home, verify=False, report=None):
     )
     state = home.parent / '.runtime' / 'coast_cache'
 
-    def sha(path):
+    def sha(path, on_read=None):
         digest = hashlib.sha256()
         with path.open('rb') as file:
             for block in iter(lambda: file.read(2*1024*1024), b''):
                 digest.update(block)
+                if on_read:
+                    on_read(file.tell())
         return digest.hexdigest()
 
     def stamp(path):
@@ -100,8 +103,24 @@ def prepare_court(home, verify=False, report=None):
         except (OSError, ValueError):
             memo = None
         existing = stamp(target)
+        marked = isinstance(memo, list) and len(memo) == 2 and memo[1] == existing
+        observed = None
         if existing and existing[0] == index['bytes']:
-            if (not verify and memo == [expected, existing]) or sha(target) == expected:
+            accepted = not verify and memo == [expected, existing]
+            if not accepted:
+                # A previously installed version of exactly this size may
+                # need replacing. Only count a scan toward progress when it
+                # cannot cause a second pass from zero for the same payload.
+                def checking(done):
+                    if done < index['bytes']:
+                        report('checking', start + done, total)
+
+                trace = report and (not marked or memo[0] == expected)
+                if trace:
+                    checking(0)
+                observed = sha(target, checking if trace else None)
+                accepted = observed == expected
+            if accepted:
                 if memo != [expected, existing]:
                     remember(marker, target, expected)
                 if report:
@@ -112,8 +131,7 @@ def prepare_court(home, verify=False, report=None):
             # Git LFS pointer. A developer may have compiled their own file.
             with target.open('rb') as stream:
                 pointer = stream.read(64).startswith(b'version https://git-lfs.github.com/spec/v1')
-            if not pointer and not (isinstance(memo, list) and len(memo) == 2 and
-                                    memo[1] == existing and sha(target) == memo[0]):
+            if not pointer and not (marked and (observed or sha(target)) == memo[0]):
                 raise FileExistsError('Keep the local build safe. Move it before restoring '+str(target))
 
         digest = hashlib.sha256()

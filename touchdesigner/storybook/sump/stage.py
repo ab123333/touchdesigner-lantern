@@ -73,7 +73,7 @@ class SumpRenderer:
             # a TD operator, including when the player returns to the island.
             progress=[(0,0.,0.,0.)]
             def report(key,done,total):
-                phase=1 if key=='world' else 2
+                phase={'world':1,'textures':2,'checking':4}[key]
                 progress[0]=(phase,done/total,done*1.e-6,total*1.e-6)
             def unpack():
                 try:prepare_court(home,report=report)
@@ -105,6 +105,10 @@ class SumpRenderer:
                     raise FileNotFoundError(str(file)+' missing or incomplete. Check Git LFS.')
             host=self.host=self.host_class()
             host.previous=self.previous
+            # A busy HDD can still be mapping the 1 GB site at 100 seconds.
+            # Only the first frame gets a longer timeout. A dead child still
+            # exits immediately, and a stalled running game keeps its 15 s limit.
+            host.startup_timeout=240
             self.pose=mmap.mmap(-1,16+640*48,tagname='CairnPose_'+host.tag)
             # A process-local limit lets a laptop keep all material and shadow detail.
             import os
@@ -130,6 +134,8 @@ class SumpRenderer:
             self.load_issue=4
         elif volumes or isinstance(exc,FileNotFoundError):
             self.load_issue=1
+        elif not getattr(self,'ready',False) and str(exc)=='Timeout waiting for CT5 frame':
+            self.load_issue=5
         self.error=str(exc) or 'Cairn exited'
         print('Ashen Court:',self.error)
         self.close()
@@ -190,7 +196,7 @@ class SumpRenderer:
         if not self.ready:
             if self.error:data[534,1]=(-self.load_issue,0.,0.,0.)
             elif self.install is not None:data[534,1]=self.install[3][0]
-            else:data[534,1]=(3.,1.,0.,0.)
+            else:data[534,1]=(3.,1.,max(0.,now-getattr(self.host,'began',now)),0.)
         self.rig.store('palette',data)
         self.rig.cook(force=True)
         self.last_packet=data

@@ -297,7 +297,7 @@ void mapView(vec4 hero,vec4 seals,bool outside){
 // accepted payload bytes only. Starting Unreal is an indeterminate phase.
 void passageText(int row,vec2 pos,vec3 color,float opacity){
     vec2 at=vec2(row>=12?3790.:2690.,2118.+33.*float(row%12));
-    sprite(pos,at,vec2(275.,15.),color,opacity);
+    sprite(pos,at,vec2(row==11?15.:275.,15.),color,opacity);
 }
 void lancet(vec2 q,float r,float sill,float opacity){
     float y=q.y-sill;
@@ -331,7 +331,7 @@ void opening(vec4 status){
     vec4 reading=dataAt(534,1);
     bool failed=status.y>.5;
     int phase=int(abs(reading.x)+.5);
-    bool installing=!failed&&(phase==1||phase==2);
+    bool installing=!failed&&(phase==1||phase==2||phase==4);
     float progress=clamp(reading.y,0.,1.);
     vec2 centre=vec2(640.,223.);
     vec2 u=p-centre;
@@ -375,16 +375,21 @@ void opening(vec4 status){
             vec2 v=u-101.*vec2(sin(angle),cos(angle));
             ink(pale,edge(length(v)-1.7));
         }
-        icon(0,centre,tint,.94*breath);
+        if(!failed&&phase==3&&reading.z>=12.){
+            float elapsed=min(999.,floor(reading.z));
+            float shift=elapsed<100.?0.:7.;
+            number(centre+vec2(shift-4.,0.),elapsed,pale);
+            sprite(centre+vec2(shift+15.,0.),vec2(2800.,2481.),vec2(14.,15.),gold,1.);
+        }else icon(0,centre,tint,.94*breath);
     }
     crest(failed?1:0,vec2(640.,397.),1.);
     if(failed){
         if(phase==0)word(3,16,vec2(640.,516.),ember,1.);
-        else passageText(11+phase*2,vec2(640.,516.),ember,1.);
-        passageText(12+phase*2,vec2(640.,558.),pale,1.);
+        else passageText(phase==5?22:11+phase*2,vec2(640.,516.),ember,1.);
+        passageText(phase==5?23:12+phase*2,vec2(640.,558.),pale,1.);
         passageText(21,vec2(640.,650.),gold,1.);
     }else{
-        passageText(phase,vec2(640.,504.),gold,1.);
+        passageText(phase==4?0:phase,vec2(640.,504.),gold,1.);
         lineFade(vec2(640.,535.),177.,gold,.51);
         ink(gold,gem(p-vec2(640.,535.),2.65));
         float hint=t/7.;

@@ -434,9 +434,10 @@ def letters():
         '暂时无法写入海岸文件','请确认工程目录可写，关闭占用文件的程序后重试',
         '已保留本地版本','请先将本地编译的地图或材质移到工程目录外',
         'T   重试         M  /  Options   返回纸岛',
-        '地形','材质')):
+        '未能及时进入海岸','磁盘繁忙时，请稍后重试，或将工程放在固态盘上')):
         text(3790,2118+i*33,label,19 if i in (1,3,5,7) else 17,
              WHITE,'c','song',600,540)
+    text(2800,2481,'秒',17,WHITE,'c','song',600,32)
     # Custom etched seals. The health icon is also the cathedral window's motif.
     for i in range(6):
         x,y=3416+i*95,856

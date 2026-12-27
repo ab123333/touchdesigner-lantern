@@ -48,13 +48,13 @@
     },
     {
       "path": "Lantern_Unified.toe",
-      "bytes": 85082326,
-      "sha256": "bc4c7014230c354c5e04d0e4dada3d9d2974107aa68da296487070678bc87488"
+      "bytes": 85096790,
+      "sha256": "19101ff606735a8bcabc3b59e9f72fcf67e5dc246bd30c1e6ece1683ef0e2fbf"
     },
     {
       "path": "Lantern_Sump.toe",
-      "bytes": 85029368,
-      "sha256": "221231ee87f8e703933f12cf0443796a44f1866d886347c64f90cb435d7ce8a3"
+      "bytes": 85043976,
+      "sha256": "1a06a72f004bbfd774f69bc1494b840e2a34ec0bfae3fb1ac6947937799c726c"
     },
     {
       "path": "Lantern_Sump_Traversal.toe",
@@ -368,8 +368,8 @@
     },
     {
       "path": "assets/sump/court_type.png",
-      "bytes": 5194912,
-      "sha256": "1471e350f8f1c232023d6b34c342e7bf6e5f1767118a1e34ad8bf437d25a38ed"
+      "bytes": 5209788,
+      "sha256": "1267f1528bc32f3fba1f8efff4529f566818d2757a492687ffebf85db692e125"
     },
     {
       "path": "assets/sump/homebell.png",

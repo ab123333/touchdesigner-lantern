@@ -121,7 +121,7 @@ def assemble(folder, name):
             race=struct.unpack_from('<14I',self.control,108)
             self.status.update(zip(('duel','rank','arcs','passes','charge','draft','boost',
                                     'perfect','finish','reach','right','chain','red','blue'),race))
-        if now-self.last_frame>(15 if self.frame else 100):""")
+        if now-self.last_frame>(15 if self.frame else getattr(self,'startup_timeout',100)):""")
     # The coast often publishes at the same cadence as TD. Let it finish a
     # pending write, while other callers (including CT5) keep polling.
     host = change(host, '    def image(self):', '    def image(self, wait_ms=0):')

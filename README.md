@@ -38,7 +38,7 @@
 
 ![暮雨海岸 · 风起台的晨火与悬潮钟](docs/court/tidehall/entry.png)
 
-**岛上按 5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达海岸。两份工程共用旁边的 `Court` 运行包。首次进入会在后台校验并还原地图和材质，请在工程所在盘额外预留 **2 GB**。[日蚀环](docs/court/arrival.png)按已校验还原的数据量显示进度。加载中按 **M / Options** 可以回岛，再进时接着加载。原无战斗井道灰盒保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。
+**岛上按 5**，或打开 [Lantern_Sump.toe](Lantern_Sump.toe) 直达海岸。两份工程共用旁边的 `Court` 运行包。首次进入会在后台校验并还原地图和材质，请在工程所在盘额外预留 **2 GB**。[日蚀环](docs/court/arrival.png)显示还原进度，重新核对已有文件时也会推进。出现「正在进入海岸」后，等待超过 12 秒，环内会显示已等秒数。按 **M / Options** 可回岛，后台还原会继续。原无战斗井道灰盒保留在 [Lantern_Sump_Traversal.toe](Lantern_Sump_Traversal.toe)。
 
 日蚀下的冷光照着湿石路，火盆的暖光沿着盔甲和铜扣移动。走到悬潮圣堂背面，可以看见飞扶壁如何托住钟架。想慢慢看清钢片、披风、马具、岩层和草根，打开[同机位对照图册](docs/court/tidehall.html)，按 **D** 拖动分界线。
 

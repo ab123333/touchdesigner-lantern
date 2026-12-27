@@ -213,6 +213,7 @@ def test_coast_cap_is_optional_and_local(tmp_path, monkeypatch, setting, args):
         m.setattr(Path, 'is_file', lambda _: True)
         m.setattr(Path, 'stat', lambda _: SimpleNamespace(st_size=100_000_000))
         renderer.launch(home)
+    assert renderer.host.startup_timeout == 240
     assert received == ['-NoSound', '-d3d11', '-CourtSite='+str(home/'Kingdom.site'), *args]
 
 
@@ -343,3 +344,57 @@ def test_install_error_cards_keep_the_retry_and_exit_path(tmp_path, error, code)
     assert renderer.error and not renderer.opening and renderer.install is None
     assert renderer.last_packet[534, 1][0] == -code
     assert not renderer.ready and renderer.host is None
+
+
+def test_uncached_payloads_show_real_verification_progress(tmp_path):
+    home = tmp_path/'Court'
+    size = 5_000_013
+    for key in tools['FILES']:
+        raw = tmp_path/key
+        raw.write_bytes(b'C'*size)
+        tools['pack'](raw, home/'Volumes', key)
+    prepare(home)
+    (tmp_path/'.runtime/coast_cache').rename(tmp_path/'no_markers')
+    trace = []
+    prepare(home, report=lambda *a: trace.append(a))
+    assert [done for phase, done, total in trace if phase == 'checking'] == [
+        base + offset for base in (0, size) for offset in (0, 2**21, 2**22)]
+    assert all(total == 2*size for _, _, total in trace)
+    assert all(a[1] <= b[1] for a, b in zip(trace, trace[1:]))
+    assert trace[-1] == ('textures', 2*size, 2*size)
+    warm = []
+    prepare(home, report=lambda *a: warm.append(a))
+    assert warm == [item for item in trace if item[0] != 'checking']
+
+
+def test_same_size_upgrade_does_not_report_a_reversed_scan(tmp_path):
+    home = setup(tmp_path)
+    prepare(home)
+    (home/'Volumes').rename(home/'old')
+    setup(tmp_path, 1)
+    split_first_volume(home)
+    trace = []
+    prepare(home, report=lambda *a: trace.append(a))
+    assert all(a[1] <= b[1] for a, b in zip(trace, trace[1:]))
+    assert trace[-1] == ('textures', 2_280_006, 2_280_006)
+    assert (home/'Kingdom.site').read_bytes() == (tmp_path/'world1').read_bytes()
+
+
+@pytest.mark.parametrize('ready, message, code', [
+    (False, 'Timeout waiting for CT5 frame', 5),
+    (True, 'Timeout waiting for CT5 frame', 0),
+    (False, 'UE exited before first frame (1)', 0),
+])
+def test_first_frame_timeout_has_its_own_recovery_card(ready, message, code):
+    stage = run_path(str(STORY/'stage.py'), init_globals={
+        'UnifiedCampaign': object, 'onExit': lambda: None, 'time': __import__('time')})
+    renderer = stage['SumpRenderer'].__new__(stage['SumpRenderer'])
+    renderer.host = renderer.pose = renderer.install = None
+    renderer.render = renderer.rig = SimpleNamespace(store=lambda *a: None, cook=lambda **kw: None)
+    renderer.runtime = SimpleNamespace(court_palette=lambda _: {})
+    renderer.started = 0.
+    renderer.ready = ready
+    renderer.failure(RuntimeError(message))
+    renderer.draw(None)
+    assert renderer.last_packet[534, 1][0] == -code
+    assert not renderer.ready and renderer.error == message
